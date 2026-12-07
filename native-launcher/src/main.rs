@@ -31,6 +31,7 @@ struct Launcher {
     available: bool,
     online: bool,
     busy: bool,
+    task: Option<Task>,
     stage: String,
     error: Option<String>,
     progress: f32,
@@ -125,6 +126,7 @@ impl Launcher {
             available: false,
             online: false,
             busy: false,
+            task: None,
             stage: "Готово к проверке обновлений".into(),
             error: None,
             progress: 0.0,
@@ -139,8 +141,9 @@ impl Launcher {
     }
 
     fn begin(&mut self, task: Task) {
-        if self.busy || self.is_running() { return; }
+        if self.busy || (!matches!(task, Task::Check) && self.is_running()) { return; }
         self.busy = true;
+        self.task = Some(task);
         self.error = None;
         self.progress = 0.0;
         self.stage = match task {
@@ -190,6 +193,7 @@ impl Launcher {
                     self.available = update_available;
                     self.online = true;
                     self.busy = false;
+                    self.task = None;
                     self.stage = if self.available {
                         "Доступно обновление игры".to_owned()
                     } else {
@@ -199,13 +203,18 @@ impl Launcher {
                 Event::Finished(version) => {
                     self.local = updater::local_game();
                     self.busy = false;
+                    self.task = None;
                     self.error = None;
                     self.stage = format!("Готово: {version}");
-                    self.available = false;
+                    self.available = self.latest.as_ref()
+                        .map(|latest| self.local.version.as_deref()
+                            .map(|local| updater::is_newer(latest, local)).unwrap_or(true))
+                        .unwrap_or(false);
                     self.progress = 100.0;
                 }
                 Event::Failed(error) => {
                     self.busy = false;
+                    self.task = None;
                     self.stage = "Операция завершилась с ошибкой".into();
                     self.error = Some(error);
                     self.local = updater::local_game();
@@ -215,7 +224,7 @@ impl Launcher {
     }
 
     fn launch_game(&mut self) {
-        if self.busy || self.is_running() { return; }
+        if matches!(self.task, Some(Task::Install | Task::Restore)) || self.is_running() { return; }
         self.error = None;
         match updater::game_path() {
             Ok(path) => {
@@ -280,7 +289,8 @@ impl Launcher {
                 ui.add_space(10.0);
                 ui.horizontal(|ui| {
                     let space = ui.available_width();
-                    let play_enabled = !self.busy && !running && self.local.version.is_some();
+                    let play_enabled = !matches!(self.task, Some(Task::Install | Task::Restore))
+                        && !running && self.local.version.is_some();
                     let play_caption = if running { "ИГРА ЗАПУЩЕНА" }
                         else if self.local.version.is_none() { "НЕ УСТАНОВЛЕНА" }
                         else { "▶ ИГРАТЬ" };
