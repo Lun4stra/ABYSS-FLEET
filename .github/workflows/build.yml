@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore source snapshot from repository history
+        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
       - name: Extract source
         shell: bash
         run: |
@@ -62,6 +66,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore source snapshot from repository history
+        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
       - name: Extract source
         shell: pwsh
         run: |
@@ -110,6 +118,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore source snapshot from repository history
+        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
       - name: Extract source
         shell: pwsh
         run: |
