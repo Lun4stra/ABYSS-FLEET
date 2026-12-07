@@ -11,6 +11,7 @@ on:
       - '.github/workflows/build.yml'
       - 'hotfix/apply_v071.py'
       - 'hotfix/v072.patch'
+      - 'hotfix/fix_v072_lock.py'
 
 permissions:
   contents: read
@@ -40,6 +41,8 @@ jobs:
       - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
         working-directory: source/ABYSS-FLEET-Source
         run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
+      - name: Restore correct third-party Rust dependency versions
+        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
@@ -83,6 +86,8 @@ jobs:
       - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
         working-directory: source/ABYSS-FLEET-Source
         run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
+      - name: Restore correct third-party Rust dependency versions
+        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
@@ -135,6 +140,8 @@ jobs:
       - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
         working-directory: source/ABYSS-FLEET-Source
         run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
+      - name: Restore correct third-party Rust dependency versions
+        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
