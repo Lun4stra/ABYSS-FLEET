@@ -9,6 +9,7 @@ on:
       - 'ABYSS-FLEET-Source.zip'
       - 'ABYSS-FLEET-0.7.0-Source.zip'
       - '.github/workflows/build.yml'
+      - 'hotfix/apply_v071.py'
 
 permissions:
   contents: read
@@ -29,6 +30,10 @@ jobs:
           mkdir -p source
           unzip -q "$archive" -d source
           test -f source/ABYSS-FLEET-Source/Cargo.toml
+      - name: Apply v0.7.1 game hotfix
+        run: python hotfix/apply_v071.py source/ABYSS-FLEET-Source
+      - name: Validate patched JavaScript
+        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -61,6 +66,10 @@ jobs:
           if (!(Test-Path $archive)) { throw 'Upload the source ZIP into repository root first' }
           Expand-Archive -LiteralPath $archive -DestinationPath source -Force
           if (!(Test-Path 'source/ABYSS-FLEET-Source/desktop/Cargo.toml')) { throw 'Invalid source archive' }
+      - name: Apply v0.7.1 game hotfix
+        run: python hotfix/apply_v071.py source/ABYSS-FLEET-Source
+      - name: Validate patched JavaScript
+        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -102,6 +111,10 @@ jobs:
           if (!(Test-Path $archive)) { throw 'Upload the source ZIP into repository root first' }
           Expand-Archive -LiteralPath $archive -DestinationPath source -Force
           if (!(Test-Path 'source/ABYSS-FLEET-Source/launcher/Cargo.toml')) { throw 'Launcher source is missing' }
+      - name: Apply v0.7.1 game hotfix
+        run: python hotfix/apply_v071.py source/ABYSS-FLEET-Source
+      - name: Validate patched JavaScript
+        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
