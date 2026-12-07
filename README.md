@@ -1,18 +1,30 @@
-# ABYSS FLEET 0.7.0 - Windows + VPS builder
+# ABYSS FLEET
 
-This repository is prepared to compile the Windows game and Linux dedicated server from the ABYSS FLEET 0.7.0 source archive.
+**ABYSS FLEET** - многопользовательский морской бой, в котором классическая охота за кораблями сочетается с авиацией, разведкой, минами и тактическим планированием. Каждый игрок управляет собственным флотом, выбирает цели на полях противников и сражается за победу.
 
-## Build the game
+## Режимы игры
 
-1. Download `ABYSS-FLEET-0.7.0-Source.zip` from the ChatGPT conversation.
-2. On this repository page choose **Add file > Upload files**, upload the ZIP **to the repository root**, and click **Commit changes**. Keep the filename exactly `ABYSS-FLEET-0.7.0-Source.zip`.
-3. That commit automatically starts the build workflow. Go to **Actions > Build ABYSS FLEET 0.7.0 (Windows + Linux)**.
-4. Open the successful run and download both artifacts under **Artifacts**:
-   - `ABYSS-FLEET-Windows-x64` - contains the Windows executable.
-   - `ABYSS-FLEET-Server-Linux-x64` - contains the Linux dedicated server.
+- **Все против всех** - атакуй любого соперника и останься последним игроком с уцелевшими кораблями.
+- **Команда на команду** - союзники видят флоты друг друга, распоряжаются общими боевыми очками и одновременно планируют атаки. Командный залп начинается после подготовки приказов.
+- **Локальная и сетевая игра** - матчи по локальной сети, через Radmin VPN или на выделенном сервере. Выбывшие игроки и поздние участники могут наблюдать за боем.
 
-The workflow reads the ZIP and extracts its enclosed `ABYSS-FLEET-Source/` directory, then compiles Rust on the platform-specific GitHub-hosted runners.
+## Боевые возможности
 
-**Important:** this repository is public; do not upload API keys, passwords, private configuration, or saved player data. The build is not successful until the workflow jobs finish with green checks. No Android APK is produced.
+- **Расстановка флота** - перетаскивание и поворот кораблей, предпросмотр допустимого размещения.
+- **Обычный выстрел** - одна клетка; при попадании игрок сохраняет ход.
+- **Улучшенный выстрел** - обстрел пяти клеток крестом.
+- **Многозарядный залп** - выбор нескольких целей с оплатой из накопленных боевых очков.
+- **Авиация** - бомбардировки и штурмовик с пулемётной очередью по области 6×2.
+- **Торпеды, мины, ПВО и ядерный удар** - специальные средства нападения и защиты.
+- **Радар и контрразведка** - поиск целей, ложные контакты и постановка помех, блокирующих вражеское сканирование.
+- **Планировщик стрельбы** - заранее заданный маршрут атак с возможностью приостановки после попадания.
 
-If the jobs fail, open the relevant job log on the Actions page. The underlying source archive can be fixed and re-uploaded, then the workflow will run again.
+## Командное взаимодействие
+
+Союзники видят курсоры и прицелы друг друга, области выбранных атак, подтверждённые цели и доступные командные очки. Планы можно согласовывать до начала общей серии выстрелов.
+
+## Визуальные эффекты и прогресс
+
+Корабли представлены объёмными моделями с лёгким покачиванием на воде. Доступны виды **2D** и **3D**, а атаки сопровождаются анимациями снарядов, самолётов, взрывов, огня и дыма.
+
+После матча раскрывается расположение всех кораблей, включая уцелевшие, и показывается статистика сражения. Рейтинг **Elo** включает **10 уровней**: новый игрок начинает с 4-го уровня и может повышать его по результатам матчей.
