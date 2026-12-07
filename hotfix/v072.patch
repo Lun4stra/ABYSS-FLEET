@@ -1,0 +1,555 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "abyss-core"
+-version = "0.7.1"
++version = "0.7.2"
+ dependencies = [
+  "rand",
+  "serde",
+@@ -13,7 +13,7 @@
+ 
+ [[package]]
+ name = "abyss-server"
+-version = "0.7.1"
++version = "0.7.2"
+ dependencies = [
+  "abyss-core",
+  "axum",
+@@ -488,7 +488,7 @@
+ 
+ [[package]]
+ name = "serde_urlencoded"
+-version = "0.7.1"
++version = "0.7.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd"
+ dependencies = [
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -4,7 +4,7 @@
+ resolver = "2"
+ 
+ [workspace.package]
+-version = "0.7.1"
++version = "0.7.2"
+ edition = "2021"
+ license = "MIT"
+ 
+--- a/crates/server/Cargo.toml
++++ b/crates/server/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "abyss-server"
+-version = "0.7.1"
++version = "0.7.2"
+ edition = "2021"
+ 
+ [dependencies]
+--- a/desktop/Cargo.lock
++++ b/desktop/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "abyss-core"
+-version = "0.7.1"
++version = "0.7.2"
+ dependencies = [
+  "rand 0.8.8",
+  "serde",
+@@ -12,7 +12,7 @@
+ 
+ [[package]]
+ name = "abyss-fleet"
+-version = "0.7.1"
++version = "0.7.2"
+ dependencies = [
+  "abyss-server",
+  "axum",
+@@ -26,7 +26,7 @@
+ 
+ [[package]]
+ name = "abyss-server"
+-version = "0.7.1"
++version = "0.7.2"
+ dependencies = [
+  "abyss-core",
+  "axum",
+@@ -599,7 +599,7 @@
+ 
+ [[package]]
+ name = "cssparser-macros"
+-version = "0.7.1"
++version = "0.7.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
+ dependencies = [
+@@ -3144,7 +3144,7 @@
+ 
+ [[package]]
+ name = "serde_urlencoded"
+-version = "0.7.1"
++version = "0.7.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd"
+ dependencies = [
+--- a/desktop/Cargo.toml
++++ b/desktop/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "abyss-fleet"
+-version = "0.7.1"
++version = "0.7.2"
+ description = "ABYSS FLEET - multiplayer naval command"
+ authors = ["ABYSS FLEET contributors"]
+ edition = "2021"
+--- a/desktop/tauri.conf.json
++++ b/desktop/tauri.conf.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "ABYSS FLEET",
+-  "version": "0.7.1",
++  "version": "0.7.2",
+   "identifier": "dev.abyssfleet.game",
+   "build": {
+     "frontendDist": "../web"
+--- a/launcher/Cargo.toml
++++ b/launcher/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "abyss-fleet-launcher"
+-version = "0.7.1"
++version = "0.7.2"
+ description = "ABYSS FLEET - Windows game launcher and secure updater"
+ authors = ["ABYSS FLEET contributors"]
+ edition = "2021"
+--- a/launcher/tauri.conf.json
++++ b/launcher/tauri.conf.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "ABYSS FLEET Launcher",
+-  "version": "0.7.1",
++  "version": "0.7.2",
+   "identifier": "dev.abyssfleet.launcher",
+   "build": {
+     "frontendDist": "../launcher-ui"
+--- a/launcher-ui/app.js
++++ b/launcher-ui/app.js
+@@ -118,7 +118,7 @@
+ restore.addEventListener('click', restorePrevious);
+ 
+ (async function init() {
+-  $('footer-version').textContent = 'LAUNCHER 0.7.1';
++  $('footer-version').textContent = 'LAUNCHER 0.7.2';
+   paint();
+   if (!invoke || !listen) {
+     stage('Для проверки и запуска игры откройте Windows-лаунчер');
+--- /dev/null
++++ b/tests/regression_v072.cjs
+@@ -0,0 +1,16 @@
++'use strict';
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const root = path.resolve(__dirname, '..');
++const app = fs.readFileSync(path.join(root, 'web/app.js'), 'utf8');
++assert.ok(app.includes('class="battle-hud"') && app.includes('class="battle-stage"'), 'Battle UI still has HUD and board');
++assert.equal(app.includes('id="turn-queue"'), false, 'Player queue should not mount');
++assert.equal(app.includes("$('#turn-queue')"), false, 'No queue DOM update should execute');
++assert.equal(app.includes('const queueMarkup = state.players.map'), false, 'Removed unused queue rerender');
++assert.ok(app.includes('currentTeam?.ready_count'), 'Team ready count still shown in battle HUD');
++assert.ok(app.includes("$('#turn-name').innerHTML"), 'Active player name still shown in battle HUD');
++assert.ok(app.includes('id="round-value"') && app.includes('id="alive-value"'), 'Battle counters preserved');
++assert.ok(app.includes('id="battle-canvas"'), 'Canvas is still present');
++assert.ok(app.includes('id="route-planner"'), 'Route planner is still present');
++console.log('PASS v0.7.2 HUD: removed redundant player queue; battle HUD, route planner and canvas intact');
+--- /dev/null
++++ b/tests/stats_modal_v072.cjs
+@@ -0,0 +1,42 @@
++'use strict';
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const vm = require('node:vm');
++const root = path.resolve(__dirname, '..');
++const app = fs.readFileSync(path.join(root, 'web/app.js'), 'utf8');
++const css = fs.readFileSync(path.join(root, 'web/hotfix.css'), 'utf8');
++const begin = app.indexOf('    const BATTLE_STAT_COLUMNS = ');
++const end = app.indexOf('    function exportResults() {', begin);
++assert.ok(begin > 0 && end > begin, 'Stats functions are present');
++const extracted = app.slice(begin, end);
++const defaultStats = {damage:6,sunk:2,kills:0,accuracy:75,hits:7,points_earned:11,points_spent:9,radars:1,mines_triggered:0,interceptions:1};
++let state = {id:'demo', phase:'battle', name:'Архипелаг',round:7,you:'p1',format:'free_for_all',rating:{status:'pending'},players:[{id:'p1',name:'Луна',alive:true,place:1,stats:defaultStats,rating:null},{id:'p2',name:'Игрок 2',alive:true,place:2,stats:{...defaultStats,damage:2},rating:null}]};
++let modalCalls = 0, destroyedScene = 0;
++const panel={dataset:{},classList:{add(){}}};
++const fakeElement={focus(){},scrollTop:0,innerHTML:'',addEventListener(){}};
++const env={state, finalReview:{blocking:false}, toast(){},
++    playerById(id){return state.players.find(p=>p.id===id);},
++    teamGame(){return state.format==='teams';},teamName(){return 'Синий флот';},
++    skillLevelBadge(){return ''},esc(v){return String(v).replaceAll('<','&lt;')},
++    button(label,id){return `<button id="${id}">${label}</button>`},
++    guardProfileNavigation(){return false},
++    modal(title,body,wide,kind){assert.ok(wide);assert.equal(kind,'battle-stats');modalCalls++;return panel;},
++    $(){return fakeElement;}, exportResults(){}, closeModal(){},showDirectory(){},
++    stopScene(){destroyedScene++;}
++};
++const api=vm.runInNewContext(extracted+'; ({battleStatsHTML, battleStatsKey, showBattleStats})',env);
++const html=api.battleStatsHTML();
++assert.ok(html.includes('СТАТИСТИКА')===false);
++assert.ok(html.includes('Луна') && html.includes('Игрок 2'));
++for(const key of ['УРОН','КОРАБЛИ','ФЛОТЫ','ТОЧНОСТЬ','ПОПАДАНИЯ','НАБРАНО ОЧКОВ','ПОТРАЧЕНО','РАДАРЫ','МИНЫ','ПЕРЕХВАТЫ'])
++    assert.ok(html.includes(key),`Metric ${key} is present`);
++api.showBattleStats();
++assert.equal(modalCalls,1);
++assert.equal(destroyedScene,0,'Opening the stats does not tear down the battlefield');
++assert.ok(panel.dataset.statsKey);
++assert.match(app,/e\.key === 'Tab'[\s\S]{0,800}showBattleStats\(\);/);
++assert.match(app,/result\.completed\)[\s\S]{0,200}showBattleStats\(true\);/);
++assert.ok(css.includes('.modal.match-stats-dialog'));
++assert.ok(css.includes('overflow-y:auto'));
++console.log('PASS v0.7.2 stats overlay: direct button/Tab/automatic finish, all metrics, no scene teardown');
+--- a/web/app.js
++++ b/web/app.js
+@@ -399,11 +399,17 @@
+         deployment.destroy();
+         deployment = null;
+     } document.body.classList.remove('in-battle'); }
+-    function setView(next) { if (next === 'results' && state?.phase === 'finished' && finalReview.blocking) {
+-        view = 'battle';
++    function setView(next) {
++        if (next === 'results') {
++            if (state && (state.phase === 'battle' || state.phase === 'finished')) {
++                if (view !== 'battle') { view = 'battle'; render(); }
++                showBattleStats();
++            }
++            return;
++        }
++        view = next;
+         render();
+-        return;
+-    } view = next; render(); }
++    }
+     async function connectServer(address, name) {
+         const endpoint = normalizeAddress(address), nextName = String(name || '').trim();
+         if (!nextName)
+@@ -635,7 +641,7 @@
+         /* Destination changes in place, keeping the menu and nickname input mounted. */
+         const connect = '<form id="connect-form" class="menu-form">' + nameField + modes + '<div class="connection-destination" id="connection-destination">' + destination + '</div>' + '<button class="button primary large" type="submit" id="connect-server" data-testid="connect-server">' + ico('link') + (local ? 'ПОДКЛЮЧИТЬСЯ К ХОСТУ' : 'ВОЙТИ НА СЕРВЕР') + '</button><button class="button large" type="button" id="local-practice" data-testid="local-practice">' + ico('bot') + 'ТРЕНИРОВКА С БОТАМИ</button></form>';
+         const roomList = '<div class="server-line"><span class="network-dot"></span><span>' + esc(networkMode === 'server' ? 'ОБЩИЙ СЕРВЕР' : base) + '</span><button class="button danger leave-server" id="change-server">ПОКИНУТЬ СЕРВЕР</button></div>' + (networkMode === 'server' ? officialStatusHTML() : '') + hostPanel() + '<div class="room-menu" data-testid="room-list">' + roomEntriesHTML() + '</div><div class="menu-actions">' + button('НОВАЯ ОПЕРАЦИЯ', 'new-operation', 'plus', 'primary large') + button('ОБНОВИТЬ', 'refresh-rooms', 'refresh') + '</div>';
+-        main.innerHTML = '<canvas id="menu-canvas" aria-hidden="true"></canvas><div class="menu-vignette"></div><section class="main-brand"><span class="edition">МОРСКОЙ БОЙ</span><h1>ABYSS<br><b>FLEET</b></h1><div class="brand-rule"></div><p>Все против всех</p><span class="build-number">0.7.1</span></section><section class="menu-console"><div class="menu-title"><span class="small-rule"></span><h2>' + (serverConnected ? 'ОПЕРАЦИИ' : 'НАЧАТЬ ИГРУ') + '</h2></div>' + (serverConnected ? roomList : connect) + (state && state.phase !== 'finished' ? button('ВЕРНУТЬСЯ В БОЙ', 'return-game', 'arrowleft', 'large') : '') + '<div class="menu-utility">' + (serverConnected ? button('ПРОФИЛЬ', 'menu-profile', 'user') + button('РЕЙТИНГ', 'menu-rating', 'cup') : '') + button('ПРАВИЛА', 'menu-guide', 'info') + button('НАСТРОЙКИ', 'menu-settings', 'settings') + '</div>' + (window.__TAURI__ && !config.mobile ? '<button class="text-button quit-button" id="quit-game">ВЫЙТИ ИЗ ИГРЫ</button>' : '') + '</section>';
++        main.innerHTML = '<canvas id="menu-canvas" aria-hidden="true"></canvas><div class="menu-vignette"></div><section class="main-brand"><span class="edition">МОРСКОЙ БОЙ</span><h1>ABYSS<br><b>FLEET</b></h1><div class="brand-rule"></div><p>Все против всех</p><span class="build-number">0.7.2</span></section><section class="menu-console"><div class="menu-title"><span class="small-rule"></span><h2>' + (serverConnected ? 'ОПЕРАЦИИ' : 'НАЧАТЬ ИГРУ') + '</h2></div>' + (serverConnected ? roomList : connect) + (state && state.phase !== 'finished' ? button('ВЕРНУТЬСЯ В БОЙ', 'return-game', 'arrowleft', 'large') : '') + '<div class="menu-utility">' + (serverConnected ? button('ПРОФИЛЬ', 'menu-profile', 'user') + button('РЕЙТИНГ', 'menu-rating', 'cup') : '') + button('ПРАВИЛА', 'menu-guide', 'info') + button('НАСТРОЙКИ', 'menu-settings', 'settings') + '</div>' + (window.__TAURI__ && !config.mobile ? '<button class="text-button quit-button" id="quit-game">ВЫЙТИ ИЗ ИГРЫ</button>' : '') + '</section>';
+         drawMenuArt();
+         bindHostPanel();
+         $('#connect-nickname')?.addEventListener('change', e => saveNickname(e.target.value));
+@@ -855,8 +861,8 @@
+             else if (!editFleet) renderLobby();
+             else updateLobbyRoster();
+         }
+-        else if ((changed || ratingChanged) && view === 'results')
+-            renderResults();
++        if ((changed || ratingChanged) && $('#modal-root [data-modal-kind="battle-stats"]'))
++            refreshBattleStats();
+         if (!first) {
+             for (const e of fresh) {
+                 if (e.weapon === 'radar' && e.kind === 'radar')
+@@ -899,15 +905,13 @@
+                 count.textContent = result.seconds;
+         }
+         if (result.completed) {
+-            view = 'results';
+-            render();
++            gameAudio.setScene('results', state.format);
+             sound('win');
+-        }
+-    }
+-    function render() { screenEntrance(!state || view === 'directory' ? 'directory' : view === 'results' ? 'results' : state.phase === 'lobby' ? 'lobby' : 'battle'); cancelAnimationFrame(menuFrame); if (!state || view === 'directory')
++            showBattleStats(true);
++        }
++    }
++    function render() { screenEntrance(!state || view === 'directory' ? 'directory' : state.phase === 'lobby' ? 'lobby' : 'battle'); cancelAnimationFrame(menuFrame); if (!state || view === 'directory')
+         renderDirectory();
+-    else if (view === 'results')
+-        renderResults();
+     else if (state.phase === 'lobby')
+         renderLobby();
+     else {
+@@ -1051,7 +1055,7 @@
+         cancelAnimationFrame(menuFrame);
+         document.body.classList.add('in-battle');
+         main.className = 'battle-screen';
+-        main.innerHTML = '<header class="battle-hud"><button class="icon-button" id="battle-menu" aria-label="Меню">' + ico('settings') + '</button><div class="turn-heading"><span id="turn-status"></span><strong id="turn-name"></strong><small id="visual-action-label" class="visual-action-label" aria-live="polite"></small></div><div class="turn-clock"><span id="turn-time">45</span><small>СЕК</small></div><div class="battle-counters"><span>РАУНД <b id="round-value"></b></span><span>ФЛОТЫ <b id="alive-value"></b></span></div><div class="combat-points" id="combat-points"><span>БОЕВЫЕ ОЧКИ</span><strong id="points-value">0</strong><small id="points-gain"></small></div><button class="icon-button" id="battle-profile" aria-label="Личное дело">' + ico('user') + '</button><button class="icon-button" id="battle-stats" aria-label="Статистика">' + ico('chart') + '</button><button class="icon-button" id="battle-sound" aria-label="Звук"></button></header><div class="turn-queue" id="turn-queue"></div><section class="battle-stage"><canvas id="battle-canvas" aria-label="Поля всех игроков. Для атаки нажмите клетку противника." tabindex="0"></canvas><div id="final-review-overlay" class="final-review-overlay" role="status"><strong>ВСЕ ФЛОТЫ РАСКРЫТЫ</strong><span>Обзор расположения кораблей <b id="review-count">10</b> сек</span></div><div class="camera-controls"><button id="camera-zoom-in" class="icon-button" aria-label="Приблизить">+</button><button id="camera-zoom-out" class="icon-button" aria-label="Отдалить">-</button><button id="camera-perspective" class="icon-button" aria-label="Переключить вид 2D или 3D" title="Переключить вид 2D или 3D">' + '<span id="view-mode-label">3D</span></button><button id="camera-planner" class="icon-button" aria-label="Планировщик маршрута" title="Планировщик маршрута"><span>МАРШРУТ</span></button><button id="camera-fit" class="icon-button" aria-label="Все поля">' + ico('grid') + '</button></div><aside id="route-planner" class="route-planner" hidden><header><strong>МАРШРУТ СТРЕЛЬБЫ</strong><button id="route-close" class="icon-button" title="Закрыть">×</button></header><p id="route-status">Нажмите «Добавить точки», затем отмечайте клетки на полях.</p><div id="route-points" class="route-points"></div><div class="route-buttons"><button class="button" id="route-edit">ДОБАВИТЬ ТОЧКИ</button><button class="button primary" id="route-run">ЗАПУСК</button><button class="button" id="route-clear">ОЧИСТИТЬ</button></div></aside><div class="camera-help">КОЛЕСО - МАСШТАБ <span>/</span> ПРОБЕЛ + МЫШЬ - СДВИГ <span>/</span> F - ВСЕ ПОЛЯ</div><div class="aim-readout"><span id="aim-target">ВЫБЕРИТЕ ЦЕЛЬ НА ПОЛЕ</span><strong id="aim-coordinate"></strong><span id="preview-description"></span></div></section><footer class="battle-bottom"><div class="weapon-brief"><strong id="weapon-title"></strong><span id="weapon-description"></span><small id="combo-hint"></small></div><div class="arsenal-controls"><div class="weapon-groups" role="tablist" aria-label="Вооружение">' + Object.entries(WEAPON_GROUPS).map(([key, g]) => '<button class="text-button" data-weapon-group="' + key + '" role="tab">' + g.name + '</button>').join('') + '</div><div class="weapon-rack" id="weapon-rack">' + Object.entries(WEAPONS).map(([key, w]) => '<button class="weapon" data-weapon="' + key + '" data-testid="weapon-' + key + '"><kbd>' + w.key + '</kbd><span class="weapon-stock"></span>' + ico(key) + '<strong>' + w.name + '</strong><span class="weapon-price"></span></button>').join('') + '</div></div><div class="multishot-controls" id="multishot-controls" hidden><span>СНАРЯДЫ</span><div>' + button('-', 'multishot-minus') + '<strong id="multishot-count">2</strong>' + button('+', 'multishot-plus') + '</div><small id="multishot-cost"></small></div><div class="battle-actions"><button class="button" id="pass-turn" data-testid="pass-turn">' + ico('pass') + 'ПРОПУСТИТЬ</button><button class="button primary" id="touch-confirm" data-testid="touch-confirm" disabled>ОГОНЬ</button><button class="text-button" id="touch-clear">СБРОСИТЬ</button><button class="button cancel-plan-button" id="cancel-team-plan" hidden>ОТМЕНИТЬ ПЛАН</button></div></footer>';
++        main.innerHTML = '<header class="battle-hud"><button class="icon-button" id="battle-menu" aria-label="Меню">' + ico('settings') + '</button><div class="turn-heading"><span id="turn-status"></span><strong id="turn-name"></strong><small id="visual-action-label" class="visual-action-label" aria-live="polite"></small></div><div class="turn-clock"><span id="turn-time">45</span><small>СЕК</small></div><div class="battle-counters"><span>РАУНД <b id="round-value"></b></span><span>ФЛОТЫ <b id="alive-value"></b></span></div><div class="combat-points" id="combat-points"><span>БОЕВЫЕ ОЧКИ</span><strong id="points-value">0</strong><small id="points-gain"></small></div><button class="icon-button" id="battle-profile" aria-label="Личное дело">' + ico('user') + '</button><button class="icon-button" id="battle-stats" aria-label="Статистика">' + ico('chart') + '</button><button class="icon-button" id="battle-sound" aria-label="Звук"></button></header><section class="battle-stage"><canvas id="battle-canvas" aria-label="Поля всех игроков. Для атаки нажмите клетку противника." tabindex="0"></canvas><div id="final-review-overlay" class="final-review-overlay" role="status"><strong>ВСЕ ФЛОТЫ РАСКРЫТЫ</strong><span>Обзор расположения кораблей <b id="review-count">10</b> сек</span></div><div class="camera-controls"><button id="camera-zoom-in" class="icon-button" aria-label="Приблизить">+</button><button id="camera-zoom-out" class="icon-button" aria-label="Отдалить">-</button><button id="camera-perspective" class="icon-button" aria-label="Переключить вид 2D или 3D" title="Переключить вид 2D или 3D">' + '<span id="view-mode-label">3D</span></button><button id="camera-planner" class="icon-button" aria-label="Планировщик маршрута" title="Планировщик маршрута"><span>МАРШРУТ</span></button><button id="camera-fit" class="icon-button" aria-label="Все поля">' + ico('grid') + '</button></div><aside id="route-planner" class="route-planner" hidden><header><strong>МАРШРУТ СТРЕЛЬБЫ</strong><button id="route-close" class="icon-button" title="Закрыть">×</button></header><p id="route-status">Нажмите «Добавить точки», затем отмечайте клетки на полях.</p><div id="route-points" class="route-points"></div><div class="route-buttons"><button class="button" id="route-edit">ДОБАВИТЬ ТОЧКИ</button><button class="button primary" id="route-run">ЗАПУСК</button><button class="button" id="route-clear">ОЧИСТИТЬ</button></div></aside><div class="camera-help">КОЛЕСО - МАСШТАБ <span>/</span> ПРОБЕЛ + МЫШЬ - СДВИГ <span>/</span> F - ВСЕ ПОЛЯ</div><div class="aim-readout"><span id="aim-target">ВЫБЕРИТЕ ЦЕЛЬ НА ПОЛЕ</span><strong id="aim-coordinate"></strong><span id="preview-description"></span></div></section><footer class="battle-bottom"><div class="weapon-brief"><strong id="weapon-title"></strong><span id="weapon-description"></span><small id="combo-hint"></small></div><div class="arsenal-controls"><div class="weapon-groups" role="tablist" aria-label="Вооружение">' + Object.entries(WEAPON_GROUPS).map(([key, g]) => '<button class="text-button" data-weapon-group="' + key + '" role="tab">' + g.name + '</button>').join('') + '</div><div class="weapon-rack" id="weapon-rack">' + Object.entries(WEAPONS).map(([key, w]) => '<button class="weapon" data-weapon="' + key + '" data-testid="weapon-' + key + '"><kbd>' + w.key + '</kbd><span class="weapon-stock"></span>' + ico(key) + '<strong>' + w.name + '</strong><span class="weapon-price"></span></button>').join('') + '</div></div><div class="multishot-controls" id="multishot-controls" hidden><span>СНАРЯДЫ</span><div>' + button('-', 'multishot-minus') + '<strong id="multishot-count">2</strong>' + button('+', 'multishot-plus') + '</div><small id="multishot-cost"></small></div><div class="battle-actions"><button class="button" id="pass-turn" data-testid="pass-turn">' + ico('pass') + 'ПРОПУСТИТЬ</button><button class="button primary" id="touch-confirm" data-testid="touch-confirm" disabled>ОГОНЬ</button><button class="text-button" id="touch-clear">СБРОСИТЬ</button><button class="button cancel-plan-button" id="cancel-team-plan" hidden>ОТМЕНИТЬ ПЛАН</button></div></footer>';
+         scene = new BattleScene($('#battle-canvas'), { onAim: aim => { presenceAim = aim; if (aim) {
+                 targetId = aim.playerId;
+                 updateAim(aim);
+@@ -1074,7 +1078,7 @@
+             scene.beginReveal();
+         $('#battle-menu').onclick = showPause;
+         $('#battle-profile').onclick = () => showProfile();
+-        $('#battle-stats').onclick = () => setView('results');
++        $('#battle-stats').onclick = showBattleStats;
+         $('#battle-sound').onclick = toggleSound;
+         $('#camera-zoom-in').onclick = () => scene.zoom(1.35);
+         $('#camera-zoom-out').onclick = () => scene.zoom(1 / 1.35);
+@@ -1148,10 +1152,6 @@
+         $('#combat-points>span').textContent = teams ? 'ОЧКИ КОМАНДЫ' : 'БОЕВЫЕ ОЧКИ';
+         $('#combat-points').classList.toggle('spectating', spectating);
+         $('#points-gain').textContent = teams ? (myTeam()?.reserved_points ? 'В ПЛАНАХ: ' + myTeam().reserved_points + ' / СВОБОДНО: ' + Math.max(0, myTeam().combat_points - myTeam().reserved_points) : 'ОБЩИЙ ЗАПАС / +1, +2, +3') : state.mode === 'advanced' ? '+1 ПОПАДАНИЕ / +2 КОРАБЛЬ' : '';
+-        const queue = $('#turn-queue'), scroll = queue.scrollLeft;
+-        const queueMarkup = state.players.map((p, i) => '<span class="queue-player ' + ((teams ? p.team_id === state.current_team_id : p.id === state.current_player_id) ? 'current ' : '') + (sameTeam(p.id) ? 'ally ' : '') + (!p.alive ? 'eliminated' : '') + '" data-turn-player="' + esc(p.id) + '"><i>' + String(i + 1).padStart(2, '0') + '</i>' + esc(p.name) + playerPing(p) + (p.id === state.you ? '<small>ВЫ</small>' : '') + (teams && p.alive ? '<small class="plan-state ' + (p.planned ? 'ready' : '') + '">' + (p.planned ? 'ГОТОВ' : p.team_id === state.current_team_id ? 'ВЫБИРАЕТ' : '') + '</small>' : '') + '</span>').join('');
+-        if (queue.innerHTML !== queueMarkup) queue.innerHTML = queueMarkup;
+-        queue.scrollLeft = scroll;
+         for (const b of $$('[data-weapon]')) {
+             const key = b.dataset.weapon, w = WEAPONS[key], cost = weaponCost(key), reason = unavailable(key, true);
+             b.disabled = !!reason;
+@@ -1543,26 +1543,78 @@
+             presenceReadBusy = false;
+         }
+     }
+-    function renderResults() {
++    // Match statistics are an overlay. Opening them never destroys the battle scene
++    // or rebuilds the canvas, so the camera, aim and teammates remain intact.
++    const BATTLE_STAT_COLUMNS = [['damage', 'УРОН'], ['sunk', 'КОРАБЛИ'], ['kills', 'ФЛОТЫ'], ['accuracy', 'ТОЧНОСТЬ'], ['hits', 'ПОПАДАНИЯ'], ['points_earned', 'НАБРАНО ОЧКОВ'], ['points_spent', 'ПОТРАЧЕНО'], ['radars', 'РАДАРЫ'], ['mines_triggered', 'МИНЫ'], ['interceptions', 'ПЕРЕХВАТЫ']];
++    function battleStatsKey() {
++        if (!state) return '';
++        return JSON.stringify([state.id, state.phase, state.round, state.winner_id,
++            state.winner_team_id, state.rating?.status, state.rating?.reason,
++            state.players.map(p => [p.id, p.name, p.alive, p.place, p.rating, p.stats])]);
++    }
++    function battleStatsHTML() {
++        const finished = state.phase === 'finished';
++        const winner = playerById(state.winner_id);
++        const winnerName = teamGame() ? teamName(state.winner_team_id) : winner?.name || '—';
++        const isWinner = p => finished && (teamGame() ? p.team_id === state.winner_team_id : p.id === state.winner_id);
++        const ranked = [...state.players].sort((a, b) => (a.place ?? 9999) - (b.place ?? 9999)
++            || (a.id === state.winner_id ? -1 : b.id === state.winner_id ? 1
++            : Number(b.alive) - Number(a.alive) || (b.stats?.damage || 0) - (a.stats?.damage || 0)));
++        const maxima = Object.fromEntries(BATTLE_STAT_COLUMNS.map(([key]) =>
++            [key, Math.max(0, ...state.players.map(p => Number(p.stats?.[key]) || 0))]));
++        const ratingStatus = state.rating?.status === 'settled' ? 'Рейтинг сохранён'
++            : state.rating?.status === 'pending' ? 'Рейтинг сохраняется'
++            : state.rating?.reason || 'Рейтинг матча';
++        return '<div class="battle-stats-summary"><div><small>' + (finished ? 'ПОБЕДИТЕЛЬ' : 'ТЕКУЩИЕ РЕЗУЛЬТАТЫ') + '</small><h3>'
++            + esc(finished ? winnerName : state.name || 'Морской бой') + '</h3></div><div class="battle-stats-meta"><span>'
++            + state.players.length + ' ИГРОКОВ</span><span>' + state.round + ' РАУНД</span><span>'
++            + esc(ratingStatus) + '</span></div></div>'
++            + '<div class="battle-stats-cards">' + ranked.map((p, i) => {
++                const ratingValue = p.rating?.after ?? p.rating?.value;
++                const rating = ratingValue != null && Number.isFinite(Number(ratingValue)) ? skillLevelBadge(Number(ratingValue), p.rating, true) + '<span>' + esc(ratingValue) + ' ELO</span>' : '<span>БЕЗ РЕЙТИНГА</span>';
++                return '<article class="battle-stats-card ' + (isWinner(p) ? 'winner' : '') + '"><header><div class="battle-stats-identity"><span class="battle-stats-place">'
++                    + String(p.place || i + 1).padStart(2, '0') + '</span><strong>' + esc(p.name) + '</strong>'
++                    + (p.id === state.you ? '<small>ВЫ</small>' : '') + '</div><div class="battle-stats-rating">' + rating + '</div></header>'
++                    + '<div class="battle-stats-state">' + (isWinner(p) ? 'ПОБЕДИТЕЛЬ' : p.alive ? 'ФЛОТ В СТРОЮ' : 'ФЛОТ ПОТОПЛЕН') + '</div>'
++                    + '<div class="battle-stats-metrics">' + BATTLE_STAT_COLUMNS.map(([key, label]) => {
++                        const value = Number(p.stats?.[key]) || 0;
++                        const best = key !== 'points_spent' && maxima[key] > 0 && value === maxima[key];
++                        return '<div class="battle-stats-metric ' + (best ? 'best' : '') + '"><small>' + label + '</small><strong>'
++                            + value + (key === 'accuracy' ? '%' : '') + '</strong></div>';
++                    }).join('') + '</div></article>';
++            }).join('') + '</div><footer class="battle-stats-actions">'
++            + button('СОХРАНИТЬ CSV', 'stats-export-csv', 'save')
++            + (finished ? button('КОМНАТЫ', 'stats-directory', 'server') : '')
++            + button('ЗАКРЫТЬ', 'stats-close', 'close', 'primary') + '</footer>';
++    }
++    function bindBattleStatsActions() {
++        $('#stats-export-csv')?.addEventListener('click', exportResults);
++        $('#stats-directory')?.addEventListener('click', () => { closeModal(true); showDirectory(); });
++        $('#stats-close')?.addEventListener('click', () => closeModal());
++    }
++    function refreshBattleStats() {
++        const panel = $('#modal-root [data-modal-kind="battle-stats"]');
++        if (!panel || !state) return;
++        const key = battleStatsKey();
++        if (panel.dataset.statsKey === key) return;
++        const body = $('.modal-body', panel), scrollTop = body.scrollTop;
++        body.innerHTML = battleStatsHTML();
++        body.scrollTop = scrollTop;
++        panel.dataset.statsKey = key;
++        bindBattleStatsActions();
++    }
++    function showBattleStats(auto = false) {
++        if (!state || !['battle', 'finished'].includes(state.phase)) return;
+         if (state.phase === 'finished' && finalReview.blocking) {
+-            view = 'battle';
+-            mountBattle();
+-            scene.setState(state);
+-            updateBattleHUD();
+-            return;
+-        }
+-        stopScene();
+-        gameAudio.setScene(state.phase === 'battle' ? 'battle' : 'results', state.format);
+-        main.className = 'results-screen';
+-        const finished = state.phase === 'finished', winner = playerById(state.winner_id), isWinner = p => teamGame() ? p.team_id === state.winner_team_id : p.id === state.winner_id, ranked = [...state.players].sort((a, b) => (a.place ?? 9999) - (b.place ?? 9999) || (a.id === state.winner_id ? -1 : b.id === state.winner_id ? 1 : Number(b.alive) - Number(a.alive) || b.stats.damage - a.stats.damage)), columns = [['damage', 'УРОН'], ['sunk', 'КОРАБЛИ'], ['kills', 'ФЛОТЫ'], ['accuracy', 'ТОЧНОСТЬ'], ['hits', 'ПОПАДАНИЯ'], ['points_earned', 'НАБРАНО ОЧКОВ'], ['points_spent', 'ПОТРАЧЕНО'], ['radars', 'РАДАРЫ'], ['mines_triggered', 'МИНЫ'], ['interceptions', 'ПЕРЕХВАТЫ']];
+-        const maxima = Object.fromEntries(columns.map(([key]) => [key, Math.max(0, ...state.players.map(p => p.stats[key] || 0))]));
+-        const cardsHTML = '<div class="results-cards">' + ranked.map((p,i) => '<article class="results-card ' + (isWinner(p) ? 'winner' : '') + '"><header><strong>' + esc(p.name) + '</strong><span>№' + (p.place || i + 1) + '</span></header><div class="results-card-rating">' + (p.rating ? skillLevelBadge(p.rating.after ?? p.rating.value, p.rating, true) + ' ' + esc(p.rating.after ?? p.rating.value) + ' ELO' : 'БЕЗ РЕЙТИНГА') + '</div><div class="results-card-grid">' + columns.map(([key,label]) => { const val = p.stats[key] || 0; const best = key !== 'points_spent' && maxima[key] > 0 && val === maxima[key]; return '<div class="results-stat ' + (best?'best':'') + '"><small>' + label + '</small><strong>' + val + (key === 'accuracy' ? '%' : '') + '</strong></div>'; }).join('') + '</div></article>').join('') + '</div>';
+-        main.innerHTML = '<header class="game-screen-header">' + (finished ? button('К КОМНАТАМ', 'results-directory', 'server') : button('К ПОЛЯМ', 'results-battle', 'arrowleft')) + '<div><span>' + (finished ? 'БОЙ ЗАВЕРШЁН' : 'БОЙ ПРОДОЛЖАЕТСЯ') + '</span><h1>ИТОГИ СРАЖЕНИЯ</h1></div>' + button('МЕНЮ', 'results-menu', 'settings') + '</header><section class="victory-heading">' + ico(finished ? 'cup' : 'chart') + '<div><span>' + (finished ? (teamGame() ? 'ПОБЕДИВШАЯ КОМАНДА' : 'ПОСЛЕДНИЙ ФЛОТ НА ВОДЕ') : 'ТЕКУЩИЕ РЕЗУЛЬТАТЫ') + '</span><h2>' + (finished ? esc(teamGame() ? teamName(state.winner_team_id) : winner?.name || '-') : esc(state.name)) + '</h2></div><p>' + state.players.length + ' КОМАНДИРОВ<br>' + state.round + ' РАУНДОВ<span class="results-rating-note">' + esc(state.rating?.status === 'settled' ? 'Рейтинг сохранён' : state.rating?.status === 'pending' ? 'Рейтинг сохраняется: ' + (state.rating.reason || 'повторяем запись') : state.rating?.reason || 'Рейтинговый матч') + '</span></p></section><div class="results-table-wrap"><table class="stats-table" data-testid="results-table"><thead><tr><th>КОМАНДИР</th><th>РЕЙТИНГ</th>' + columns.map(([key, label]) => '<th>' + label + '</th>').join('') + '</tr></thead><tbody>' + ranked.map((p, i) => '<tr class="' + (isWinner(p) ? 'winner' : '') + '"><td><span class="result-rank">' + String(p.place || i + 1).padStart(2, '0') + '</span><span class="result-name">' + esc(p.name) + playerPing(p) + '<small>' + (isWinner(p) ? 'ПОБЕДИТЕЛЬ' : p.alive ? 'ФЛОТ В СТРОЮ' : 'ФЛОТ ПОТОПЛЕН') + (p.id === state.you ? ' / ВЫ' : '') + '</small></span></td>' + resultRatingCell(p) + columns.map(([key]) => { const v = p.stats[key] || 0, best = key !== 'points_spent' && maxima[key] > 0 && v === maxima[key]; return '<td class="' + (best ? 'best' : '') + '"><strong>' + v + (key === 'accuracy' ? '%' : '') + '</strong>' + (best ? '<small>ЛУЧШИЙ</small>' : '') + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>' + cardsHTML + '<footer class="results-footer"><span><i></i>ЛУЧШИЕ ПОКАЗАТЕЛИ ОТМЕЧЕНЫ ЗОЛОТОМ</span>' + button('СОХРАНИТЬ CSV', 'export-results', 'save') + button('КОМНАТЫ', 'results-rooms', 'server') + '</footer>';
+-        $('#results-battle')?.addEventListener('click', () => { clearTimeout(finishTimer); setView('battle'); });
+-        $('#results-directory')?.addEventListener('click', showDirectory);
+-        $('#results-menu').onclick = showPause;
+-        $('#results-rooms').onclick = showDirectory;
+-        $('#export-results').onclick = exportResults;
++            if (!auto) toast('Итоги откроются после просмотра всех кораблей.');
++            return;
++        }
++        if (!auto && guardProfileNavigation(() => showBattleStats())) return;
++        const panel = modal(state.phase === 'finished' ? 'ИТОГИ СРАЖЕНИЯ' : 'СТАТИСТИКА БОЯ', battleStatsHTML(), true, 'battle-stats');
++        panel.classList.add('match-stats-dialog');
++        panel.dataset.statsKey = battleStatsKey();
++        bindBattleStatsActions();
++        if (!auto) $('.modal-close', panel)?.focus({ preventScroll: true });
+     }
+     function exportResults() {
+         const stats = ['shots', 'hits', 'damage', 'sunk', 'kills', 'accuracy', 'points_earned', 'points_spent', 'radars', 'mines_triggered', 'interceptions', 'turns'];
+@@ -1578,7 +1630,7 @@
+         toast('Таблица сохранена.');
+     }
+     function showPause() { if (guardProfileNavigation(showPause))
+-        return; modal('МЕНЮ', '<div class="pause-actions">' + button('ПРОДОЛЖИТЬ', 'resume-game', 'arrowleft', 'primary') + button('НАСТРОЙКИ', 'pause-settings', 'settings') + button('ПРАВИЛА', 'pause-guide', 'info') + button('ЛИЧНОЕ ДЕЛО', 'pause-profile', 'user') + button('СТАТИСТИКА', 'pause-stats', 'chart') + button('ПОКИНУТЬ ОПЕРАЦИЮ', 'pause-leave', 'logout') + (window.__TAURI__ && !config.mobile ? button('ВЫЙТИ ИЗ ИГРЫ', 'quit-game') : '') + '</div><p class="input-note">Сетевой бой продолжается, пока меню открыто.</p>'); $('#resume-game').onclick = closeModal; $('#pause-settings').onclick = showSettings; $('#pause-guide').onclick = showGuide; $('#pause-profile').onclick = () => showProfile(); $('#pause-stats').onclick = () => { closeModal(); setView('results'); }; $('#pause-leave').onclick = confirmLeave; $('#quit-game')?.addEventListener('click', quitGame); }
++        return; modal('МЕНЮ', '<div class="pause-actions">' + button('ПРОДОЛЖИТЬ', 'resume-game', 'arrowleft', 'primary') + button('НАСТРОЙКИ', 'pause-settings', 'settings') + button('ПРАВИЛА', 'pause-guide', 'info') + button('ЛИЧНОЕ ДЕЛО', 'pause-profile', 'user') + button('СТАТИСТИКА', 'pause-stats', 'chart') + button('ПОКИНУТЬ ОПЕРАЦИЮ', 'pause-leave', 'logout') + (window.__TAURI__ && !config.mobile ? button('ВЫЙТИ ИЗ ИГРЫ', 'quit-game') : '') + '</div><p class="input-note">Сетевой бой продолжается, пока меню открыто.</p>'); $('#resume-game').onclick = closeModal; $('#pause-settings').onclick = showSettings; $('#pause-guide').onclick = showGuide; $('#pause-profile').onclick = () => showProfile(); $('#pause-stats').onclick = showBattleStats; $('#pause-leave').onclick = confirmLeave; $('#quit-game')?.addEventListener('click', quitGame); }
+     function toggleSound() { muted = !muted; gameAudio.setMuted(muted); updateBattleHUD(); if (!muted)
+         sound(); }
+     async function toggleFullscreen() { try {
+@@ -1714,7 +1766,7 @@
+         } };
+     }
+     function showGuide() { if (guardProfileNavigation(showGuide))
+-        return; const ec = economy(); modal('ПРАВИЛА БОЯ', '<div class="guide-intro"><p><strong>Команда на команду:</strong> союзники видят корабли и прицелы друг друга. Очки общие. Каждый живой союзник выбирает действие и нажимает «Подтвердить план». Атаки запускаются после подтверждения всей команды. До запуска свой план можно изменить или отменить. Пропуск тоже подтверждает готовность. Индивидуального комбо в этом режиме нет.</p><p><strong>Все против всех:</strong> побеждает последний уцелевший флот. Все поля доступны одновременно. Нажмите клетку любого соперника, чтобы выстрелить.</p><p><strong>Попадание обычным выстрелом сохраняет ход</strong>, в том числе после уничтожения целого флота. Промах и любое спецоружие передают ход следующему живому игроку.</p><p>В режиме арсенала вы начинаете с 0 очков. Новая поражённая палуба: <b>+1</b>, потопленный корабль: <b>+2</b>, уничтоженный флот: <b>+3</b>. Спецоружие расходует очки и заряд. По 2 применения каждого вида, ядерный удар - 1.</p></div><div class="guide-weapons">' + Object.entries(WEAPONS).map(([key, w]) => '<article>' + ico(key) + '<div><h3>' + w.title + '<span>' + (key === 'cannon' ? 'БЕСПЛАТНО' : key === 'multishot' ? 'ОТ ' + multishotCost(2) + ' ОЧКОВ' : ec.costs[key] + ' ОЧКОВ') + '</span></h3><p>' + w.description + '</p></div></article>').join('') + '</div><div class="guide-intro"><p>Голубая рамка и плашка сверху показывают, чей ход. Золотая рамка отмечает выбранную цель. Полностью потопленные корабли соперников видны красным и горят; вокруг них отмечается свободная вода. Соседние мины эта отметка не активирует. Пока корабль жив, его силуэт скрыт. Радар видит только тот, кто его использовал. Вылетевшие игроки и подключившиеся после начала боя наблюдают за матчем. После завершения боя все корабли раскрываются на 10 секунд, затем появляется итоговая таблица. Рейтинг учитывает итоговое место в завершённых матчах между людьми без ботов.</p><p>ПК: 1-0, - и = - оружие, колесо - масштаб, пробел + перетаскивание или правая кнопка - движение карты, F - все поля, кнопка «2D/3D» - вид камеры, Escape - меню. На телефоне: горизонтальная ориентация, два пальца - масштаб, перетаскивание - карта, касание клетки - прицел, «2D/3D» - вид камеры, кнопка «Огонь» - подтверждение.</p></div>', true); }
++        return; const ec = economy(); modal('ПРАВИЛА БОЯ', '<div class="guide-intro"><p><strong>Команда на команду:</strong> союзники видят корабли и прицелы друг друга. Очки общие. Каждый живой союзник выбирает действие и нажимает «Подтвердить план». Атаки запускаются после подтверждения всей команды. До запуска свой план можно изменить или отменить. Пропуск тоже подтверждает готовность. Индивидуального комбо в этом режиме нет.</p><p><strong>Все против всех:</strong> побеждает последний уцелевший флот. Все поля доступны одновременно. Нажмите клетку любого соперника, чтобы выстрелить.</p><p><strong>Попадание обычным выстрелом сохраняет ход</strong>, в том числе после уничтожения целого флота. Промах и любое спецоружие передают ход следующему живому игроку.</p><p>В режиме арсенала вы начинаете с 0 очков. Новая поражённая палуба: <b>+1</b>, потопленный корабль: <b>+2</b>, уничтоженный флот: <b>+3</b>. Спецоружие расходует очки и заряд. По 2 применения каждого вида, ядерный удар - 1.</p></div><div class="guide-weapons">' + Object.entries(WEAPONS).map(([key, w]) => '<article>' + ico(key) + '<div><h3>' + w.title + '<span>' + (key === 'cannon' ? 'БЕСПЛАТНО' : key === 'multishot' ? 'ОТ ' + multishotCost(2) + ' ОЧКОВ' : ec.costs[key] + ' ОЧКОВ') + '</span></h3><p>' + w.description + '</p></div></article>').join('') + '</div><div class="guide-intro"><p>Голубая рамка и плашка сверху показывают, чей ход. Золотая рамка отмечает выбранную цель. Полностью потопленные корабли соперников видны красным и горят; вокруг них отмечается свободная вода. Соседние мины эта отметка не активирует. Пока корабль жив, его силуэт скрыт. Радар видит только тот, кто его использовал. Вылетевшие игроки и подключившиеся после начала боя наблюдают за матчем. После завершения боя все корабли раскрываются на 10 секунд, затем открывается окно итоговой статистики. Рейтинг учитывает итоговое место в завершённых матчах между людьми без ботов.</p><p>ПК: 1-0, - и = - оружие, колесо - масштаб, пробел + перетаскивание или правая кнопка - движение карты, F - все поля, кнопка «2D/3D» - вид камеры, Tab - статистика, Escape - меню. На телефоне: горизонтальная ориентация, два пальца - масштаб, перетаскивание - карта, касание клетки - прицел, «2D/3D» - вид камеры, кнопка «Огонь» - подтверждение.</p></div>', true); }
+     function confirmLeave(afterLeave = null) { if (guardProfileNavigation(() => confirmLeave(afterLeave)))
+         return; if (typeof afterLeave !== 'function')
+         afterLeave = null; modal('ПОКИНУТЬ ОПЕРАЦИЮ', '<p>' + (state?.phase === 'battle' && !isSpectator() ? 'Выход засчитывается как сдача. Ваш флот выбывает из боя.' : 'Вы покинете комнату.') + '</p><div class="modal-actions">' + button('ОСТАТЬСЯ', 'cancel-leave') + button('ПОКИНУТЬ', 'confirm-leave', 'logout', 'danger') + '</div>'); $('#cancel-leave').onclick = closeModal; $('#confirm-leave').onclick = async () => { try {
+@@ -1730,6 +1782,17 @@
+         toast(e.message, true);
+     } }; }
+     document.addEventListener('keydown', e => {
++        // Tab opens the battle statistics. Inside any dialog it retains its
++        // normal keyboard focus-navigation behavior; Escape closes the dialog.
++        if (e.key === 'Tab' && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey
++            && view === 'battle' && ['battle', 'finished'].includes(state?.phase)
++            && (!$('#modal-root').children.length || $('#modal-root [data-modal-kind="battle-stats"]'))
++            && !['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target?.tagName)) {
++            e.preventDefault();
++            if ($('#modal-root [data-modal-kind="battle-stats"]')) closeModal();
++            else showBattleStats();
++            return;
++        }
+         if (e.key === 'F11' || e.altKey && e.key === 'Enter') {
+             e.preventDefault();
+             toggleFullscreen();
+--- a/web/config.json
++++ b/web/config.json
+@@ -1,4 +1,4 @@
+ {
+-  "version": "0.7.1",
++  "version": "0.7.2",
+   "official_server_url": "http://51.195.41.181:8787"
+ }
+--- a/web/hotfix.css
++++ b/web/hotfix.css
+@@ -106,3 +106,102 @@
+ /* Consistent pointer feedback, not a cursor that changes into a spinner. */
+ .battle-stage,.battle-stage canvas{cursor:var(--game-cursor,default)!important}
+ .battle-stage button{cursor:var(--game-pointer,pointer)!important}
++
++/* v0.7.2 - statistics are now a dialog over the live battlefield. */
++.modal.match-stats-dialog {
++  display:flex;
++  flex-direction:column;
++  width:min(1120px,96vw)!important;
++  max-width:1120px;
++  max-height:91dvh!important;
++  overflow:hidden!important;
++  min-width:0;
++}
++.modal.match-stats-dialog > header {flex:none;min-height:56px}
++.modal.match-stats-dialog > .modal-body {
++  flex:1;
++  min-width:0;
++  min-height:0;
++  padding:clamp(12px,1.8vw,22px);
++  overflow-x:hidden;
++  overflow-y:auto;
++  overscroll-behavior:contain;
++  scrollbar-width:thin;
++}
++.battle-stats-summary {
++  display:flex;
++  justify-content:space-between;
++  align-items:center;
++  gap:20px;
++  padding:4px 2px 18px;
++  border-bottom:1px solid #41616a;
++}
++.battle-stats-summary>div:first-child{min-width:0}
++.battle-stats-summary small{color:#91abae;font:12px Terminal,monospace;letter-spacing:1px}
++.battle-stats-summary h3{margin-top:7px;line-height:1.2;overflow-wrap:anywhere;font:600 clamp(21px,2.1vw,30px) Interface,sans-serif;color:#d4be89}
++.battle-stats-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:44%;font:11px Terminal,monospace;color:#9ebabe;text-align:right}
++.battle-stats-meta span:last-child{color:#c6b585}
++.battle-stats-cards {
++  display:grid;
++  grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));
++  gap:12px;
++  padding:16px 0 8px;
++  align-content:start;
++}
++.battle-stats-card{min-width:0;padding:16px;background:linear-gradient(145deg,#193640,#0e2833);border:1px solid #36535f}
++.battle-stats-card.winner{border-color:#b9a16f}
++.battle-stats-card>header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
++.battle-stats-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
++.battle-stats-identity strong{font:600 clamp(15px,1.2vw,20px) Interface,sans-serif;color:#e0e6dd;white-space:normal;overflow-wrap:anywhere}
++.battle-stats-place{font:14px Terminal,monospace;color:#cebb83;flex:none}
++.battle-stats-identity small{font:10px Terminal,monospace;color:#95b9ac;letter-spacing:.5px;flex:none}
++.battle-stats-rating{display:flex;align-items:center;gap:5px;font:12px Terminal,monospace;color:#d6bb84;flex:none;white-space:nowrap}
++.battle-stats-rating .skill-level{transform:scale(.85)}
++.battle-stats-state{margin:8px 0 12px;color:#8da8ad;font:11px Terminal,monospace;letter-spacing:.7px}
++.battle-stats-card.winner .battle-stats-state{color:#ddc590}
++.battle-stats-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
++.battle-stats-metric{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:7px;border:1px solid #2e4c57;padding:8px 9px}
++.battle-stats-metric small{color:#a5bec3;font:11px/1.35 Terminal,monospace;overflow-wrap:anywhere}
++.battle-stats-metric strong{color:#d8e4e0;font:600 16px Terminal,monospace;white-space:nowrap}
++.battle-stats-metric.best strong{color:#e4c680}
++.battle-stats-actions{position:sticky;bottom:-1px;display:flex;justify-content:flex-end;gap:10px;background:#102732;padding:13px 2px 1px;margin-top:8px;border-top:1px solid #45606b;z-index:1;flex-wrap:wrap}
++.battle-stats-actions .button{min-height:39px;font-size:12px}
++@media (max-width:740px){
++ .modal.match-stats-dialog{width:98vw!important;max-height:96dvh!important}
++ .battle-stats-summary{align-items:flex-start;gap:9px}
++ .battle-stats-meta{font-size:9px;min-width:115px}
++ .battle-stats-card{padding:10px}
++ .battle-stats-metrics{gap:4px}
++ .battle-stats-metric{padding:5px}
++ .battle-stats-metric small{font-size:10px}
++ .battle-stats-metric strong{font-size:14px}
++ .battle-stats-actions .button{font-size:10px;min-height:33px;padding:7px}
++}
++/* The route button stays inside its own hitbox at every UI scale. */
++.camera-controls>.icon-button {align-self:flex-end}
++.camera-controls #camera-planner{
++  width:72px!important;
++  min-width:72px!important;
++  height:44px;
++  padding:0 4px!important;
++  overflow:hidden;
++}
++.camera-controls #camera-planner span{
++  display:block;
++  font:10px/1.2 Terminal,monospace!important;
++  letter-spacing:0!important;
++  text-align:center;
++  white-space:nowrap;
++  max-width:100%;
++}
++/* Weapon names use up to two lines instead of silently vanishing. */
++.weapon-rack .weapon strong{
++  font-size:clamp(10px,.72vw,14px)!important;
++  white-space:normal!important;
++  overflow:visible!important;
++  text-overflow:clip!important;
++  overflow-wrap:anywhere;
++  max-width:100%;
++  line-height:1.15!important;
++  text-align:center;
++}
