@@ -10,6 +10,7 @@ on:
       - 'ABYSS-FLEET-0.7.0-Source.zip'
       - '.github/workflows/build.yml'
       - 'hotfix/apply_v071.py'
+      - 'hotfix/v072.patch'
 
 permissions:
   contents: read
@@ -32,6 +33,9 @@ jobs:
           test -f source/ABYSS-FLEET-Source/Cargo.toml
       - name: Apply v0.7.1 game hotfix
         run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
+      - name: Apply v0.7.2 statistics and battle UI fixes
+        working-directory: source/ABYSS-FLEET-Source
+        run: git apply ../../hotfix/v072.patch
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
@@ -68,6 +72,9 @@ jobs:
           if (!(Test-Path 'source/ABYSS-FLEET-Source/desktop/Cargo.toml')) { throw 'Invalid source archive' }
       - name: Apply v0.7.1 game hotfix
         run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
+      - name: Apply v0.7.2 statistics and battle UI fixes
+        working-directory: source/ABYSS-FLEET-Source
+        run: git apply ../../hotfix/v072.patch
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
@@ -113,6 +120,9 @@ jobs:
           if (!(Test-Path 'source/ABYSS-FLEET-Source/launcher/Cargo.toml')) { throw 'Launcher source is missing' }
       - name: Apply v0.7.1 game hotfix
         run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
+      - name: Apply v0.7.2 statistics and battle UI fixes
+        working-directory: source/ABYSS-FLEET-Source
+        run: git apply ../../hotfix/v072.patch
       - name: Validate patched JavaScript
         run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
