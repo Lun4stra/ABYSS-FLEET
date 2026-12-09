@@ -1,0 +1,26 @@
+ABYSS FLEET 0.7.0 - ОБНОВЛЕНИЕ VPS (/home/ubuntu)
+
+1. С Windows загрузи новый сервер:
+   scp abyss-server-linux-x64.tar.gz ubuntu@51.195.41.181:/home/ubuntu/
+
+2. На VPS:
+   cd /home/ubuntu
+   sudo systemctl show abyss-fleet -p ExecStart
+   mkdir -p abyss-update
+   tar -xzf abyss-server-linux-x64.tar.gz -C abyss-update
+   sudo systemctl stop abyss-fleet
+   cp abyss-server abyss-server.bak
+   sudo install -m 755 abyss-update/abyss-server /home/ubuntu/abyss-server
+   sudo systemctl start abyss-fleet
+   curl -fsS http://127.0.0.1:8787/api/health
+
+Если ExecStart указывает НЕ /home/ubuntu/abyss-server, измени
+последний путь в команде install на путь из ExecStart.
+Не удаляй базу рейтинга и server.env.
+
+"cat: Is a directory" - передан путь к папке, а не файлу.
+Папку смотри через ls -lah /home/ubuntu/ . Файл редактируй nano.
+
+EXE Windows и сервер собираются из исходников через
+GitHub -> Actions -> Build ABYSS FLEET 0.7.0 -> Run workflow.
+APK для 0.7.0 не собирается.

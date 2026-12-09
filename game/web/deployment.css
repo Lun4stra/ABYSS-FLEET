@@ -1,0 +1,19 @@
+/* Fleet drag gestures stay inside the preparation grid and never scroll the page. */
+.fleet-placement-board{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fleet-placement-board .grid-cell{cursor:inherit;transition:none!important}
+.fleet-placement-board .grid-cell:hover{background:none}
+.fleet-placement-board[data-dragging=true] .grid-cell{cursor:var(--game-pointer,pointer)}
+.fleet-placement-board .fleet-placement-canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+.fleet-placement-board[data-placement-enabled=false]{cursor:var(--game-cursor,default)}
+.fleet-selection [data-ship-index]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:var(--game-pointer,pointer)}
+.fleet-model-preview{display:block;width:126px;max-width:100%;height:38px;image-rendering:auto;pointer-events:none}
+.fleet-selection [data-ship-index][data-placed=true] .fleet-model-preview{opacity:.7}
+.fleet-selection [data-ship-index].selected .fleet-model-preview,.fleet-selection [data-ship-index]:hover .fleet-model-preview{opacity:1}
+.fleet-drag-model{position:fixed;inset:0;pointer-events:none;z-index:90;image-rendering:auto}
+#placement-status,.fleet-placement-status{width:100%;max-width:450px;min-height:2.8em;font-size:14px;line-height:1.45;color:#a8c0c2;text-align:center;transition:color .16s ease;overflow-wrap:anywhere}
+#placement-status[data-state=invalid],.fleet-placement-status[data-state=invalid]{color:#eaa18c}
+#placement-status[data-state=drag],#placement-status[data-state=committed],.fleet-placement-status[data-state=drag],.fleet-placement-status[data-state=committed]{color:#9ed6c4}
+#placement-status[data-state=disabled],.fleet-placement-status[data-state=disabled]{color:#77919a}
+.placement-help-key{font:inherit;border:1px solid #536e75;border-radius:2px;padding:1px 5px;color:#c2d2c8}
+@media(max-height:520px) and (orientation:landscape){#placement-status,.fleet-placement-status{font-size:12px;line-height:1.35;min-height:2.6em;max-width:320px}}
+@media(prefers-reduced-motion:reduce){#placement-status,.fleet-placement-status{transition:none}}

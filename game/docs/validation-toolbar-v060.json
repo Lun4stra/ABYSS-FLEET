@@ -1,0 +1,61 @@
+{
+  "count": 13,
+  "checks": [
+    "844x390: the real canvas ends before the separate camera toolbar lane",
+    "844x390: overview keeps every fleet clear of the camera controls",
+    "844x390: enlarged overview headers and counters fit within the available height",
+    "844x390: focusing a fleet also keeps its larger labels inside the map",
+    "844x390: targeting still maps the resized focused board to its exact cell",
+    "844x390: the unobscured camera zoom button operates the map",
+    "667x375: the real canvas ends before the separate camera toolbar lane",
+    "667x375: overview keeps every fleet clear of the camera controls",
+    "667x375: enlarged overview headers and counters fit within the available height",
+    "667x375: focusing a fleet also keeps its larger labels inside the map",
+    "667x375: targeting still maps the resized focused board to its exact cell",
+    "667x375: the unobscured camera zoom button operates the map",
+    "Toolbar clearance, resize, focus and aiming produce no JavaScript errors"
+  ],
+  "errors": [],
+  "cases": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "canvas": {
+        "x": 0,
+        "y": 82,
+        "width": 788,
+        "height": 210
+      },
+      "toolbar": {
+        "x": 797,
+        "y": 92,
+        "width": 37,
+        "height": 164
+      }
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "canvas": {
+        "x": 0,
+        "y": 82,
+        "width": 611,
+        "height": 195
+      },
+      "toolbar": {
+        "x": 624,
+        "y": 90,
+        "width": 35,
+        "height": 155
+      }
+    }
+  ],
+  "source_preview": true,
+  "server_binary_sha256": "aa78a3b6c238439d7b0661be0ccae7c636bf30182e16835ad3c6a9b339f023c9",
+  "scene_sha256": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258",
+  "css_sha256": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d"
+}

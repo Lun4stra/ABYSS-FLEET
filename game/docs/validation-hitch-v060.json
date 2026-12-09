@@ -1,0 +1,34 @@
+{
+  "version": "0.6.0",
+  "preview_only": true,
+  "checks": [
+    "The focused mine test uses the real 0.6.0 host",
+    "cannon-normal: every direct counterstrike contact preserves the exact authoritative offset",
+    "cannon-normal: the mine belongs to the defender and retaliates on the attacker field",
+    "cannon-normal: counterblast uses a short fixed delay independent of board distance and zoom",
+    "cannon-normal: there is no moving mine path, travel duration or arrival stage",
+    "cannon-normal: the real 280 ms main-thread hitch completed across the counterstrike",
+    "cannon-normal: all counterstrike cells stay visually masked before the direct explosion",
+    "cannon-normal: frames show the original mine but never a flying or arriving object",
+    "cannon-normal: actual mine-model drawing stays only on the source field before detonation",
+    "cannon-normal: source cues are followed once by the direct attacker-field explosion cue",
+    "cannon-normal: the counterblast sound comes from the attacker field",
+    "cannon-normal: every authoritative counterstrike cell impacts once at its own scheduled contact",
+    "cannon-normal: the mine sequence preserves the user camera",
+    "No JavaScript errors occurred in any direct mine scenario"
+  ],
+  "count": 14,
+  "errors": [],
+  "cases": [
+    {
+      "name": "cannon-normal",
+      "counterstrike_delay_ms": 60,
+      "source_target_distance_px": 588.76715690842,
+      "impact_callbacks": 9,
+      "mine_model_draws": 19
+    }
+  ],
+  "server_binary_sha256": "aa78a3b6c238439d7b0661be0ccae7c636bf30182e16835ad3c6a9b339f023c9",
+  "scene_sha256": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258",
+  "scope": "Real HTTP cannon and torpedo mine triggers, normal/reduced, actual mine-model draw calls and damage masks."
+}

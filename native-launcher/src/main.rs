@@ -2,7 +2,7 @@
 
 mod updater;
 
-use eframe::egui::{self, Align, Color32, FontFamily, FontId, RichText, Stroke, TextureHandle};
+use eframe::egui::{self, Align, Color32, FontFamily, RichText, Stroke, TextureHandle};
 use std::{
     process::{Child, Command},
     sync::mpsc::{self, Receiver, Sender},
@@ -76,11 +76,11 @@ fn install_game_fonts(ctx: &egui::Context) {
     style.visuals = egui::Visuals::dark();
     style.visuals.override_text_color = Some(PALE);
     style.visuals.widgets.noninteractive.bg_fill = PANEL;
-    style.visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, PALE);
+    style.visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, PALE);
     style.visuals.widgets.inactive.bg_fill = Color32::from_rgb(21, 56, 67);
-    style.visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, PALE);
+    style.visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, PALE);
     style.visuals.widgets.hovered.bg_fill = Color32::from_rgb(28, 79, 87);
-    style.visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, AQUA);
+    style.visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, AQUA);
     style.visuals.widgets.active.bg_fill = Color32::from_rgb(32, 99, 99);
     style.visuals.selection.bg_fill = Color32::from_rgb(26, 107, 96);
     style.spacing.item_spacing = egui::vec2(10.0, 10.0);
@@ -95,7 +95,7 @@ fn action_button(
             .color(if primary { BG } else { PALE }),
     )
     .fill(if primary { AQUA } else { Color32::from_rgb(24, 67, 75) })
-    .stroke(Stroke::new(1.0, if primary { AQUA } else { BORDER }))
+    .stroke(Stroke::new(1.0_f32, if primary { AQUA } else { BORDER }))
     .corner_radius(6)
     .min_size(egui::vec2(width.max(80.0), 47.0));
     ui.add_enabled(enabled, button).clicked()
@@ -146,6 +146,8 @@ impl Launcher {
         self.task = Some(task);
         self.error = None;
         self.progress = 0.0;
+        self.downloaded = 0;
+        self.total = 0;
         self.stage = match task {
             Task::Check => "Проверка GitHub Releases",
             Task::Install => "Начинаем загрузку",
@@ -253,7 +255,7 @@ impl Launcher {
             });
             ui.with_layout(egui::Layout::right_to_left(Align::Center), |ui| {
                 ui.vertical(|ui| {
-                    ui.label(RichText::new("LAUNCHER v0.7.2").color(GOLD).size(13.0));
+                    ui.label(RichText::new(concat!("LAUNCHER v",env!("CARGO_PKG_VERSION"))).color(GOLD).size(13.0));
                     ui.label(
                         RichText::new(if self.online { "● GitHub доступен" } else { "● Локальный режим" })
                             .color(if self.online { AQUA } else { MUTED }).size(12.0),
@@ -266,27 +268,25 @@ impl Launcher {
     fn hero(&mut self, ui: &mut egui::Ui, width: f32, running: bool) {
         egui::Frame::new()
             .fill(PANEL)
-            .stroke(Stroke::new(1.0, BORDER))
+            .stroke(Stroke::new(1.0_f32, BORDER))
             .inner_margin(18)
             .corner_radius(8)
             .show(ui, |ui| {
                 ui.set_width(width - 36.0);
-                ui.label(RichText::new("ТАКТИЧЕСКИЙ МОРСКОЙ БОЙ").color(GOLD).size(12.0));
-                ui.add_space(8.0);
-                ui.label(RichText::new("ТВОЙ ФЛОТ.").strong().size(35.0).color(PALE));
-                ui.label(RichText::new("ТВОИ ПРАВИЛА.").strong().size(35.0).color(AQUA));
-                ui.add_space(8.0);
-                ui.label(
-                    RichText::new("Сражайся с противниками или командой. Лаунчер сам проверяет обновления игры на GitHub.")
-                        .size(14.0).color(MUTED),
-                );
-                ui.add_space(12.0);
-                ui.vertical_centered(|ui| {
-                    let available_height = ui.available_height();
-                    let icon_size = available_height.clamp(120.0, 210.0);
-                    ui.image((self.image.id(), egui::vec2(icon_size, icon_size)));
-                });
-                ui.add_space(10.0);
+                ui.heading("ABYSS FLEET");
+                ui.add_space(6.0);
+                ui.label("Папка игры");
+                ui.label(updater::install_root().join("current").display().to_string());
+                if ui.add_enabled(!self.busy && !running,egui::Button::new("Выбрать папку…")).clicked() {
+                    if let Some(parent)=rfd::FileDialog::new().set_title("Где установить ABYSS FLEET?").pick_folder() {
+                        match updater::select_parent(&parent) {
+                            Ok(()) => { self.local=updater::local_game(); self.begin(Task::Check); }
+                            Err(error) => self.error=Some(error),
+                        }
+                    }
+                }
+                ui.label(RichText::new("При смене папки прежняя копия сохраняется.").size(12.0).color(MUTED));
+                ui.add_space(18.0);
                 ui.horizontal(|ui| {
                     let space = ui.available_width();
                     let play_enabled = !matches!(self.task, Some(Task::Install | Task::Restore))
@@ -316,7 +316,7 @@ impl Launcher {
     fn status(&mut self, ui: &mut egui::Ui, width: f32, running: bool) {
         egui::Frame::new()
             .fill(PANEL_DEEP)
-            .stroke(Stroke::new(1.0, BORDER))
+            .stroke(Stroke::new(1.0_f32, BORDER))
             .inner_margin(20)
             .corner_radius(8)
             .show(ui, |ui| {
@@ -331,6 +331,7 @@ impl Launcher {
 
                 ui.separator();
                 ui.label(RichText::new(&self.stage).color(AQUA).size(14.0));
+                if matches!(self.task, Some(Task::Install)) {
                 ui.add(
                     egui::ProgressBar::new((self.progress / 100.0).clamp(0.0, 1.0))
                         .desired_width(ui.available_width())
@@ -344,6 +345,7 @@ impl Launcher {
                             self.total as f64 / 1_048_576.0,
                         )).color(MUTED).size(11.0),
                     );
+                }
                 }
                 ui.add_space(8.0);
                 if ui.add_enabled(
@@ -392,7 +394,7 @@ impl eframe::App for Launcher {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new("ABYSS FLEET • WINDOWS").color(MUTED).size(11.0));
                     ui.with_layout(egui::Layout::right_to_left(Align::Center), |ui| {
-                        ui.label(RichText::new("GITHUB RELEASES • АВТООБНОВЛЕНИЯ").color(MUTED).size(11.0));
+                        ui.hyperlink_to("Проект на GitHub", "https://github.com/Lun4stra/ABYSS-FLEET");
                     });
                 });
             });
@@ -421,7 +423,7 @@ impl eframe::App for Launcher {
 
 fn main() -> eframe::Result<()> {
     let viewport = egui::ViewportBuilder::default()
-        .with_title("ABYSS FLEET — Лаунчер")
+        .with_title("ABYSS FLEET - Launcher")
         .with_inner_size([1060.0, 690.0])
         .with_min_inner_size([900.0, 630.0])
         .with_icon(game_icon());
@@ -429,7 +431,7 @@ fn main() -> eframe::Result<()> {
         viewport,
         ..Default::default()
     };
-    eframe::run_native("ABYSS FLEET Launcher", opts, Box::new(|cc| {
+    eframe::run_native("ABYSS FLEET - Launcher", opts, Box::new(|cc| {
         Ok(Box::new(Launcher::new(cc)))
     }))
 }

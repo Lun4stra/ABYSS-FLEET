@@ -1,0 +1,28 @@
+{
+  "project": "Bibata Cursor",
+  "author": "Abdulkaiz Khatri (ful1e5)",
+  "repository": "https://github.com/ful1e5/Bibata_Cursor",
+  "commit": "ddb09273cde49faeb6a32282660ff4293f52d6e0",
+  "license": "GPL-3.0",
+  "files": [
+    {
+      "upstream_path": "svg/groups/modern/left_ptr.svg",
+      "local_path": "web/cursors/bibata/left_ptr.svg",
+      "sha256": "dcaec7b594b577c7b396a4e327f6b30b2ef40bf200c4fd54ce029ab2fa519669",
+      "bytes": 1095
+    },
+    {
+      "upstream_path": "svg/groups/hand/hand2.svg",
+      "local_path": "web/cursors/bibata/hand2.svg",
+      "sha256": "a4e67b28cac42e857da7bfeac442879c0786770a8416cf65495eaf6f50fc1a57",
+      "bytes": 1378
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "web/cursors/bibata/LICENSE.txt",
+      "sha256": "fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214",
+      "bytes": 35132
+    }
+  ],
+  "modifications": "Original SVG source retained. Runtime renderer recolors body and border and scales for game cursors; geometry retained."
+}

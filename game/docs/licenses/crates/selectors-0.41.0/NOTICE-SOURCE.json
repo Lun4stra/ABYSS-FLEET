@@ -1,0 +1,17 @@
+{
+  "package": "selectors",
+  "version": "0.41.0",
+  "declared_license": "MPL-2.0",
+  "repository": "https://github.com/servo/stylo",
+  "commit": "34d25f741765a0bdb894f8271852e633299352d8",
+  "path_in_vcs": "selectors",
+  "reason": "The published crate contains the MPL-2.0 notice in lib.rs but no full license file. Full standard license retrieved from Mozilla, as directed by that source notice.",
+  "source_notice": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.",
+  "files": [
+    {
+      "file": "LICENSE-MPL-2.0",
+      "url": "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    }
+  ]
+}

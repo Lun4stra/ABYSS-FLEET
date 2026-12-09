@@ -1,0 +1,34 @@
+{
+  "version": "0.6.0",
+  "checks": [
+    {
+      "name": "New profiles keep the local cursor standard while storing an allied color",
+      "ok": true
+    },
+    {
+      "name": "Cursor opt-in persists separately from the shared color",
+      "ok": true
+    },
+    {
+      "name": "Import returns appearance as a draft without silently applying it",
+      "ok": true
+    },
+    {
+      "name": "Old version-one backups safely default the new appearance option",
+      "ok": true
+    },
+    {
+      "name": "Eliminated team members retain an active result until their team outcome",
+      "ok": true
+    },
+    {
+      "name": "An eliminated teammate receives the actual team victory exactly once",
+      "ok": true
+    }
+  ],
+  "source_sha256": {
+    "app.js": "0b352ecee501839b9260984ac511cbcbd39021b95fbe95bb01f078b2843189a0",
+    "profile.js": "58b4a1028e2e1fea163a6ae0a6740d87eb4047bc0d101eb187b43c75a251f3f5",
+    "v05.css": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d"
+  }
+}

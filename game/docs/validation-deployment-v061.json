@@ -1,0 +1,316 @@
+{
+  "version": "0.6.1",
+  "scope": "Isolated production fleet editor with real mouse, keyboard and CDP touch gestures.",
+  "checks": [
+    {
+      "name": "Pressing a placed palette row selects its hull without entering a drag",
+      "ok": true
+    },
+    {
+      "name": "The selected placed hull stays on the board and no cursor-held duplicate appears",
+      "ok": true
+    },
+    {
+      "name": "Selecting a placed palette row creates no edit draft or saveable change",
+      "ok": true
+    },
+    {
+      "name": "Selection explains that the existing hull is moved from the field",
+      "ok": true
+    },
+    {
+      "name": "Dragging away from a placed palette row cannot teleport or relocate its hull",
+      "ok": true
+    },
+    {
+      "name": "Keyboard activation also selects an existing hull in place",
+      "ok": true
+    },
+    {
+      "name": "R after palette selection rotates the hull smoothly around its board anchor",
+      "ok": true
+    },
+    {
+      "name": "Off-center board pickup retains the original grid footprint",
+      "ok": true
+    },
+    {
+      "name": "Board pickup preserves the grabbed deck center rather than snapping it to the pointer",
+      "ok": true
+    },
+    {
+      "name": "The visible held 3D model starts at the same board position on mouse down",
+      "ok": true
+    },
+    {
+      "name": "Moving an off-center grab preserves its deck/pixel offset and only previews the destination",
+      "ok": true
+    },
+    {
+      "name": "A valid board drag commits the intended cells exactly once",
+      "ok": true
+    },
+    {
+      "name": "An out-of-bounds offset drag shows its rejection before release",
+      "ok": true
+    },
+    {
+      "name": "Rejected board movement returns to the original hull and releases its floating model",
+      "ok": true
+    },
+    {
+      "name": "An unplaced ship still appears under the held pointer when picked from the palette",
+      "ok": true
+    },
+    {
+      "name": "The unplaced model is anchored to the palette pointer rather than an invented board cell",
+      "ok": true
+    },
+    {
+      "name": "A new palette hull keeps its smooth R rotation and exact preview",
+      "ok": true
+    },
+    {
+      "name": "A new ship occupies its stable slot while other slots remain unplaced",
+      "ok": true
+    },
+    {
+      "name": "A new hull cannot be placed over the existing selected hull",
+      "ok": true
+    },
+    {
+      "name": "Rejected new placement keeps that ship in the reserve",
+      "ok": true
+    },
+    {
+      "name": "A ready/disabled fleet remains immutable through the palette",
+      "ok": true
+    },
+    {
+      "name": "A touch hold on a placed palette row also keeps the ship on the board",
+      "ok": true
+    },
+    {
+      "name": "A real touch drag from the board preserves the grabbed deck and offset",
+      "ok": true
+    },
+    {
+      "name": "Touch release commits the same exact cells as mouse dragging",
+      "ok": true
+    },
+    {
+      "name": "All palette, board and touch gestures complete without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "source_sha256_at_start": {
+    "deployment.js": "71b9cdb58c16a54b6353f93b32170fdff88a98b17fa57cd66c639a65bc0ceed7",
+    "deployment.css": "5b0ebcb72060886d6efc108b44489123d60b7f8e4d4463d467b4a03d4171672f"
+  },
+  "touch_drag": {
+    "enabled": true,
+    "selectedIndex": 0,
+    "dragging": true,
+    "busy": true,
+    "ships": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        20,
+        21,
+        22
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        44,
+        45
+      ],
+      [
+        49
+      ],
+      [
+        63
+      ],
+      [
+        67
+      ],
+      [
+        89
+      ]
+    ],
+    "slots": [
+      {
+        "id": "ship-0",
+        "index": 0,
+        "length": 4,
+        "cells": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-1",
+        "index": 1,
+        "length": 3,
+        "cells": [
+          6,
+          7,
+          8
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-2",
+        "index": 2,
+        "length": 3,
+        "cells": [
+          20,
+          21,
+          22
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-3",
+        "index": 3,
+        "length": 2,
+        "cells": [
+          25,
+          26
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-4",
+        "index": 4,
+        "length": 2,
+        "cells": [
+          40,
+          41
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-5",
+        "index": 5,
+        "length": 2,
+        "cells": [
+          44,
+          45
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-6",
+        "index": 6,
+        "length": 1,
+        "cells": [
+          49
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-7",
+        "index": 7,
+        "length": 1,
+        "cells": [
+          63
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-8",
+        "index": 8,
+        "length": 1,
+        "cells": [
+          67
+        ],
+        "placed": true
+      },
+      {
+        "id": "ship-9",
+        "index": 9,
+        "length": 1,
+        "cells": [
+          89
+        ],
+        "placed": true
+      }
+    ],
+    "complete": true,
+    "placed": 10,
+    "required": 10,
+    "fromPalette": false,
+    "preview": {
+      "index": 0,
+      "x": 0,
+      "y": 9,
+      "horizontal": true,
+      "length": 4,
+      "cells": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "valid": true,
+      "code": "valid",
+      "reason": "Отпустите корабль, чтобы поставить его."
+    },
+    "animation": null,
+    "status": {
+      "kind": "drag",
+      "message": "Отпустите корабль, чтобы поставить его.",
+      "valid": true,
+      "reason": "Отпустите корабль, чтобы поставить его.",
+      "code": "valid",
+      "index": 0,
+      "cells": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "busy": true,
+      "dragging": true,
+      "complete": true,
+      "placed": 10,
+      "required": 10
+    },
+    "renderedFrames": 12,
+    "pointerId": 3,
+    "renderSize": {
+      "width": 480,
+      "height": 480
+    },
+    "pivot": {
+      "x": 80,
+      "y": 304
+    }
+  },
+  "source_sha256": {
+    "deployment.js": "71b9cdb58c16a54b6353f93b32170fdff88a98b17fa57cd66c639a65bc0ceed7",
+    "deployment.css": "5b0ebcb72060886d6efc108b44489123d60b7f8e4d4463d467b4a03d4171672f"
+  },
+  "count": 25
+}

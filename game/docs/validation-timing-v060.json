@@ -1,0 +1,68 @@
+{
+  "version": "0.6.0",
+  "preview_only": true,
+  "count": 37,
+  "checks": [
+    "Timing checks use the real 0.6.0 Rust host",
+    "A basic cannon event ends at 850 ms, excluding separately required perimeter contacts",
+    "All viewers retain the firing player while the cannon and perimeter are pending",
+    "The scene exposes a blocking action on every client",
+    "A canvas click cannot launch another attack during the existing flight",
+    "The real host also rejects an early combo shot without changing revision",
+    "A sunk-ship perimeter keeps the turn until its final required contact",
+    "The cannon hit combo becomes available only after the authoritative deadline",
+    "Ordinary aiming rejects the sunk hull but still focuses the chosen field",
+    "Ordinary aiming rejects the cleared perimeter but still focuses the chosen field",
+    "Clicking cleared water does not dispatch the attack callback",
+    "Cleared water is also rejected by the host after the animation gate unlocks",
+    "A surviving hit cell cannot be fired at again",
+    "A miss holds the actor until its visual deadline",
+    "After the miss completes, the next player owns the turn and used water is invalid",
+    "Invalid aiming never disables real wheel zoom or right-drag camera movement",
+    "The third aircraft viewer is an eliminated player with no privileged enemy hulls",
+    "Bomber duration and its action endpoint are identical at three different viewports and zoom levels",
+    "Own aircraft fly left to right and both foreign projections fly right to left",
+    "Aircraft viewer 1: every bomb has the shared half-second diagonal fall",
+    "Aircraft viewer 1: the continuous route starts and finishes outside the viewport",
+    "Aircraft viewer 2: every bomb has the shared half-second diagonal fall",
+    "Aircraft viewer 2: the continuous route starts and finishes outside the viewport",
+    "Aircraft viewer 3: every bomb has the shared half-second diagonal fall",
+    "Aircraft viewer 3: the continuous route starts and finishes outside the viewport",
+    "A joining viewer resumes falling payloads at the real shared progress",
+    "Late joining does not replay the release and starts only the remaining engine loop",
+    "Initial pending restoration hides fresh damage before the remaining contacts",
+    "Joining after all contacts restores results without replaying old impacts or hiding them again",
+    "The bomber keeps the original actor locked after impact until the aircraft has exited",
+    "The deadline releases all viewer gates without changing any camera",
+    "A duplicate completed event cannot restart audio or animation",
+    "Nuclear points come from real preceding hits and sinks",
+    "The nuclear aircraft and 1.5-second diagonal payload follow identical server times for every viewer",
+    "Nuclear damage and the next turn remain unavailable while the payload falls",
+    "Cosmetic nuclear smoke can linger without blocking a completed primary attack",
+    "No JavaScript errors occurred in action timing, delayed joining or aiming scenarios"
+  ],
+  "errors": [],
+  "cases": [
+    {
+      "weapon": "bomber",
+      "duration_ms": 2200,
+      "late_elapsed_ms": 1755,
+      "impact_cells": 9,
+      "views": 3
+    },
+    {
+      "weapon": "nuke",
+      "duration_ms": 3200,
+      "drop_ms": 1500,
+      "views": 3
+    }
+  ],
+  "server_binary_sha256": "879663bca86692e9770eb1afe09600c983bd47bb52c5edda195f846d890384c5",
+  "scene_sha256": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258",
+  "screenshots": [
+    "01-shared-aircraft-timeline.png",
+    "02-nuclear-sequence.png"
+  ],
+  "scope": "Final release Rust host with real HTTP actions, three authorized renderer views loaded from matching frozen scene source, real elapsed time, ordinary/rejoin action gates and invalid cannon aiming.",
+  "server_binary_path": "/workspace/scratch/6a7e32c3ee91/abyss-fleet/target/release/abyss-server"
+}

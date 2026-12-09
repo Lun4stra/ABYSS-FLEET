@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b26">
+  <title>ABYSS FLEET - Лаунчер</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icon.svg" alt="" width="48" height="48">
+        <div>
+          <div class="brand-title">ABYSS <span>FLEET</span></div>
+          <div class="brand-subtitle">КОМАНДНЫЙ ЦЕНТР</div>
+        </div>
+      </div>
+      <div class="top-info">
+        <span class="top-rule">МОРСКОЙ БОЙ / WINDOWS</span>
+        <span class="top-online" id="network-status"><span class="dot"></span> Готово к проверке</span>
+      </div>
+    </header>
+    <div class="content">
+      <section class="main-panel">
+        <div class="eyebrow"><span class="eyebrow-line"></span> НАВИГАЦИОННАЯ ПАЛУБА <span class="eyebrow-line"></span></div>
+        <h1>ТВОЙ ФЛОТ.<br><em>ТВОИ ПРАВИЛА.</em></h1>
+        <p class="lead">Тактический морской бой. Сражайся с противниками или командой. Лаунчер проверяет новые выпуски на GitHub и обновляет игру без ручной переустановки.</p>
+        <div class="ship-visual" aria-hidden="true">
+          <div class="ring ring-outer"></div><div class="ring ring-inner"></div>
+          <svg class="ship" viewBox="0 0 640 220" role="img">
+            <path d="M53 136 L602 136 L564 180 L136 190 L78 173Z" fill="#183746" stroke="#5bd9c6" stroke-width="3"/>
+            <path d="M120 133 L542 133 L558 147 L115 154Z" fill="#264b5b"/>
+            <path d="M236 74 L378 74 L401 132 L218 132Z" fill="#335d69" stroke="#75cbb9" stroke-width="3"/>
+            <path d="M260 49 L341 49 L355 74 L248 74Z" fill="#234757" stroke="#75cbb9" stroke-width="3"/>
+            <rect x="287" y="21" width="15" height="29" fill="#47717a"/>
+            <rect x="294" y="9" width="2" height="19" fill="#d5cb89"/>
+            <path d="M212 116 H148 L143 129 H216Z M413 116 H484 L491 129 H407Z" fill="#537681" stroke="#6fb9b1" stroke-width="2"/>
+            <path d="M151 114 L115 105 M480 114 L517 105" stroke="#a8d7ce" stroke-width="5" stroke-linecap="round"/>
+            <rect x="341" y="88" width="19" height="21" fill="#153d4b"/><rect x="246" y="88" width="17" height="21" fill="#153d4b"/>
+            <path d="M69 188 Q159 203 249 187 T425 187 T608 188" fill="none" stroke="#54c2bc" stroke-width="4" opacity=".8"/>
+            <path d="M84 199 Q180 207 263 196 T505 198" fill="none" stroke="#7aa9ae" stroke-width="2" opacity=".5"/>
+          </svg>
+          <span class="ship-label one">НОС <b>001</b></span>
+          <span class="ship-label two">ФЛОТ <b>ONLINE</b></span>
+        </div>
+        <div class="action-row">
+          <button class="action-primary" id="play-button" type="button" disabled><span class="play-icon">▶</span><span id="play-label">Игра не установлена</span></button>
+          <button class="action-outline" id="update-button" type="button" disabled>Установить</button>
+        </div>
+        <p class="hint" id="action-hint">Для первой игры скачай официальный выпуск ABYSS FLEET с GitHub.</p>
+      </section>
+      <aside class="status-panel">
+        <div class="panel-kicker">СОСТОЯНИЕ СИСТЕМЫ <span class="signal" aria-hidden="true">● ● ●</span></div>
+        <h2>СТАТУС ИГРЫ</h2>
+        <div class="fact"><span>УСТАНОВЛЕНО</span><strong id="installed-version">Нет</strong></div>
+        <div class="fact"><span>ПОСЛЕДНИЙ РЕЛИЗ</span><strong id="latest-version">Неизвестно</strong></div>
+        <div class="fact"><span>ИСТОЧНИК</span><strong>GitHub Releases</strong></div>
+        <div class="divider"></div>
+        <div class="phase" id="update-stage" aria-live="polite">Проверка обновлений не выполнялась</div>
+        <div class="progress-track" role="progressbar" aria-label="Прогресс обновления" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-caption"><span id="progress-text">Ожидание</span><span id="progress-percent">0%</span></div>
+        <div class="side-actions">
+          <button id="check-button" type="button">↻ &nbsp; Проверить обновления</button>
+          <button id="restore-button" type="button" disabled>↶ &nbsp; Вернуть прошлую версию</button>
+        </div>
+        <p class="error" id="error-text" role="alert" hidden></p>
+        <div class="side-foot"><span class="status-light"></span><span id="local-status">Локальная версия сохранится при сбое сети</span></div>
+      </aside>
+    </div>
+    <footer><span>ABYSS FLEET <b>LAUNCHER</b></span><span>РУЧНОЕ УПРАВЛЕНИЕ ФЛОТОМ / АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ</span><span id="footer-version">0.7.0</span></footer>
+  </main>
+</body>
+</html>

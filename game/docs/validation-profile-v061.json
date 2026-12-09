@@ -1,0 +1,44 @@
+{
+  "version": "0.6.1",
+  "checks": [
+    {
+      "name": "New profile uses the second mint swatch for shared and standard local cursors",
+      "ok": true
+    },
+    {
+      "name": "Legacy profile without appearance receives mint without losing its creation date",
+      "ok": true
+    },
+    {
+      "name": "Existing valid gold is retained because legacy files cannot distinguish user choice",
+      "ok": true
+    },
+    {
+      "name": "Existing explicit custom color and local opt-in are retained",
+      "ok": true
+    },
+    {
+      "name": "Invalid legacy color falls back to mint without invalidating the history",
+      "ok": true
+    },
+    {
+      "name": "Apply stores an explicit shared color while standard local cursor remains mint",
+      "ok": true
+    },
+    {
+      "name": "Local opt-in changes only the local rendering choice and survives reload",
+      "ok": true
+    },
+    {
+      "name": "Imported appearance remains a draft until Apply",
+      "ok": true
+    },
+    {
+      "name": "New explicit-color marker round trips through export and reload",
+      "ok": true
+    }
+  ],
+  "source_sha256": {
+    "profile.js": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839"
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "version": "0.6.1",
+  "date": "2026-12-07",
+  "rust": {
+    "version": "0.6.1",
+    "passed": 150,
+    "failed": 0,
+    "suite_counts": [
+      81,
+      27,
+      0,
+      5,
+      15,
+      5,
+      6,
+      8,
+      3,
+      0,
+      0
+    ],
+    "exit_code": 0,
+    "seconds": 3.37,
+    "log": "artifacts/rust-v061.log",
+    "log_sha256": "e154e6dd8726e5e3e73baa83065cdec639cd2f678d06192267c6a82a2a43bf32",
+    "source_hashes": {
+      "crates/server/build.rs": "13dd75ce1f4732f0bc19060f4b140b0ba230143388dccf426d7338e71e6c9e6e",
+      "crates/server/Cargo.toml": "2d69559e4853a8f8194f3811d29153dcf2af883a20d185c6c048e9c208777824",
+      "crates/core/Cargo.toml": "571ff2f835a0adbc6a64f84cc77503fe29c20cfa20de10038444681798377a3c",
+      "crates/server/tests/latency.rs": "fa7cf4783b54c8b74c95ffe7b3ad17e01ef0574ef641208164d04f3c9e3f3f78",
+      "crates/server/tests/action_lock.rs": "2eeb6e12ad5959d798409145960081a9d5ab71ac0322b02cc4c261770f2d0d30",
+      "crates/server/tests/teams.rs": "8ea154de6bc4be2a9db948761fe1ae06bb037e9ba7bb704a8b4cfa6c4465e945",
+      "crates/server/tests/rating.rs": "bc19c281b864e0ad5ed69e1d366c1fd1e9e7867cfc55d11296ca2509e405f5bc",
+      "crates/server/tests/local_host.rs": "18019460b2c87b3656ba04a74f15c409397cfb7c3645b1d142140be6c414d9ef",
+      "crates/server/tests/http.rs": "ada56b4441a150cef15f39f505b64e9a474f29be92d8e3d2de319531c02fab3f",
+      "crates/server/src/lib.rs": "03f3c1fbfae74fe765a70ecb721fe9d1777faad0e1c139b5805bb1d9cb03b2d7",
+      "crates/server/src/action_lock_tests.rs": "2d06fd5ada20b9173037566d85223def536151da69475668d0af7b6ce164e224",
+      "crates/server/src/presence.rs": "aabed8eb71859ac41dbd4d7c17e49f9474502fd05a55095d49c1e487c8a5746f",
+      "crates/server/src/action_timing.rs": "f79af6ef8660791e06c16caba717afd7d57b5336c9f9423ad1dbdb7770dbca8e",
+      "crates/server/src/rating.rs": "b97e7118dda2c42f68487d36ac590858ffe7d5b831b7373fe9501ba01220e09d",
+      "crates/server/src/main.rs": "cba5f66ec48c0b46a704297d4bb1e4739efd8288d641bd2d5fdc130741ceebc0",
+      "crates/server/src/local_host.rs": "bc9382fc8303029197624db8ead8c8216542878f6e123d6d70388c0b4ba8ee29",
+      "crates/server/src/network.rs": "f5b1bce635dcb6235ed88ad238ce3758e674d9a7f8a16b494a54536537947e13",
+      "crates/server/src/action_lock_tests/review.rs": "a22bc9fa0112a811607b8abc1bb6e556fec1e27ffe3911060d792fe8377f9e40",
+      "crates/core/src/lib.rs": "67cfec98b8eef047b503c271bac84295bf4c3800c2cebf5b922530ae3a38b643",
+      "crates/core/src/actions.rs": "e47e3f045659dc0189bb4ea4a320655541805840218c6a80ba6fdb966653186e",
+      "crates/core/src/planning.rs": "b9e4efd27b868729954bfff728bc402c0093a693658fbfb7729c83f00fea349a",
+      "crates/core/src/tests.rs": "9bf44fa1be9bff3b8ec48fac42224b13927d2d130498279cb15f92beb7b6a019",
+      "crates/core/src/tests/v060.rs": "f75f13682c184298e00690ea152175f8c05a4c7b56e6cd4cb3dc08017ca38761",
+      "crates/core/src/tests/v061.rs": "71be82f61c918fd564508262524080cd266cc66b4de7a34450c415ac54439726"
+    },
+    "sources_unchanged_during_test": true
+  },
+  "native": {
+    "version": "0.6.1",
+    "assets": {
+      "rating.js": {
+        "bytes": 5425,
+        "sha256": "22aee6ac678a740d65a28e10db00cfe8966c9f621ee10807d8384a94dd100cf9"
+      },
+      "index.html": {
+        "bytes": 1625,
+        "sha256": "ce0a05ef409978c3673a85c0dd535b6a9484b44b41ae6a388eb96a290c0bf56f"
+      },
+      "profile.js": {
+        "bytes": 13195,
+        "sha256": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839"
+      },
+      "app.js": {
+        "bytes": 118894,
+        "sha256": "f50edaf894b2d8313f994bf4516528c6a7540d97e6955ae2396370f539a196fc"
+      },
+      "config.json": {
+        "bytes": 79,
+        "sha256": "ffbfa97889e1238fc0914e2c003ecf54134c421baa6278c398918f711bfa07cb"
+      },
+      "scene.js": {
+        "bytes": 99754,
+        "sha256": "d1a84019838ad6a07f326f0de18ddeba925d897a3b3bd2abb20f987c0526b7c3"
+      },
+      "cursors.js": {
+        "bytes": 5760,
+        "sha256": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8"
+      },
+      "v05.css": {
+        "bytes": 63878,
+        "sha256": "d333324cb241161d00216a3e871daf04b45623a1cdf056ea9131f504e788a2a2"
+      },
+      "deployment.css": {
+        "bytes": 2152,
+        "sha256": "5b0ebcb72060886d6efc108b44489123d60b7f8e4d4463d467b4a03d4171672f"
+      },
+      "style.css": {
+        "bytes": 45562,
+        "sha256": "3936b4601328df1ed370e7386c5e16d93198844041b325df5abde51492ba07f9"
+      },
+      "models3d-objects.js": {
+        "bytes": 5736,
+        "sha256": "aeca78a4191ba0de0919d2eaac2d8f6283bcb406e2c0a78927a10df7f851d855"
+      },
+      "matchflow.js": {
+        "bytes": 1655,
+        "sha256": "bae252ee8cf67c41a5a568f37605f57f8c3117c2b156cdfb89394df3fc169b0a"
+      },
+      "audio.js": {
+        "bytes": 26438,
+        "sha256": "ecfc8c08b4bb1195b425e8a95dfbd57e369ee04a89b48dc78ec73a0d6367f595"
+      },
+      "models3d.js": {
+        "bytes": 19437,
+        "sha256": "52b0bd1125cddab6191e652bc5e5bb346b8c3bdf4d2165e607ed9fe5b34241c3"
+      },
+      "deployment.js": {
+        "bytes": 32064,
+        "sha256": "71b9cdb58c16a54b6353f93b32170fdff88a98b17fa57cd66c639a65bc0ceed7"
+      },
+      "audio/music_teams.ogg": {
+        "bytes": 565326,
+        "sha256": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6"
+      },
+      "audio/miss.ogg": {
+        "bytes": 22622,
+        "sha256": "4967ae851107f39063c719135266fe8b4a88fa612749b5bc946c841a92eee53b"
+      },
+      "audio/manifest.json": {
+        "bytes": 5122,
+        "sha256": "547f4467ea25ba987ee5681bafaf77864b233eb162371cc9bbb5a2e204781c0a"
+      },
+      "audio/torpedo.ogg": {
+        "bytes": 46133,
+        "sha256": "f279a8c5edcf5df2bcc63df09e94f079cbbcbbd4ebf8fe79023e89599ca348dc"
+      },
+      "audio/win.ogg": {
+        "bytes": 45582,
+        "sha256": "8eb76a96c6904d55d37b64d31f19bca1ce189bb687f0d0b1248572b1cffdeb0d"
+      },
+      "audio/music_ffa.ogg": {
+        "bytes": 626214,
+        "sha256": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f"
+      },
+      "audio/aa.ogg": {
+        "bytes": 39136,
+        "sha256": "f2e34725679b49a1564ae44e388a9a28013eb992023409a82163144b7927bdca"
+      },
+      "audio/nuke.ogg": {
+        "bytes": 105052,
+        "sha256": "0956e826b471b1f5cbcef75d5cbb22e5170624f0b248189b0f309fe220fce0b1"
+      },
+      "audio/click.ogg": {
+        "bytes": 7737,
+        "sha256": "9e86f7dbe1b5e1959c2c3e8ad58163f6fbfdbb578ee5f75481e1d198804228b8"
+      },
+      "audio/deploy.ogg": {
+        "bytes": 16667,
+        "sha256": "f0851be93570b3071ecdf9503f38ed4503e24b3764698dc3573cbfbf3b124917"
+      },
+      "audio/README.txt": {
+        "bytes": 4612,
+        "sha256": "335b0c79356a2e7cc6192b1b71ac403def684d083d87d8ca54655be7f1b2e7b7"
+      },
+      "audio/turn.ogg": {
+        "bytes": 27036,
+        "sha256": "4e4ae23016a920416d583333a67222ce7d5466d580b56d1d3f552affa092dafb"
+      },
+      "audio/ocean.ogg": {
+        "bytes": 740311,
+        "sha256": "2466c54e0dec129e1bbd23320ee7fb605e79a53ff96f3419c9b3215af8bd88cf"
+      },
+      "audio/music.ogg": {
+        "bytes": 575259,
+        "sha256": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd"
+      },
+      "audio/radar.ogg": {
+        "bytes": 44126,
+        "sha256": "16d03b27901704a42625b03e69c26d0f33d48567d9d39534c9a45deeff3235e0"
+      },
+      "audio/cannon.ogg": {
+        "bytes": 35930,
+        "sha256": "dbeda19cf614bce9fdbd03c424bee2ecc496a1a9e0b03b12b241557d078a7eb8"
+      },
+      "audio/air.ogg": {
+        "bytes": 43795,
+        "sha256": "6471919fef5381be41dca6b384559ca9bb109256a137fc76b2865a74bcec0e0b"
+      },
+      "audio/hit.ogg": {
+        "bytes": 19617,
+        "sha256": "e2ddcea492adaa6e151e70ba8227687e25ec13dc1cf50a798aa13cab29d37778"
+      },
+      "audio/music_preparation.ogg": {
+        "bytes": 521319,
+        "sha256": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271"
+      },
+      "assets/icon.svg": {
+        "bytes": 272,
+        "sha256": "d0e95b4e524c8fb4e23b98ee3b7bb0b33a87ddfa6da08210f02436d60e6f7b38"
+      },
+      "assets/interface-regular.ttf": {
+        "bytes": 217360,
+        "sha256": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+      },
+      "assets/interface-semibold.ttf": {
+        "bytes": 221328,
+        "sha256": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2"
+      },
+      "assets/FONT_LICENSES.txt": {
+        "bytes": 6920,
+        "sha256": "38b48ca4e522b595edd0afe19164b0572f4235a8d594c901368dc5454eb0b539"
+      },
+      "assets/terminal-regular.ttf": {
+        "bytes": 319624,
+        "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2"
+      },
+      "cursors/bibata/hand2.svg": {
+        "bytes": 1378,
+        "sha256": "a4e67b28cac42e857da7bfeac442879c0786770a8416cf65495eaf6f50fc1a57"
+      },
+      "cursors/bibata/LICENSE.txt": {
+        "bytes": 35132,
+        "sha256": "fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214"
+      },
+      "cursors/bibata/left_ptr.svg": {
+        "bytes": 1095,
+        "sha256": "dcaec7b594b577c7b396a4e327f6b30b2ef40bf200c4fd54ce029ab2fa519669"
+      },
+      "cursors/bibata/SOURCE.json": {
+        "bytes": 1028,
+        "sha256": "405285635fba38e03bc8fd64064d37e0df95d15ae53aa595b6c332aed2ff5656"
+      }
+    },
+    "limits": [
+      "Windows was not executed on Windows hardware.",
+      "Android APK was not installed or executed on a physical Android device."
+    ],
+    "linux": {
+      "bytes": 7089536,
+      "sha256": "88b0fc0a8ad883d79e6308c4ef51ae1eae765f61ba94194c6b9871b8f8696c6f",
+      "all_final_resources_embedded": true,
+      "neutral_bot_callsigns": true,
+      "machine": "ELF x86_64"
+    },
+    "windows": {
+      "bytes": 18611200,
+      "sha256": "1ca46b97d7f2dd3e0931a70f45129c9655fcc5dcedadfaa16dc97158dd2d71f0",
+      "all_final_resources_embedded": true,
+      "neutral_bot_callsigns": true,
+      "machine": "PE x86_64",
+      "imports": [
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "advapi32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-core-winrt-error-l1-1-0.dll",
+        "comctl32.dll",
+        "dwmapi.dll",
+        "gdi32.dll",
+        "imm32.dll",
+        "kernel32.dll",
+        "msimg32.dll",
+        "ole32.dll",
+        "shell32.dll",
+        "user32.dll",
+        "combase.dll",
+        "comctl32.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "shell32.dll",
+        "shlwapi.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll",
+        "ntdll.dll",
+        "WebView2Loader.dll",
+        "ADVAPI32.dll",
+        "bcrypt.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "loader_included": true
+    },
+    "android": {
+      "bytes": 18160496,
+      "sha256": "1cea35725358994c52c76aa036404df80459c68c184211b16ac0695dc5ec9f9e",
+      "all_final_resources_embedded": true,
+      "neutral_bot_callsigns": true,
+      "apk_bytes": 19884406,
+      "apk_sha256": "d5614f1b2d2f499b6c5672c0177be1900800f45ddcfc3a668a2d16f6589da9d0",
+      "abi": "arm64-v8a",
+      "min_sdk": 26,
+      "target_sdk": 36,
+      "orientation": "sensorLandscape",
+      "app_category": "game",
+      "elf_load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "zip_alignment_16kb": true,
+      "signatures": {
+        "v2": true,
+        "v3": true,
+        "certificate_sha256": "1fa11c59830812113d7b1c84d58c8c020bb716a6ba6f7f4d3eb55cd58a0320fa"
+      },
+      "package": "package: name='dev.abyssfleet.game' versionCode='6001' versionName='0.6.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+    }
+  },
+  "checks": {
+    "ui": {
+      "passed": 29,
+      "file": "validation-ui-v061.json",
+      "sha256": "605a5ccae49391053ade0373861d4991e6e8be1c9b6a5ade66e886d5e5c29387",
+      "scope": "Controlled API, real static UI and pointer gestures; authoritative prices tested separately."
+    },
+    "profile": {
+      "passed": 9,
+      "file": "validation-profile-v061.json",
+      "sha256": "42c705b15f8df1174e9cdfce47f9d1a7e4145fce777d64f9b2e244c0e9cb9245",
+      "scope": ""
+    },
+    "deployment": {
+      "passed": 25,
+      "file": "validation-deployment-v061.json",
+      "sha256": "8a4d747b2d0468744a8b9201bd47b235bb53d754faf3e8182aa8c786b8c38953",
+      "scope": "Isolated production fleet editor with real mouse, keyboard and CDP touch gestures."
+    },
+    "scene_cursor": {
+      "passed": 10,
+      "file": "validation-scene-cursor-v061.json",
+      "sha256": "8fb906625da140a848b58e8bb6bdb2df54d3e3992c3d33452f510b0b621aca3a",
+      "scope": "Real production Canvas renderer and Bibata Path2D artwork against controlled private team projections."
+    },
+    "salvo": {
+      "passed": 23,
+      "file": "validation-salvo-v061.json",
+      "sha256": "fd13901505287723c67f184e195d66ecc2d3ad5b9fb37bc88a5e169cf8a4a444",
+      "scope": "Two actual human sessions, real fleets and cannon hits earn exact budgets of three then four points; UI launches two- and three-shot salvos."
+    }
+  },
+  "release_binary_tests": [
+    "salvo"
+  ],
+  "controlled_client_tests": [
+    "ui",
+    "deployment",
+    "scene_cursor"
+  ],
+  "pure_profile_test": "profile",
+  "bibata": {
+    "project": "Bibata Cursor",
+    "author": "Abdulkaiz Khatri (ful1e5)",
+    "repository": "https://github.com/ful1e5/Bibata_Cursor",
+    "commit": "ddb09273cde49faeb6a32282660ff4293f52d6e0",
+    "license": "GPL-3.0",
+    "files": [
+      {
+        "upstream_path": "svg/groups/modern/left_ptr.svg",
+        "local_path": "web/cursors/bibata/left_ptr.svg",
+        "sha256": "dcaec7b594b577c7b396a4e327f6b30b2ef40bf200c4fd54ce029ab2fa519669",
+        "bytes": 1095
+      },
+      {
+        "upstream_path": "svg/groups/hand/hand2.svg",
+        "local_path": "web/cursors/bibata/hand2.svg",
+        "sha256": "a4e67b28cac42e857da7bfeac442879c0786770a8416cf65495eaf6f50fc1a57",
+        "bytes": 1378
+      },
+      {
+        "upstream_path": "LICENSE",
+        "local_path": "web/cursors/bibata/LICENSE.txt",
+        "sha256": "fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214",
+        "bytes": 35132
+      }
+    ],
+    "modifications": "Original SVG source retained. Runtime renderer recolors body and border and scales for game cursors; geometry retained."
+  },
+  "unchanged_audio_since_v060": {
+    "audio.js": "ecfc8c08b4bb1195b425e8a95dfbd57e369ee04a89b48dc78ec73a0d6367f595",
+    "audio/music_teams.ogg": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6",
+    "audio/miss.ogg": "4967ae851107f39063c719135266fe8b4a88fa612749b5bc946c841a92eee53b",
+    "audio/manifest.json": "547f4467ea25ba987ee5681bafaf77864b233eb162371cc9bbb5a2e204781c0a",
+    "audio/torpedo.ogg": "f279a8c5edcf5df2bcc63df09e94f079cbbcbbd4ebf8fe79023e89599ca348dc",
+    "audio/win.ogg": "8eb76a96c6904d55d37b64d31f19bca1ce189bb687f0d0b1248572b1cffdeb0d",
+    "audio/music_ffa.ogg": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f",
+    "audio/aa.ogg": "f2e34725679b49a1564ae44e388a9a28013eb992023409a82163144b7927bdca",
+    "audio/nuke.ogg": "0956e826b471b1f5cbcef75d5cbb22e5170624f0b248189b0f309fe220fce0b1",
+    "audio/click.ogg": "9e86f7dbe1b5e1959c2c3e8ad58163f6fbfdbb578ee5f75481e1d198804228b8",
+    "audio/deploy.ogg": "f0851be93570b3071ecdf9503f38ed4503e24b3764698dc3573cbfbf3b124917",
+    "audio/README.txt": "335b0c79356a2e7cc6192b1b71ac403def684d083d87d8ca54655be7f1b2e7b7",
+    "audio/turn.ogg": "4e4ae23016a920416d583333a67222ce7d5466d580b56d1d3f552affa092dafb",
+    "audio/ocean.ogg": "2466c54e0dec129e1bbd23320ee7fb605e79a53ff96f3419c9b3215af8bd88cf",
+    "audio/music.ogg": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd",
+    "audio/radar.ogg": "16d03b27901704a42625b03e69c26d0f33d48567d9d39534c9a45deeff3235e0",
+    "audio/cannon.ogg": "dbeda19cf614bce9fdbd03c424bee2ecc496a1a9e0b03b12b241557d078a7eb8",
+    "audio/air.ogg": "6471919fef5381be41dca6b384559ca9bb109256a137fc76b2865a74bcec0e0b",
+    "audio/hit.ogg": "e2ddcea492adaa6e151e70ba8227687e25ec13dc1cf50a798aa13cab29d37778",
+    "audio/music_preparation.ogg": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271"
+  },
+  "video_created": false,
+  "vps_deployed": false,
+  "windows_device_run": false,
+  "android_device_run": false
+}

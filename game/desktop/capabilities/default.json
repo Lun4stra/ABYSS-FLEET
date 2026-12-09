@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Main bundled game window; network requests validated by the Rust bridge.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

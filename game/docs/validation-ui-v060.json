@@ -1,0 +1,160 @@
+{
+  "version": "0.6.0",
+  "source_sha256": {
+    "app.js": "0b352ecee501839b9260984ac511cbcbd39021b95fbe95bb01f078b2843189a0",
+    "profile.js": "58b4a1028e2e1fea163a6ae0a6740d87eb4047bc0d101eb187b43c75a251f3f5",
+    "v05.css": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d"
+  },
+  "mock_api": true,
+  "checks": [
+    {
+      "ok": true,
+      "name": "Switching connection tabs preserves the menu and nickname input"
+    },
+    {
+      "ok": true,
+      "name": "Settings actions preserve existing controls without replaying entrance animation"
+    },
+    {
+      "ok": true,
+      "name": "Profile filters preserve draft color, modal and actual unapplied cursor"
+    },
+    {
+      "ok": true,
+      "name": "Dirty profile close offers exactly apply-and-close or discard-and-close"
+    },
+    {
+      "ok": true,
+      "name": "Applied allied color keeps own cursor standard when the local checkbox is off"
+    },
+    {
+      "ok": true,
+      "name": "Escape from focused input cannot silently discard appearance changes"
+    },
+    {
+      "ok": true,
+      "name": "Apply-and-close saves the local cursor flag and activates the chosen cursor"
+    },
+    {
+      "ok": true,
+      "name": "Opening another window routes through the unsaved-profile choice"
+    },
+    {
+      "ok": true,
+      "name": "Creation clearly selects teams without a bot quantity input"
+    },
+    {
+      "ok": true,
+      "name": "Lobby provides single add/remove buttons and ten actual ship preview canvases"
+    },
+    {
+      "ok": true,
+      "name": "Each bot button makes one add/remove command"
+    },
+    {
+      "ok": true,
+      "name": "An empty fleet cannot confirm readiness"
+    },
+    {
+      "ok": true,
+      "name": "Cleared fleet can be saved as an empty partial layout"
+    },
+    {
+      "ok": true,
+      "name": "Ready returns after all ten ships are placed"
+    },
+    {
+      "ok": true,
+      "name": "Team turn banner and shared point wallet are explicit"
+    },
+    {
+      "ok": true,
+      "name": "The per-shot HUD log is removed while the pass action remains"
+    },
+    {
+      "ok": true,
+      "name": "Six multishot projectiles display the escalating total of 42 points"
+    },
+    {
+      "ok": true,
+      "name": "Multishot composes six unique targets across two enemy boards"
+    },
+    {
+      "ok": true,
+      "name": "Confirmed multishot sends one team plan with all targets and planning epoch"
+    },
+    {
+      "ok": true,
+      "name": "A committed team plan can be cancelled while waiting for allies"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for cannon"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for improved"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for fighter"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for bomber"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for torpedo"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for nuke"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for radar"
+    },
+    {
+      "ok": true,
+      "name": "Resolved target rejected client-side for multishot"
+    },
+    {
+      "ok": true,
+      "name": "Resolved targets never issue an attack or plan request"
+    },
+    {
+      "ok": true,
+      "name": "Applied profile color publishes during battle without sending the local-only cursor flag"
+    },
+    {
+      "ok": true,
+      "name": "Landscape mobile layout retains usable board space"
+    },
+    {
+      "ok": true,
+      "name": "Eliminated ally sees a neutral planning caption beside the actual active allied team name"
+    },
+    {
+      "ok": true,
+      "name": "Eliminated ally remains a spectator while their surviving team plans"
+    },
+    {
+      "ok": true,
+      "name": "The authoritative action deadline refreshes immediately between regular state polls"
+    },
+    {
+      "ok": true,
+      "name": "The client never guesses that an expired timer unlocked an authoritative pending action"
+    },
+    {
+      "ok": true,
+      "name": "An action deadline refresh runs once without a rapid retry loop"
+    },
+    {
+      "ok": true,
+      "name": "No JavaScript errors occurred through settings, deployment and combat planning"
+    }
+  ],
+  "errors": []
+}

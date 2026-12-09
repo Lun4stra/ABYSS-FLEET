@@ -1,0 +1,1461 @@
+{
+  "version": "0.6.0",
+  "checks": [
+    {
+      "name": "All seventeen original local assets remain in the manifest",
+      "ok": true
+    },
+    {
+      "name": "All fourteen pre-existing music, ocean and SFX files remain byte-identical",
+      "ok": true
+    },
+    {
+      "name": "Original menu music remains byte-identical",
+      "ok": true
+    },
+    {
+      "name": "Ocean asset remains byte-identical",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches click",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches turn",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches cannon",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches hit",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches miss",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches radar",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches nuke",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches aa",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches deploy",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches win",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches air",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches ocean",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches music",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches torpedo",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches music_preparation",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches music_ffa",
+      "ok": true
+    },
+    {
+      "name": "Manifest SHA matches music_teams",
+      "ok": true
+    },
+    {
+      "name": "music fully decodes as a complete stereo theme",
+      "ok": true
+    },
+    {
+      "name": "music has measured headroom and no clipped samples",
+      "ok": true
+    },
+    {
+      "name": "music loop join stays within ordinary waveform variation",
+      "ok": true
+    },
+    {
+      "name": "music keeps bright high-frequency energy below one percent",
+      "ok": true
+    },
+    {
+      "name": "music_preparation fully decodes as a complete stereo theme",
+      "ok": true
+    },
+    {
+      "name": "music_preparation has measured headroom and no clipped samples",
+      "ok": true
+    },
+    {
+      "name": "music_preparation loop join stays within ordinary waveform variation",
+      "ok": true
+    },
+    {
+      "name": "music_preparation keeps bright high-frequency energy below one percent",
+      "ok": true
+    },
+    {
+      "name": "music_ffa fully decodes as a complete stereo theme",
+      "ok": true
+    },
+    {
+      "name": "music_ffa has measured headroom and no clipped samples",
+      "ok": true
+    },
+    {
+      "name": "music_ffa loop join stays within ordinary waveform variation",
+      "ok": true
+    },
+    {
+      "name": "music_ffa keeps bright high-frequency energy below one percent",
+      "ok": true
+    },
+    {
+      "name": "music_teams fully decodes as a complete stereo theme",
+      "ok": true
+    },
+    {
+      "name": "music_teams has measured headroom and no clipped samples",
+      "ok": true
+    },
+    {
+      "name": "music_teams loop join stays within ordinary waveform variation",
+      "ok": true
+    },
+    {
+      "name": "music_teams keeps bright high-frequency energy below one percent",
+      "ok": true
+    },
+    {
+      "name": "music_preparation/music_ffa have different time-normalized dynamics, not a gain/tempo-only copy",
+      "ok": true,
+      "detail": {
+        "envelope_correlation": -0.06311361667256146
+      }
+    },
+    {
+      "name": "music_ffa/music_teams have different time-normalized dynamics, not a gain/tempo-only copy",
+      "ok": true,
+      "detail": {
+        "envelope_correlation": 0.41382552020201985
+      }
+    },
+    {
+      "name": "music_preparation/music_teams have different time-normalized dynamics, not a gain/tempo-only copy",
+      "ok": true,
+      "detail": {
+        "envelope_correlation": -0.01980671965806343
+      }
+    },
+    {
+      "name": "No background sound starts before a gesture",
+      "ok": true
+    },
+    {
+      "name": "Menu starts the existing music with exactly one ocean loop",
+      "ok": true
+    },
+    {
+      "name": "Ocean still defaults to five percent",
+      "ok": true
+    },
+    {
+      "name": "Preparation crossfades through two genuinely active sources over 2.5 seconds",
+      "ok": true
+    },
+    {
+      "name": "Preparation replaces the menu track after the fade",
+      "ok": true
+    },
+    {
+      "name": "Repeated preparation, format changes outside battle and UI clicks do not restart music",
+      "ok": true
+    },
+    {
+      "name": "battle/free_for_all selects music_ffa and retires the old track",
+      "ok": true
+    },
+    {
+      "name": "battle/teams selects music_teams and retires the old track",
+      "ok": true
+    },
+    {
+      "name": "results/teams selects music and retires the old track",
+      "ok": true
+    },
+    {
+      "name": "Changing themes never duplicates or restarts the ocean",
+      "ok": true
+    },
+    {
+      "name": "Rapid scene changes retire obsolete melodies instead of accumulating them",
+      "ok": true
+    },
+    {
+      "name": "Rapid transition settles on the most recent team theme",
+      "ok": true
+    },
+    {
+      "name": "Mute during a fade suspends the real context and clears retired music and old shot tails",
+      "ok": true
+    },
+    {
+      "name": "Changing the requested theme while muted starts no sources",
+      "ok": true
+    },
+    {
+      "name": "Unmute resumes the requested results/menu theme without source stacking",
+      "ok": true
+    },
+    {
+      "name": "One shared music slider persists across all themes and mute/resume",
+      "ok": true
+    },
+    {
+      "name": "Hidden notification during crossfade suspends the actual context with one retained theme",
+      "ok": true
+    },
+    {
+      "name": "Visible resume plays the newest theme with exactly one settled source",
+      "ok": true
+    },
+    {
+      "name": "Browser decoding, fades and lifecycle produce no audio or JavaScript errors",
+      "ok": true
+    },
+    {
+      "name": "The actual audible mixer output was captured from its existing graph",
+      "ok": true
+    },
+    {
+      "name": "Real browser output is non-silent and unclipped, including music slider at maximum",
+      "ok": true
+    },
+    {
+      "name": "Destroy closes the context and releases every loop/effect source",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "scope": "Actual local Ogg decoding and real WebAudio graph in Chromium; controlled headless visibility notification; no subjective listening claim.",
+  "menu_original_sha256": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd",
+  "ocean_original_sha256": "2466c54e0dec129e1bbd23320ee7fb605e79a53ff96f3419c9b3215af8bd88cf",
+  "listening_performed": false,
+  "listening_limitation": "No audio-listening/input tool or monitored physical playback is available. The actual browser output is captured and measured.",
+  "assets": {
+    "music": {
+      "sha256": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd",
+      "bytes": 575259,
+      "seconds": 73.84615625,
+      "peak_dbfs": -8.243623257742229,
+      "rms_dbfs": -21.012721813709888,
+      "clipped_samples": 0,
+      "loop_seam_jump": 0.0013310443609952927,
+      "normal_sample_delta_p999": 0.013560973107814789,
+      "seam_ratio": 0.09815256990873694,
+      "energy_above_2500_hz_percent": 4.274565146289433e-07
+    },
+    "music_preparation": {
+      "sha256": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271",
+      "bytes": 521319,
+      "seconds": 64.0,
+      "peak_dbfs": -9.04279267117084,
+      "rms_dbfs": -21.72637248219125,
+      "clipped_samples": 0,
+      "loop_seam_jump": 0.002468213438987732,
+      "normal_sample_delta_p999": 0.011583223007619381,
+      "seam_ratio": 0.21308520412359794,
+      "energy_above_2500_hz_percent": 5.794223767452422e-07
+    },
+    "music_ffa": {
+      "sha256": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f",
+      "bytes": 626214,
+      "seconds": 80.0,
+      "peak_dbfs": -9.220173849286136,
+      "rms_dbfs": -21.21239168830133,
+      "clipped_samples": 0,
+      "loop_seam_jump": 0.004226521123200655,
+      "normal_sample_delta_p999": 0.012617398053407669,
+      "seam_ratio": 0.33497565070947166,
+      "energy_above_2500_hz_percent": 3.907709000827708e-06
+    },
+    "music_teams": {
+      "sha256": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6",
+      "bytes": 565326,
+      "seconds": 72.0,
+      "peak_dbfs": -9.644123821182088,
+      "rms_dbfs": -21.205321271015485,
+      "clipped_samples": 0,
+      "loop_seam_jump": 0.01293967291712761,
+      "normal_sample_delta_p999": 0.012673944234848022,
+      "seam_ratio": 1.0209665339657203,
+      "energy_above_2500_hz_percent": 2.843722768375301e-06
+    }
+  },
+  "snapshots": [
+    {
+      "label": "Menu starts the existing music with exactly one ocean loop",
+      "state": "running",
+      "unlocked": true,
+      "scene": "menu",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music",
+      "musicTarget": "music",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 1,
+      "musicSources": [
+        {
+          "name": "music",
+          "serial": 1,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "music",
+        "ocean"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -0.00047825631918385625,
+      "played": {},
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [],
+      "errors": []
+    },
+    {
+      "label": "menu/preparation midpoint",
+      "state": "running",
+      "unlocked": true,
+      "scene": "preparation",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music_preparation",
+      "musicTarget": "music_preparation",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 2,
+      "musicSources": [
+        {
+          "name": "music",
+          "serial": 1,
+          "gain": 0.43056678771972656,
+          "retiring": true
+        },
+        {
+          "name": "music_preparation",
+          "serial": 3,
+          "gain": 0.5039877891540527,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "music",
+        "ocean",
+        "music_preparation"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -9.640716598369181e-05,
+      "played": {},
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [],
+      "errors": []
+    },
+    {
+      "label": "Preparation replaces the menu track after the fade",
+      "state": "running",
+      "unlocked": true,
+      "scene": "preparation",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music_preparation",
+      "musicTarget": "music_preparation",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 2,
+      "musicSources": [
+        {
+          "name": "music_preparation",
+          "serial": 3,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_preparation"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.862541290000081e-05,
+      "played": {},
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [],
+      "errors": []
+    },
+    {
+      "label": "repeated scene and interface action",
+      "state": "running",
+      "unlocked": true,
+      "scene": "preparation",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music_preparation",
+      "musicTarget": "music_preparation",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 2,
+      "musicSources": [
+        {
+          "name": "music_preparation",
+          "serial": 3,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_preparation"
+      ],
+      "voices": 1,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.858350338414311e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "battle/free_for_all selects music_ffa and retires the old track",
+      "state": "running",
+      "unlocked": true,
+      "scene": "battle",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music_ffa",
+      "musicTarget": "music_ffa",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 3,
+      "musicSources": [
+        {
+          "name": "music_ffa",
+          "serial": 4,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_ffa"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "battle/teams selects music_teams and retires the old track",
+      "state": "running",
+      "unlocked": true,
+      "scene": "battle",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music_teams",
+      "musicTarget": "music_teams",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 4,
+      "musicSources": [
+        {
+          "name": "music_teams",
+          "serial": 5,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_teams"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "results/teams selects music and retires the old track",
+      "state": "running",
+      "unlocked": true,
+      "scene": "results",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music",
+      "musicTarget": "music",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 5,
+      "musicSources": [
+        {
+          "name": "music",
+          "serial": 6,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "rapid interrupted transition",
+      "state": "running",
+      "unlocked": true,
+      "scene": "battle",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music_teams",
+      "musicTarget": "music_teams",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 8,
+      "musicSources": [
+        {
+          "name": "music",
+          "serial": 6,
+          "gain": 0.7343305349349976,
+          "retiring": true
+        },
+        {
+          "name": "music_teams",
+          "serial": 9,
+          "gain": 0.08798752725124359,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music",
+        "music_teams"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "Rapid transition settles on the most recent team theme",
+      "state": "running",
+      "unlocked": true,
+      "scene": "battle",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.38,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music_teams",
+      "musicTarget": "music_teams",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 8,
+      "musicSources": [
+        {
+          "name": "music_teams",
+          "serial": 9,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_teams"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "muted mid-fade",
+      "state": "suspended",
+      "unlocked": true,
+      "scene": "preparation",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.23,
+        "muted": true
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music_preparation",
+      "musicTarget": "music_preparation",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 9,
+      "musicSources": [
+        {
+          "name": "music_preparation",
+          "serial": 10,
+          "gain": 0.31998777389526367,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_preparation"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -0.04868461936712265,
+      "played": {
+        "click": 1,
+        "cannon": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        },
+        {
+          "serial": 2,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "cannon",
+          "phase": null,
+          "scheduledAtMs": 17460,
+          "pan": 0,
+          "toPan": null,
+          "duration": 2.4
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "Unmute resumes the requested results/menu theme without source stacking",
+      "state": "running",
+      "unlocked": true,
+      "scene": "results",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.23,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music",
+      "musicTarget": "music",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 10,
+      "musicSources": [
+        {
+          "name": "music",
+          "serial": 11,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -9.681480878498405e-05,
+      "played": {
+        "click": 1,
+        "cannon": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        },
+        {
+          "serial": 2,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "cannon",
+          "phase": null,
+          "scheduledAtMs": 17460,
+          "pan": 0,
+          "toPan": null,
+          "duration": 2.4
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "controlled hidden notification",
+      "state": "suspended",
+      "unlocked": true,
+      "scene": "battle",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.23,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "teams",
+      "musicTheme": "music_teams",
+      "musicTarget": "music_teams",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 11,
+      "musicSources": [
+        {
+          "name": "music_teams",
+          "serial": 12,
+          "gain": 0.27998775243759155,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_teams"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.945725858211517e-05,
+      "played": {
+        "click": 1,
+        "cannon": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        },
+        {
+          "serial": 2,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "cannon",
+          "phase": null,
+          "scheduledAtMs": 17460,
+          "pan": 0,
+          "toPan": null,
+          "duration": 2.4
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "Visible resume plays the newest theme with exactly one settled source",
+      "state": "running",
+      "unlocked": true,
+      "scene": "preparation",
+      "settings": {
+        "master": 0.82,
+        "effects": 0.75,
+        "ambience": 0.05,
+        "music": 0.23,
+        "muted": false
+      },
+      "settingsVersion": 2,
+      "loaded": [
+        "turn",
+        "click",
+        "hit",
+        "miss",
+        "cannon",
+        "air",
+        "radar",
+        "torpedo",
+        "deploy",
+        "aa",
+        "nuke",
+        "win",
+        "music",
+        "music_preparation",
+        "ocean",
+        "music_teams",
+        "music_ffa"
+      ],
+      "format": "free_for_all",
+      "musicTheme": "music_preparation",
+      "musicTarget": "music_preparation",
+      "musicCrossfadeSeconds": 2.5,
+      "musicTransitions": 12,
+      "musicSources": [
+        {
+          "name": "music_preparation",
+          "serial": 13,
+          "gain": 1,
+          "retiring": false
+        }
+      ],
+      "loading": [],
+      "loops": [
+        "ocean",
+        "music_preparation"
+      ],
+      "voices": 0,
+      "maxVoices": 40,
+      "oceanLevel": 1,
+      "oceanSourceGain": 1,
+      "sampleRate": 32000,
+      "compressorReduction": -8.856829663272947e-05,
+      "played": {
+        "click": 1,
+        "cannon": 1
+      },
+      "impactCounts": {
+        "hit": 0,
+        "miss": 0,
+        "total": 0
+      },
+      "recentEffects": [
+        {
+          "serial": 1,
+          "name": "click",
+          "buffer": "click",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "click",
+          "phase": null,
+          "scheduledAtMs": 6032,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.218
+        },
+        {
+          "serial": 2,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": null,
+          "eventId": null,
+          "cellIndex": null,
+          "totalCells": null,
+          "weapon": "cannon",
+          "phase": null,
+          "scheduledAtMs": 17460,
+          "pan": 0,
+          "toPan": null,
+          "duration": 2.4
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "actual_mixer_capture": {
+    "file": "actual-music-lifecycle.webm",
+    "sha256": "9846a8d1546bc539197d43abc431a5e5f5e1ce4cb193ad8677dee044571094ac",
+    "seconds": 27.36,
+    "peak_dbfs": -8.913998976192262,
+    "rms_dbfs": -29.876703269574723,
+    "clipped_samples": 0
+  },
+  "source_sha256": {
+    "audio.js": "ecfc8c08b4bb1195b425e8a95dfbd57e369ee04a89b48dc78ec73a0d6367f595",
+    "audio/README.txt": "335b0c79356a2e7cc6192b1b71ac403def684d083d87d8ca54655be7f1b2e7b7",
+    "audio/manifest.json": "547f4467ea25ba987ee5681bafaf77864b233eb162371cc9bbb5a2e204781c0a",
+    "audio/music.ogg": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd",
+    "audio/music_preparation.ogg": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271",
+    "audio/music_ffa.ogg": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f",
+    "audio/music_teams.ogg": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6",
+    "audio/ocean.ogg": "2466c54e0dec129e1bbd23320ee7fb605e79a53ff96f3419c9b3215af8bd88cf"
+  },
+  "implementation_sha256": {
+    "scripts/generate_audio.py": "fe1ce585eea7f9393a890c5f33ee2f2b441e4fff611b071fcd6da0adadc72813",
+    "tests/audio_music_v060.py": "5652a1d9d18c4f07f8d5371f0d0720c9a1e3812a391f9ef8810d8c465451dc0a",
+    "tests/fixtures/audio-original-sha256.json": "7aa4c2cb1f98d6088778dd2ef253db46ee1da1aec30d86de080f4ced176743e1"
+  },
+  "count": 62
+}

@@ -1,0 +1,216 @@
+/* ABYSS FLEET 0.7.0 - fixed HUD layout. No columns or buttons move on weapon selection. */
+.battle-bottom{
+  display:grid!important;
+  grid-template-columns:clamp(170px,14vw,230px) minmax(0,1fr) clamp(132px,10vw,165px) clamp(150px,12vw,190px)!important;
+  align-items:center!important;
+  gap:clamp(7px,.8vw,15px)!important;
+  width:100%;height:160px!important;min-height:160px!important;padding:10px clamp(10px,1vw,22px)!important;
+}
+.weapon-brief{display:flex!important;flex-direction:column;justify-content:center;min-width:0;max-width:100%;width:100%!important;overflow:hidden}
+.battle-bottom:has(#multishot-controls:not([hidden])) .weapon-brief{display:flex!important}
+.weapon-brief strong,.weapon-brief span,.weapon-brief small{overflow-wrap:anywhere;line-height:1.35!important}
+.arsenal-controls{min-width:0!important;width:100%;max-width:none!important;align-self:stretch;overflow:hidden}
+.weapon-groups{flex:none;min-height:30px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.weapon-rack{display:flex;width:100%;max-width:100%;min-width:0;align-items:stretch}
+.weapon-rack .weapon{min-width:0!important;flex:1 1 0;max-width:none;height:88px!important;overflow:hidden}
+.weapon-rack .weapon strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#multishot-controls{display:flex!important;align-items:center;justify-content:center;width:100%;min-width:0!important;height:128px!important;padding:0 6px!important;box-sizing:border-box}
+#multishot-controls[hidden]{visibility:hidden!important;pointer-events:none;opacity:0}
+#multishot-controls small{max-width:100%;white-space:normal!important;text-align:center;line-height:1.3}
+.battle-actions{display:grid!important;grid-template-rows:repeat(4,31px);align-content:center;align-items:stretch;width:100%!important;min-width:0!important;max-width:none!important;height:144px!important;gap:3px!important;margin:0!important}
+.battle-actions>*{width:100%!important;min-width:0;min-height:30px!important;max-height:31px!important;font-size:12px!important;padding:4px 5px!important;line-height:1.2!important}
+.battle-actions #touch-confirm,.battle-actions #touch-clear,.battle-actions #cancel-team-plan{display:flex!important;align-items:center;justify-content:center}
+.battle-actions #touch-confirm:not(.show-confirm),.battle-actions #touch-clear:not(.show-clear),.battle-actions #cancel-team-plan[hidden]{visibility:hidden!important;opacity:0;pointer-events:none}
+.battle-actions #pass-turn{display:flex!important}
+.battle-actions #cancel-team-plan{border:1px solid #ad8568!important;background:#342b2b!important;color:#e5bba0!important}
+.battle-actions:has(#touch-clear.show-clear) #pass-turn,.battle-actions:has(#cancel-team-plan:not([hidden])) #pass-turn,.battle-actions:has(#cancel-team-plan:not([hidden])) #touch-clear{display:flex!important}
+.camera-controls #camera-planner{width:46px;min-height:43px}
+.camera-controls #camera-planner span{font:9px Terminal,monospace;letter-spacing:-.3px}
+.camera-controls #camera-perspective{border:1px solid #587b80;background:#183642}
+.camera-controls #view-mode-label{font:16px Terminal,monospace;font-weight:600;color:#d9c690}
+/* Route planner is a movable-map overlay, not a blocking page transition. */
+.route-planner{position:absolute;z-index:15;right:60px;top:15px;width:min(350px,38vw);max-height:calc(100% - 35px);overflow:auto;border:1px solid #63848b;background:rgba(9,27,37,.97);box-shadow:0 14px 36px #0008;padding:14px;scrollbar-width:thin}
+.route-planner[hidden]{display:none!important}
+.route-planner header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.route-planner header strong{font:14px Terminal,monospace;color:#dbc895}
+.route-planner p{font:12px/1.5 Interface,sans-serif;color:#9eb8bc;margin-bottom:12px}
+.route-points{display:flex;flex-direction:column;gap:5px;max-height:130px;overflow:auto;scrollbar-width:thin;margin-bottom:10px}
+.route-point{display:block;font:12px/1.6 Terminal,monospace;color:#bedbd5;background:#183542;padding:3px 8px}
+.route-point.done{color:#648b8f;text-decoration:line-through}
+.route-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.route-buttons #route-edit{grid-column:span 2}
+.route-buttons .button{font-size:11px!important;min-height:37px!important;white-space:normal}
+.route-buttons .button.active{background:#345249;border-color:#aec6b1}
+/* Actual fleet inventory must be legible while positions of alive enemy ships remain secret. */
+.battle-stage canvas{image-rendering:auto}
+/* Each RTT widget gets a rigid slot and can never overlap a name. */
+.player-ping{position:relative;display:inline-flex!important;align-items:center;flex:none;gap:4px;line-height:1.3;white-space:nowrap;vertical-align:middle;min-width:54px}
+.player-ping .signal-bars{display:inline-flex;flex:none;vertical-align:middle;transform:none!important}
+.queue-player{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.queue-player>.player-ping{margin-left:auto!important;margin-right:3px}
+.queue-player>.plan-state{flex:none}
+.crew-member{display:flex;align-items:center;min-width:0;gap:7px}
+.crew-member>strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crew-member>.player-ping{margin-left:auto!important}
+.turn-heading #turn-name{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.turn-heading .player-ping{margin-left:7px!important}
+/* All statistics should fit the horizontal results viewport instead of creating a mile-wide table. */
+.results-table-wrap{overflow-x:hidden!important;margin:0 2vw!important;max-width:96vw}
+.stats-table{width:100%!important;min-width:0!important;table-layout:fixed}
+.stats-table th,.stats-table td{box-sizing:border-box;min-width:0!important;padding:13px 5px!important;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-overflow:clip}
+.stats-table th{font:clamp(9px,.68vw,12px)/1.3 Terminal,monospace!important;letter-spacing:0!important;vertical-align:middle}
+.stats-table td{font:clamp(12px,.9vw,16px)/1.3 Terminal,monospace!important;overflow:hidden!important}
+.stats-table td>strong{font:clamp(15px,1vw,19px)/1.2 Terminal,monospace!important}
+.stats-table td:first-child,.stats-table th:first-child{width:15.5%;padding-left:12px!important}
+.stats-table td:nth-child(2),.stats-table th:nth-child(2){width:11.5%}
+.stats-table td>small{font-size:9px!important;overflow-wrap:anywhere}
+.result-name{font-size:clamp(12px,1vw,16px)!important;white-space:normal;max-width:100%}
+.result-name .player-ping{display:flex!important;font-size:10px!important;margin:5px 0 0!important}
+.result-rank{margin-right:5px!important}
+.result-name small{font-size:10px!important}
+.stats-table .rating-result{flex-wrap:wrap;justify-content:center;gap:5px}
+.stats-table .skill-level{flex:none}
+@media (max-width:1150px){
+ .battle-bottom{grid-template-columns: minmax(0,1fr) 120px 145px!important}
+ .battle-bottom .weapon-brief{display:none!important}
+ .stats-table th,.stats-table td{padding:9px 3px!important}
+ .stats-table th{font-size:9px!important}
+ .stats-table td:first-child,.stats-table th:first-child{width:15%}
+}
+@media (max-height:640px){.battle-bottom{height:122px!important;min-height:122px!important;padding:5px 7px!important}.weapon-rack .weapon{height:59px!important}.battle-actions{height:113px!important;grid-template-rows:repeat(4,25px)}.battle-actions>*{min-height:24px!important;max-height:25px!important;font-size:10px!important}#multishot-controls{height:98px!important}.route-planner{top:8px;max-height:calc(100% - 18px)}}
+@media(prefers-reduced-motion:reduce){.route-planner{scroll-behavior:auto}}
+
+/* Responsive results: all metrics stay visible and legible, with no horizontal scrolling. */
+.results-cards{display:none}
+@media (max-width:1450px){
+ .results-table-wrap{display:none!important}
+ .results-screen{overflow-y:auto!important;scrollbar-width:thin}
+ .results-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));align-content:start;gap:14px;padding:8px clamp(14px,3vw,40px) 25px;min-height:0}
+ .results-card{border:1px solid #335866;background:linear-gradient(145deg,#193640,#0d252f);padding:15px;min-width:0}
+ .results-card.winner{border-color:#bca16f}
+ .results-card header{display:flex;justify-content:space-between;align-items:center;font:700 19px Interface,sans-serif;color:#d4e5e3;margin-bottom:8px}
+ .results-card header span{font:13px Terminal,monospace;color:#c7af78}
+ .results-card-rating{display:flex;align-items:center;gap:12px;font:14px Terminal,monospace;color:#d3bc89;margin:10px 0}
+ .results-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .results-stat{display:flex;min-width:0;justify-content:space-between;align-items:center;padding:8px;gap:6px;border:1px solid #2c4b57}
+ .results-stat small{font:11px/1.3 Terminal,monospace;overflow-wrap:anywhere;color:#97b9c3}
+ .results-stat strong{font:700 18px Terminal,monospace;color:#cde4e4;white-space:nowrap}
+ .results-stat.best strong{color:#e6c27f}
+ .results-footer{position:relative!important;bottom:auto!important;max-width:100%;margin-top:auto!important}
+}
+@media(max-width:750px){.results-cards{grid-template-columns:1fr;padding:5px 12px}.results-card{padding:10px}}
+/* Stable action slots: a different weapon may hide controls but never shift button coordinates. */
+.battle-bottom .battle-actions{position:relative;align-self:center;grid-template-rows:repeat(4,minmax(0,1fr))!important}
+.battle-bottom .battle-actions>*{margin:0!important;align-self:stretch!important}
+.battle-bottom #multishot-controls{position:relative!important}
+.battle-bottom #multishot-controls[hidden]{display:flex!important;visibility:hidden!important}
+.battle-actions .cancel-plan-button{border:1px solid #bd9179!important;background:#3a282c!important;color:#ffd9c6!important}
+/* Consistent pointer feedback, not a cursor that changes into a spinner. */
+.battle-stage,.battle-stage canvas{cursor:var(--game-cursor,default)!important}
+.battle-stage button{cursor:var(--game-pointer,pointer)!important}
+
+/* v0.7.2 - statistics are now a dialog over the live battlefield. */
+.modal.match-stats-dialog {
+  display:flex;
+  flex-direction:column;
+  width:min(1120px,96vw)!important;
+  max-width:1120px;
+  max-height:91dvh!important;
+  overflow:hidden!important;
+  min-width:0;
+}
+.modal.match-stats-dialog > header {flex:none;min-height:56px}
+.modal.match-stats-dialog > .modal-body {
+  flex:1;
+  min-width:0;
+  min-height:0;
+  padding:clamp(12px,1.8vw,22px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.battle-stats-summary {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:4px 2px 18px;
+  border-bottom:1px solid #41616a;
+}
+.battle-stats-summary>div:first-child{min-width:0}
+.battle-stats-summary small{color:#91abae;font:12px Terminal,monospace;letter-spacing:1px}
+.battle-stats-summary h3{margin-top:7px;line-height:1.2;overflow-wrap:anywhere;font:600 clamp(21px,2.1vw,30px) Interface,sans-serif;color:#d4be89}
+.battle-stats-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:44%;font:11px Terminal,monospace;color:#9ebabe;text-align:right}
+.battle-stats-meta span:last-child{color:#c6b585}
+.battle-stats-cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));
+  gap:12px;
+  padding:16px 0 8px;
+  align-content:start;
+}
+.battle-stats-card{min-width:0;padding:16px;background:linear-gradient(145deg,#193640,#0e2833);border:1px solid #36535f}
+.battle-stats-card.winner{border-color:#b9a16f}
+.battle-stats-card>header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.battle-stats-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.battle-stats-identity strong{font:600 clamp(15px,1.2vw,20px) Interface,sans-serif;color:#e0e6dd;white-space:normal;overflow-wrap:anywhere}
+.battle-stats-place{font:14px Terminal,monospace;color:#cebb83;flex:none}
+.battle-stats-identity small{font:10px Terminal,monospace;color:#95b9ac;letter-spacing:.5px;flex:none}
+.battle-stats-rating{display:flex;align-items:center;gap:5px;font:12px Terminal,monospace;color:#d6bb84;flex:none;white-space:nowrap}
+.battle-stats-rating .skill-level{transform:scale(.85)}
+.battle-stats-state{margin:8px 0 12px;color:#8da8ad;font:11px Terminal,monospace;letter-spacing:.7px}
+.battle-stats-card.winner .battle-stats-state{color:#ddc590}
+.battle-stats-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.battle-stats-metric{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:7px;border:1px solid #2e4c57;padding:8px 9px}
+.battle-stats-metric small{color:#a5bec3;font:11px/1.35 Terminal,monospace;overflow-wrap:anywhere}
+.battle-stats-metric strong{color:#d8e4e0;font:600 16px Terminal,monospace;white-space:nowrap}
+.battle-stats-metric.best strong{color:#e4c680}
+.battle-stats-actions{position:sticky;bottom:-1px;display:flex;justify-content:flex-end;gap:10px;background:#102732;padding:13px 2px 1px;margin-top:8px;border-top:1px solid #45606b;z-index:1;flex-wrap:wrap}
+.battle-stats-actions .button{min-height:39px;font-size:12px}
+@media (max-width:740px){
+ .modal.match-stats-dialog{width:98vw!important;max-height:96dvh!important}
+ .battle-stats-summary{align-items:flex-start;gap:9px}
+ .battle-stats-meta{font-size:9px;min-width:115px}
+ .battle-stats-card{padding:10px}
+ .battle-stats-metrics{gap:4px}
+ .battle-stats-metric{padding:5px}
+ .battle-stats-metric small{font-size:10px}
+ .battle-stats-metric strong{font-size:14px}
+ .battle-stats-actions .button{font-size:10px;min-height:33px;padding:7px}
+}
+/* The route button stays inside its own hitbox at every UI scale. */
+.camera-controls>.icon-button {align-self:flex-end}
+.camera-controls #camera-planner{
+  width:72px!important;
+  min-width:72px!important;
+  height:44px;
+  padding:0 4px!important;
+  overflow:hidden;
+}
+.camera-controls #camera-planner span{
+  display:block;
+  font:10px/1.2 Terminal,monospace!important;
+  letter-spacing:0!important;
+  text-align:center;
+  white-space:nowrap;
+  max-width:100%;
+}
+/* Weapon names use up to two lines instead of silently vanishing. */
+.weapon-rack .weapon strong{
+  font-size:clamp(10px,.72vw,14px)!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere;
+  max-width:100%;
+  line-height:1.15!important;
+  text-align:center;
+}
+
+.menu-screen .menu-console {left:clamp(20px,6vw,104px);right:auto;width:min(410px,45vw);max-width:48vw}
+.menu-screen .main-brand {left:58%;top:8%;color:#e1e9e3}
+.menu-screen .main-brand h1 {font-size:clamp(36px,6vw,96px);line-height:.89}
+.menu-screen .menu-vignette {background:linear-gradient(90deg,rgba(6,18,26,.96),rgba(6,18,26,.86) 32%,transparent 67%)}
+.menu-console details>summary {cursor:pointer;color:#ccdad8;font-size:14px;padding:12px 0}
+.menu-console details>summary:focus-visible {outline:2px solid #78dec9}
+.menu-console .menu-more {border-top:1px solid #416069;margin-top:12px}
+@media(max-width:680px){.menu-screen .menu-console{left:16px;width:55vw;max-width:55vw}.menu-screen .main-brand{left:67%}}

@@ -1,0 +1,205 @@
+{
+  "sample_rate": 32000,
+  "original_material": true,
+  "audio_revision": "0.6.0",
+  "music": {
+    "bpm": 52,
+    "bars": 16,
+    "seconds": 73.84615384615384,
+    "tonality": "D minor, suspended and added-note harmony",
+    "copyright": "Original score and procedural sound design created for ABYSS FLEET; no third-party samples."
+  },
+  "assets": {
+    "click": {
+      "duration": 0.25,
+      "bytes": 7737,
+      "sha256": "9e86f7dbe1b5e1959c2c3e8ad58163f6fbfdbb578ee5f75481e1d198804228b8",
+      "peak_dbfs": -13.35,
+      "rms_dbfs": -29.74,
+      "loop": false,
+      "seam_jump": 0.00012781
+    },
+    "turn": {
+      "duration": 2.7,
+      "bytes": 27036,
+      "sha256": "4e4ae23016a920416d583333a67222ce7d5466d580b56d1d3f552affa092dafb",
+      "peak_dbfs": -10.35,
+      "rms_dbfs": -22.73,
+      "loop": false,
+      "seam_jump": 2.675e-05
+    },
+    "cannon": {
+      "duration": 2.4,
+      "bytes": 35930,
+      "sha256": "dbeda19cf614bce9fdbd03c424bee2ecc496a1a9e0b03b12b241557d078a7eb8",
+      "peak_dbfs": -4.75,
+      "rms_dbfs": -24.26,
+      "loop": false,
+      "seam_jump": 4.821e-05
+    },
+    "hit": {
+      "duration": 1.15,
+      "bytes": 19617,
+      "sha256": "e2ddcea492adaa6e151e70ba8227687e25ec13dc1cf50a798aa13cab29d37778",
+      "peak_dbfs": -5.24,
+      "rms_dbfs": -24.32,
+      "loop": false,
+      "seam_jump": 1.303e-05
+    },
+    "miss": {
+      "duration": 1.25,
+      "bytes": 22622,
+      "sha256": "4967ae851107f39063c719135266fe8b4a88fa612749b5bc946c841a92eee53b",
+      "peak_dbfs": -8.77,
+      "rms_dbfs": -29.34,
+      "loop": false,
+      "seam_jump": 1.085e-05
+    },
+    "radar": {
+      "duration": 3.4,
+      "bytes": 44126,
+      "sha256": "16d03b27901704a42625b03e69c26d0f33d48567d9d39534c9a45deeff3235e0",
+      "peak_dbfs": -8.33,
+      "rms_dbfs": -21.11,
+      "loop": false,
+      "seam_jump": 6.74e-06
+    },
+    "nuke": {
+      "duration": 7.5,
+      "bytes": 105052,
+      "sha256": "0956e826b471b1f5cbcef75d5cbb22e5170624f0b248189b0f309fe220fce0b1",
+      "peak_dbfs": -4.32,
+      "rms_dbfs": -23.48,
+      "loop": false,
+      "seam_jump": 1.117e-05
+    },
+    "aa": {
+      "duration": 2.5,
+      "bytes": 39136,
+      "sha256": "f2e34725679b49a1564ae44e388a9a28013eb992023409a82163144b7927bdca",
+      "peak_dbfs": -6.33,
+      "rms_dbfs": -26.72,
+      "loop": false,
+      "seam_jump": 5.95e-06
+    },
+    "deploy": {
+      "duration": 0.93,
+      "bytes": 16667,
+      "sha256": "f0851be93570b3071ecdf9503f38ed4503e24b3764698dc3573cbfbf3b124917",
+      "peak_dbfs": -10.34,
+      "rms_dbfs": -30.28,
+      "loop": false,
+      "seam_jump": 7.316e-05
+    },
+    "win": {
+      "duration": 5.0,
+      "bytes": 45582,
+      "sha256": "8eb76a96c6904d55d37b64d31f19bca1ce189bb687f0d0b1248572b1cffdeb0d",
+      "peak_dbfs": -8.08,
+      "rms_dbfs": -21.53,
+      "loop": false,
+      "seam_jump": 7.83e-06
+    },
+    "air": {
+      "duration": 4.0,
+      "bytes": 43795,
+      "sha256": "6471919fef5381be41dca6b384559ca9bb109256a137fc76b2865a74bcec0e0b",
+      "peak_dbfs": -7.75,
+      "rms_dbfs": -18.86,
+      "loop": true,
+      "seam_jump": 0.01020624
+    },
+    "ocean": {
+      "duration": 48.0,
+      "bytes": 740311,
+      "sha256": "2466c54e0dec129e1bbd23320ee7fb605e79a53ff96f3419c9b3215af8bd88cf",
+      "peak_dbfs": -10.77,
+      "rms_dbfs": -26.9,
+      "loop": true,
+      "seam_jump": 0.01284501
+    },
+    "music": {
+      "duration": 73.84616,
+      "bytes": 575259,
+      "sha256": "77e63c6827469944548498e11c8809a2e1e620ac016f8272c96960c979cacbcd",
+      "peak_dbfs": -8.24,
+      "rms_dbfs": -21.01,
+      "loop": true,
+      "seam_jump": 0.00133104
+    },
+    "torpedo": {
+      "duration": 3.0,
+      "bytes": 46133,
+      "sha256": "f279a8c5edcf5df2bcc63df09e94f079cbbcbbd4ebf8fe79023e89599ca348dc",
+      "peak_dbfs": -9.05,
+      "rms_dbfs": -21.52,
+      "loop": true,
+      "seam_jump": 0.00497353
+    },
+    "music_preparation": {
+      "duration": 64.0,
+      "bytes": 521319,
+      "sha256": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271",
+      "peak_dbfs": -9.04,
+      "rms_dbfs": -21.73,
+      "loop": true,
+      "seam_jump": 0.00246821
+    },
+    "music_ffa": {
+      "duration": 80.0,
+      "bytes": 626214,
+      "sha256": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f",
+      "peak_dbfs": -9.22,
+      "rms_dbfs": -21.21,
+      "loop": true,
+      "seam_jump": 0.00422652
+    },
+    "music_teams": {
+      "duration": 72.0,
+      "bytes": 565326,
+      "sha256": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6",
+      "peak_dbfs": -9.64,
+      "rms_dbfs": -21.21,
+      "loop": true,
+      "seam_jump": 0.01293967
+    },
+    "music_results": {
+      "duration": 48,
+      "bytes": 479745,
+      "sha256": "ea11233af1e300ae04c2111d56b0989a8b544834af91282049399c9864c9a84e",
+      "loop": true,
+      "peak_dbfs": -11.47,
+      "rms_dbfs": -25.05
+    }
+  },
+  "themes": {
+    "music_preparation": {
+      "title": "Dockyard lights",
+      "bpm": 60,
+      "meter": "4/4",
+      "bars": 16,
+      "seconds": 64
+    },
+    "music_ffa": {
+      "title": "Open water",
+      "bpm": 72,
+      "meter": "4/4",
+      "bars": 24,
+      "seconds": 80
+    },
+    "music_teams": {
+      "title": "One bearing",
+      "bpm": 60,
+      "meter": "6/8",
+      "bars": 24,
+      "seconds": 72
+    },
+    "music_results": {
+      "title": "After the watch",
+      "bpm": 60,
+      "meter": "6/4",
+      "bars": 8,
+      "seconds": 48
+    }
+  }
+}

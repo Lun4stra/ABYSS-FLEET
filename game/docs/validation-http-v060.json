@@ -1,0 +1,40 @@
+{
+  "version": "0.6.0",
+  "checks": [
+    "Rust v0.6.0 host health endpoint responds",
+    "Each session receives its own identity and all three player fields",
+    "Each session receives its own identity and all three player fields",
+    "Each session receives its own identity and all three player fields",
+    "Unsunk hulls, inventory and the direct balance field are returned only to their owner",
+    "Predeployment devices cannot bypass the combat-point economy",
+    "Unauthenticated state access is rejected",
+    "The battle begins at zero combat points",
+    "Every special has two lifetime charges and the nuclear strike has one",
+    "The server publishes authoritative weapon prices",
+    "Unaffordable aviation is rejected without spending a charge or advancing the turn",
+    "A fresh cannon hit earns one point and keeps the turn; stale replay is rejected",
+    "A wounded enemy ship does not expose its full hull or orientation",
+    "The final deck publishes only the exact complete sunk hull",
+    "Four fresh decks plus one sunk ship earn exactly six points",
+    "An invalid paid action leaves points, charge and revision unchanged",
+    "A valid radar command deducts five points and one charge exactly once",
+    "Radar holds the acting player and pauses the turn timer during its authoritative animation",
+    "A special action passes the turn after its animation, without requiring a new revision",
+    "Radar contacts appear in the caster's private projection",
+    "Radar contacts and event details are absent from another player's state",
+    "Reconnecting with the same token returns the same authoritative revision",
+    "A late joiner sees no private hulls, inventory or direct balance field",
+    "Observers cannot submit attacks",
+    "A new one-deck ship grants one hit point and two sinking points",
+    "Mine placement retains the acting player until its deployment animation finishes",
+    "Mine placement requires four earned points, uses one charge and ends the turn after animation",
+    "Purchased defensive mines remain private",
+    "Classic mode keeps specials unavailable"
+  ],
+  "errors": [],
+  "server_binary_sha256": "879663bca86692e9770eb1afe09600c983bd47bb52c5edda195f846d890384c5",
+  "source_hashes": {
+    "tests/server_smoke.py": "7880297259cd7d872ad6caab67f86a6a30e05080cb5053893d8c22984316ce83",
+    "scripts/demo_support.py": "971578fd67b4e110f1ca813d94e6503494883c26126a6722ffae198026b918db"
+  }
+}

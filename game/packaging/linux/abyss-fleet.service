@@ -1,0 +1,26 @@
+[Unit]
+Description=ABYSS FLEET authoritative game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=abyss
+Group=abyss
+Environment=RATING_FILE=/var/lib/abyss-fleet/ratings.json
+EnvironmentFile=/etc/abyss-fleet/server.env
+StateDirectory=abyss-fleet
+StateDirectoryMode=0700
+WorkingDirectory=/opt/abyss-fleet
+ExecStart=/opt/abyss-fleet/abyss-server
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

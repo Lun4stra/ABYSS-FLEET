@@ -1,0 +1,56 @@
+services:
+  game:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      BIND_ADDR: 0.0.0.0:8787
+      PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in deploy/.env}
+      SERVER_NAME: ${SERVER_NAME:-ABYSS | EUROPE}
+      SERVER_REGION: ${SERVER_REGION:-EU}
+      MAX_PLAYERS: ${MAX_PLAYERS:-64}
+      MAX_SPECTATORS: ${MAX_SPECTATORS:-128}
+      MAX_ROOMS: ${MAX_ROOMS:-128}
+      TURN_SECONDS: ${TURN_SECONDS:-45}
+      BOT_DELAY_MS: ${BOT_DELAY_MS:-500}
+      ROOM_IDLE_SECONDS: ${ROOM_IDLE_SECONDS:-21600}
+      DIRECTORY_FILE: /app/directory.json
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      RATING_FILE: /app/data/ratings.json
+    volumes:
+      - ./directory.json:/app/directory.json:ro
+      - game_data:/app/data
+    expose:
+      - "8787"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    stop_grace_period: 15s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - game
+
+volumes:
+  game_data:
+  caddy_data:
+  caddy_config:

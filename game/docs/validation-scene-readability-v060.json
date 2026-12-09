@@ -1,0 +1,5927 @@
+{
+  "count": 37,
+  "checks": [
+    "desktop-1920: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "desktop-1920: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "desktop-1920: all measured text bounds stay inside the resized canvas",
+    "desktop-1920: labels do not cover any playable grid cell",
+    "desktop-1920: names, ping, status, axes and counters do not overlap one another",
+    "desktop-1366: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "desktop-1366: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "desktop-1366: all measured text bounds stay inside the resized canvas",
+    "desktop-1366: labels do not cover any playable grid cell",
+    "desktop-1366: names, ping, status, axes and counters do not overlap one another",
+    "landscape-172: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "landscape-172: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "landscape-172: all measured text bounds stay inside the resized canvas",
+    "landscape-172: labels do not cover any playable grid cell",
+    "landscape-172: names, ping, status, axes and counters do not overlap one another",
+    "landscape-172: focusing a field also reserves the enlarged header and footer",
+    "landscape-210: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "landscape-210: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "landscape-210: all measured text bounds stay inside the resized canvas",
+    "landscape-210: labels do not cover any playable grid cell",
+    "landscape-210: names, ping, status, axes and counters do not overlap one another",
+    "duel-large: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "duel-large: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "duel-large: all measured text bounds stay inside the resized canvas",
+    "duel-large: labels do not cover any playable grid cell",
+    "duel-large: names, ping, status, axes and counters do not overlap one another",
+    "desktop-restored: every visible fleet has an actual canvas name font of at least 18 CSS px",
+    "desktop-restored: axes, ping, status and fleet counts remain at least 13 CSS px",
+    "desktop-restored: all measured text bounds stay inside the resized canvas",
+    "desktop-restored: labels do not cover any playable grid cell",
+    "desktop-restored: names, ping, status, axes and counters do not overlap one another",
+    "desktop-restored: focusing a field also reserves the enlarged header and footer",
+    "Zooming out preserves the same readable screen font minimums",
+    "Resizing during a shot preserves its clock and re-anchors the correct actor and target fields",
+    "Aircraft resize preserves every authoritative contact time and its target-board projection",
+    "Resized own and foreign aircraft still traverse the complete viewport in their original directions",
+    "Readability, zoom and live-effect resize produce no JavaScript errors"
+  ],
+  "errors": [],
+  "scene_sha256": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258",
+  "scope": "Client fixture using bundled production fonts and measured CanvasRenderingContext2D bounds.",
+  "cases": [
+    {
+      "name": "desktop-1920",
+      "viewport": {
+        "width": 1920,
+        "height": 850
+      },
+      "boards": 7,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 310.0499998080164,
+          "right": 318.04999949515144,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 283.00000086589114,
+          "top": 293.98749741713425,
+          "bottom": 302.9874970651611
+        },
+        {
+          "board": "p0",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 341.1499985917538,
+          "right": 348.1499983179969,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 324.0874962399797,
+          "bottom": 333.08749588800663
+        },
+        {
+          "board": "p0",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 370.2499974537074,
+          "right": 378.2499971408424,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 354.18749506282523,
+          "bottom": 363.1874947108521
+        },
+        {
+          "board": "p0",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 401.34999623744477,
+          "right": 408.3499959636879,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 283.00000086589114,
+          "top": 384.28749388567076,
+          "bottom": 393.2874935336976
+        },
+        {
+          "board": "p0",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 431.44999506029023,
+          "right": 438.4499947865334,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 414.3874927085162,
+          "bottom": 423.38749235654313
+        },
+        {
+          "board": "p0",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 461.5499938831358,
+          "right": 467.5499936484871,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 444.48749153136174,
+          "bottom": 453.4874911793886
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 490.64999274508943,
+          "right": 497.64999247133255,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 276.000001139648,
+          "right": 282.00000090499924,
+          "top": 474.58749035420726,
+          "bottom": 483.5874900022341
+        },
+        {
+          "board": "p0",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 521.7499915288267,
+          "right": 527.749991294178,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 504.6874891770527,
+          "bottom": 513.6874888250796
+        },
+        {
+          "board": "p0",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 551.8499903516722,
+          "right": 557.8499901170235,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 534.7874879998982,
+          "bottom": 543.7874876479252
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 581.9499891745178,
+          "right": 587.949988939869,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 271.0000013351886,
+          "right": 286.0000007485668,
+          "top": 564.8874868227438,
+          "bottom": 573.8874864707707
+        },
+        {
+          "board": "p0",
+          "text": "КАПИТАН",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 300.00000020105307,
+          "right": 383.9999969159707,
+          "top": 220.20312530270263,
+          "bottom": 233.20312479429705
+        },
+        {
+          "board": "p0",
+          "text": "27 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 319.9999994188906,
+          "right": 358.9999978936738,
+          "top": 242.93749941360392,
+          "bottom": 252.93749902252267
+        },
+        {
+          "board": "p0",
+          "text": "ВАШ ФЛОТ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 536.9999909324279,
+          "right": 599.9999884686162,
+          "top": 242.93749941360392,
+          "bottom": 251.9374990616308
+        },
+        {
+          "board": "p0",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 299.00000024016117,
+          "right": 474.99999335713153,
+          "top": 596.9374855693284,
+          "bottom": 608.9374851000309
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 655.0500005563814,
+          "right": 663.0500002435164,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p1",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 686.1499993401187,
+          "right": 693.1499990663619,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p1",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 715.2499982020724,
+          "right": 723.2499978892074,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p1",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 746.3499969858098,
+          "right": 753.3499967120529,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p1",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 776.4499958086552,
+          "right": 783.4499955348983,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p1",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 806.5499946315008,
+          "right": 812.5499943968521,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 835.6499934934544,
+          "right": 842.6499932196975,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 621.000001888013,
+          "right": 627.0000016533643,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p1",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 866.7499922771917,
+          "right": 872.749992042543,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p1",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 896.8499911000372,
+          "right": 902.8499908653885,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 926.9499899228828,
+          "right": 932.9499896882339,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 616.0000020835536,
+          "right": 631.0000014969318,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p1",
+          "text": "МАКСИМАЛЬНО ДЛИННЫЙ НИ…",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 645.000000949418,
+          "right": 941.9999893343055,
+          "top": 1.7031260547063738,
+          "bottom": 21.703125272543915
+        },
+        {
+          "board": "p1",
+          "text": "44 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 665.0000001672556,
+          "right": 703.9999986420388,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p1",
+          "text": "ХОДИТ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 904.999990781306,
+          "right": 944.9999892169811,
+          "top": 28.437500009175146,
+          "bottom": 40.43749953987767
+        },
+        {
+          "board": "p1",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 644.0000009885262,
+          "right": 819.9999941054965,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p2",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1000.0500013047464,
+          "right": 1008.0500009918813,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p2",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1031.1500000884837,
+          "right": 1038.149999814727,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p2",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1060.2499989504374,
+          "right": 1068.2499986375724,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p2",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1091.3499977341748,
+          "right": 1098.3499974604179,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p2",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1121.4499965570203,
+          "right": 1128.4499962832633,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p2",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1151.5499953798658,
+          "right": 1157.549995145217,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p2",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1180.6499942418193,
+          "right": 1187.6499939680625,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 966.000002636378,
+          "right": 972.0000024017293,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p2",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1211.7499930255567,
+          "right": 1217.749992790908,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p2",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1241.8499918484022,
+          "right": 1247.8499916137534,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p2",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1271.9499906712476,
+          "right": 1277.949990436599,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 961.0000028319186,
+          "right": 976.0000022452967,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p2",
+          "text": "ПРИБОЙ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 990.000001697783,
+          "right": 1064.9999987646738,
+          "top": 1.7031260547063738,
+          "bottom": 18.703125389868283
+        },
+        {
+          "board": "p2",
+          "text": "61 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1010.0000009156206,
+          "right": 1048.9999993904037,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p2",
+          "text": "ФЛОТ 03",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1233.999992155401,
+          "right": 1288.9999900044543,
+          "top": 28.437500009175146,
+          "bottom": 37.43749965720204
+        },
+        {
+          "board": "p2",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 989.0000017368911,
+          "right": 1164.9999948538616,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p3",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1345.0500020531113,
+          "right": 1353.0500017402464,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p3",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1376.1500008368487,
+          "right": 1383.150000563092,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p3",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1405.2499996988024,
+          "right": 1413.2499993859374,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p3",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1436.3499984825398,
+          "right": 1443.3499982087828,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p3",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1466.4499973053853,
+          "right": 1473.4499970316283,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p3",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1496.5499961282308,
+          "right": 1502.549995893582,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p3",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1525.6499949901843,
+          "right": 1532.6499947164275,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1311.000003384743,
+          "right": 1317.0000031500942,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p3",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1556.7499937739217,
+          "right": 1562.749993539273,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p3",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1586.8499925967672,
+          "right": 1592.8499923621184,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p3",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1616.9499914196126,
+          "right": 1622.949991184964,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1306.0000035802836,
+          "right": 1321.0000029936616,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p3",
+          "text": "РИФ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 1335.000002446148,
+          "right": 1374.0000009209311,
+          "top": 5.703125898273882,
+          "bottom": 18.703125389868283
+        },
+        {
+          "board": "p3",
+          "text": "78 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1356.0000016248773,
+          "right": 1394.0000001387687,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p3",
+          "text": "ФЛОТ 04",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1578.999992903766,
+          "right": 1634.9999907137112,
+          "top": 28.437500009175146,
+          "bottom": 37.43749965720204
+        },
+        {
+          "board": "p3",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1334.0000024852561,
+          "right": 1509.9999956022266,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p4",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 655.0500005563814,
+          "right": 663.0500002435164,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p4",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 686.1499993401187,
+          "right": 693.1499990663619,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p4",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 715.2499982020724,
+          "right": 723.2499978892074,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p4",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 746.3499969858098,
+          "right": 753.3499967120529,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p4",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 776.4499958086552,
+          "right": 783.4499955348983,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p4",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 806.5499946315008,
+          "right": 812.5499943968521,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p4",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 835.6499934934544,
+          "right": 842.6499932196975,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 621.000001888013,
+          "right": 627.0000016533643,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p4",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 866.7499922771917,
+          "right": 872.749992042543,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p4",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 896.8499911000372,
+          "right": 902.8499908653885,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p4",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 926.9499899228828,
+          "right": 932.9499896882339,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 616.0000020835536,
+          "right": 631.0000014969318,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p4",
+          "text": "БАКЕН",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 645.000000949418,
+          "right": 700.9999987593632,
+          "top": 434.70314623632936,
+          "bottom": 447.70314572792375
+        },
+        {
+          "board": "p4",
+          "text": "95 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 665.0000001672556,
+          "right": 703.9999986420388,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p4",
+          "text": "ФЛОТ 05",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 888.9999914070361,
+          "right": 943.9999892560893,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p4",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 644.0000009885262,
+          "right": 819.9999941054965,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        },
+        {
+          "board": "p5",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1000.0500013047464,
+          "right": 1008.0500009918813,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p5",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1031.1500000884837,
+          "right": 1038.149999814727,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p5",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1060.2499989504374,
+          "right": 1068.2499986375724,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p5",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1091.3499977341748,
+          "right": 1098.3499974604179,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p5",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1121.4499965570203,
+          "right": 1128.4499962832633,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p5",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1151.5499953798658,
+          "right": 1157.549995145217,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p5",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1180.6499942418193,
+          "right": 1187.6499939680625,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 966.000002636378,
+          "right": 972.0000024017293,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p5",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1211.7499930255567,
+          "right": 1217.749992790908,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p5",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1241.8499918484022,
+          "right": 1247.8499916137534,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p5",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1271.9499906712476,
+          "right": 1277.949990436599,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 961.0000028319186,
+          "right": 976.0000022452967,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p5",
+          "text": "ШТИЛЬ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 990.000001697783,
+          "right": 1055.999999116647,
+          "top": 434.70314623632936,
+          "bottom": 448.70314568881565
+        },
+        {
+          "board": "p5",
+          "text": "112 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1010.0000009156206,
+          "right": 1056.9999990775389,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p5",
+          "text": "ФЛОТ 06",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1233.999992155401,
+          "right": 1288.9999900044543,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p5",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 989.0000017368911,
+          "right": 1164.9999948538616,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        },
+        {
+          "board": "p6",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1345.0500020531113,
+          "right": 1353.0500017402464,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p6",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1376.1500008368487,
+          "right": 1383.150000563092,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p6",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1405.2499996988024,
+          "right": 1413.2499993859374,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p6",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1436.3499984825398,
+          "right": 1443.3499982087828,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p6",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1466.4499973053853,
+          "right": 1473.4499970316283,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p6",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1496.5499961282308,
+          "right": 1502.549995893582,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p6",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1525.6499949901843,
+          "right": 1532.6499947164275,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1311.000003384743,
+          "right": 1317.0000031500942,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p6",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1556.7499937739217,
+          "right": 1562.749993539273,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p6",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1586.8499925967672,
+          "right": 1592.8499923621184,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p6",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1616.9499914196126,
+          "right": 1622.949991184964,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1306.0000035802836,
+          "right": 1321.0000029936616,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p6",
+          "text": "ФАРВАТЕР",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 1334.0000024852561,
+          "right": 1426.9999988482007,
+          "top": 434.70314623632936,
+          "bottom": 447.70314572792375
+        },
+        {
+          "board": "p6",
+          "text": "129 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1355.0000016639856,
+          "right": 1401.9999998259038,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p6",
+          "text": "ФЛОТ 07",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1578.999992903766,
+          "right": 1633.9999907528193,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p6",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1334.0000024852561,
+          "right": 1509.9999956022266,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        }
+      ]
+    },
+    {
+      "name": "desktop-1366",
+      "viewport": {
+        "width": 1366,
+        "height": 528
+      },
+      "boards": 7,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 347.0000006109476,
+          "right": 355.0000009685755,
+          "top": 179.43749508727342,
+          "bottom": 188.43749548960477
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 319.99999940395355,
+          "right": 327.9999997615814,
+          "top": 205.437496249564,
+          "bottom": 214.43749665189534
+        },
+        {
+          "board": "p0",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 375.00000186264515,
+          "right": 383.000002220273,
+          "top": 179.43749508727342,
+          "bottom": 188.43749548960477
+        },
+        {
+          "board": "p0",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 319.99999940395355,
+          "right": 326.99999971687794,
+          "top": 233.43749750126153,
+          "bottom": 242.43749790359288
+        },
+        {
+          "board": "p0",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 404.0000031590462,
+          "right": 411.00000347197056,
+          "top": 179.43749508727342,
+          "bottom": 188.43749548960477
+        },
+        {
+          "board": "p0",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 319.99999940395355,
+          "right": 326.99999971687794,
+          "top": 261.4374987529591,
+          "bottom": 270.4374991552904
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 431.00000436604023,
+          "right": 438.0000046789646,
+          "top": 179.43749508727342,
+          "bottom": 188.43749548960477
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 320.99999944865704,
+          "right": 326.99999971687794,
+          "top": 289.4375000046566,
+          "bottom": 298.43750040698797
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 474.00000628829,
+          "right": 480.0000065565109,
+          "top": 179.43749508727342,
+          "bottom": 188.43749548960477
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 315.9999992251396,
+          "right": 330.9999998956919,
+          "top": 331.4375018822029,
+          "bottom": 340.4375022845343
+        },
+        {
+          "board": "p0",
+          "text": "КАПИТАН",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 345.00000052154064,
+          "right": 429.00000427663326,
+          "top": 139.70311831100844,
+          "bottom": 152.70311889215373
+        },
+        {
+          "board": "p0",
+          "text": "27",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 365.0000014156103,
+          "right": 380.00000208616257,
+          "top": 162.4374943273142,
+          "bottom": 171.43749472964555
+        },
+        {
+          "board": "p0",
+          "text": "ВЫ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 469.0000060647726,
+          "right": 484.00000673532486,
+          "top": 162.4374943273142,
+          "bottom": 171.43749472964555
+        },
+        {
+          "board": "p0",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 344.00000047683716,
+          "right": 464.0000058412552,
+          "top": 357.4375030444935,
+          "bottom": 367.43750349152833
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 530.9999963194132,
+          "right": 538.999996677041,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 511.999995470047,
+          "top": 71.43750006426126,
+          "bottom": 80.43750046659261
+        },
+        {
+          "board": "p1",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 558.9999975711107,
+          "right": 566.9999979287386,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p1",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 510.9999954253435,
+          "top": 99.4375013159588,
+          "bottom": 108.43750171829015
+        },
+        {
+          "board": "p1",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 587.9999988675117,
+          "right": 594.9999991804361,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p1",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 510.9999954253435,
+          "top": 127.43750256765635,
+          "bottom": 136.4375029699877
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 615.0000000745058,
+          "right": 622.0000003874302,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 504.9999951571226,
+          "right": 510.9999954253435,
+          "top": 155.4375038193539,
+          "bottom": 164.43750422168526
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 658.0000019967556,
+          "right": 664.0000022649765,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 499.9999949336052,
+          "right": 514.9999956041574,
+          "top": 197.43750569690022,
+          "bottom": 206.43750609923157
+        },
+        {
+          "board": "p1",
+          "text": "МАКСИМАЛЬ…",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 528.9999962300062,
+          "right": 662.0000021755695,
+          "top": 5.703122125705704,
+          "bottom": 19.703122751554474
+        },
+        {
+          "board": "p1",
+          "text": "44",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 548.9999971240759,
+          "right": 564.9999978393316,
+          "top": 28.437498142011464,
+          "bottom": 37.437498544342816
+        },
+        {
+          "board": "p1",
+          "text": "ХОД",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 644.0000013709068,
+          "right": 668.0000024437904,
+          "top": 28.437498142011464,
+          "bottom": 40.43749867845327
+        },
+        {
+          "board": "p1",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 527.9999961853027,
+          "right": 648.0000015497208,
+          "top": 223.4375068591908,
+          "bottom": 233.43750730622563
+        },
+        {
+          "board": "p2",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 714.9999886900187,
+          "right": 722.9999890476465,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p2",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 695.9999878406525,
+          "top": 71.43750006426126,
+          "bottom": 80.43750046659261
+        },
+        {
+          "board": "p2",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 742.9999899417162,
+          "right": 750.9999902993441,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p2",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 694.999987795949,
+          "top": 99.4375013159588,
+          "bottom": 108.43750171829015
+        },
+        {
+          "board": "p2",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 771.9999912381172,
+          "right": 778.9999915510416,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p2",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 694.999987795949,
+          "top": 127.43750256765635,
+          "bottom": 136.4375029699877
+        },
+        {
+          "board": "p2",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 798.9999924451113,
+          "right": 805.9999927580357,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p2",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 688.9999875277281,
+          "right": 694.999987795949,
+          "top": 155.4375038193539,
+          "bottom": 164.43750422168526
+        },
+        {
+          "board": "p2",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 841.9999943673611,
+          "right": 847.999994635582,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p2",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 683.9999873042107,
+          "right": 698.9999879747629,
+          "top": 197.43750569690022,
+          "bottom": 206.43750609923157
+        },
+        {
+          "board": "p2",
+          "text": "ПРИБОЙ",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 712.9999886006117,
+          "right": 787.999991953373,
+          "top": 1.7031219468917698,
+          "bottom": 18.70312270685099
+        },
+        {
+          "board": "p2",
+          "text": "61",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 732.9999894946814,
+          "right": 748.9999902099371,
+          "top": 28.437498142011464,
+          "bottom": 37.437498544342816
+        },
+        {
+          "board": "p2",
+          "text": "Ф03",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 827.9999937415123,
+          "right": 850.9999947696924,
+          "top": 28.437498142011464,
+          "bottom": 37.437498544342816
+        },
+        {
+          "board": "p2",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 711.9999885559082,
+          "right": 831.9999939203262,
+          "top": 223.4375068591908,
+          "bottom": 233.43750730622563
+        },
+        {
+          "board": "p3",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 899.000007763505,
+          "right": 907.0000081211329,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p3",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 880.0000069141388,
+          "top": 71.43750006426126,
+          "bottom": 80.43750046659261
+        },
+        {
+          "board": "p3",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 927.0000090152025,
+          "right": 935.0000093728304,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p3",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 879.0000068694353,
+          "top": 99.4375013159588,
+          "bottom": 108.43750171829015
+        },
+        {
+          "board": "p3",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 956.0000103116035,
+          "right": 963.0000106245279,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p3",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 879.0000068694353,
+          "top": 127.43750256765635,
+          "bottom": 136.4375029699877
+        },
+        {
+          "board": "p3",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 983.0000115185976,
+          "right": 990.000011831522,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p3",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 873.0000066012144,
+          "right": 879.0000068694353,
+          "top": 155.4375038193539,
+          "bottom": 164.43750422168526
+        },
+        {
+          "board": "p3",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 1026.0000134408474,
+          "right": 1032.0000137090683,
+          "top": 45.437498901970685,
+          "bottom": 54.43749930430204
+        },
+        {
+          "board": "p3",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 868.000006377697,
+          "right": 883.0000070482492,
+          "top": 197.43750569690022,
+          "bottom": 206.43750609923157
+        },
+        {
+          "board": "p3",
+          "text": "РИФ",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 897.000007674098,
+          "right": 936.0000094175339,
+          "top": 5.703122125705704,
+          "bottom": 18.70312270685099
+        },
+        {
+          "board": "p3",
+          "text": "78",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 918.0000086128712,
+          "right": 932.0000092387199,
+          "top": 28.437498142011464,
+          "bottom": 37.437498544342816
+        },
+        {
+          "board": "p3",
+          "text": "Ф04",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 1012.0000128149986,
+          "right": 1036.0000138878822,
+          "top": 28.437498142011464,
+          "bottom": 37.437498544342816
+        },
+        {
+          "board": "p3",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 896.0000076293945,
+          "right": 1016.0000129938126,
+          "top": 223.4375068591908,
+          "bottom": 233.43750730622563
+        },
+        {
+          "board": "p4",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 530.9999963194132,
+          "right": 538.999996677041,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p4",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 511.999995470047,
+          "top": 339.4374924348667,
+          "bottom": 348.4374928371981
+        },
+        {
+          "board": "p4",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 558.9999975711107,
+          "right": 566.9999979287386,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p4",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 510.9999954253435,
+          "top": 367.43749368656427,
+          "bottom": 376.4374940888956
+        },
+        {
+          "board": "p4",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 587.9999988675117,
+          "right": 594.9999991804361,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p4",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 503.9999951124191,
+          "right": 510.9999954253435,
+          "top": 395.4374949382618,
+          "bottom": 404.43749534059316
+        },
+        {
+          "board": "p4",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 615.0000000745058,
+          "right": 622.0000003874302,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p4",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 504.9999951571226,
+          "right": 510.9999954253435,
+          "top": 423.43749618995935,
+          "bottom": 432.4374965922907
+        },
+        {
+          "board": "p4",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 658.0000019967556,
+          "right": 664.0000022649765,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p4",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 499.9999949336052,
+          "right": 514.9999956041574,
+          "top": 465.43749806750566,
+          "bottom": 474.437498469837
+        },
+        {
+          "board": "p4",
+          "text": "БАКЕН",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 528.9999962300062,
+          "right": 584.9999987334013,
+          "top": 273.7031144963112,
+          "bottom": 286.70311507745646
+        },
+        {
+          "board": "p4",
+          "text": "95",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 548.9999971240759,
+          "right": 563.9999977946281,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p4",
+          "text": "Ф05",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 644.0000013709068,
+          "right": 667.000002399087,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p4",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 527.9999961853027,
+          "right": 648.0000015497208,
+          "top": 491.43749922979623,
+          "bottom": 501.43749967683107
+        },
+        {
+          "board": "p5",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 714.9999886900187,
+          "right": 722.9999890476465,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p5",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 695.9999878406525,
+          "top": 339.4374924348667,
+          "bottom": 348.4374928371981
+        },
+        {
+          "board": "p5",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 742.9999899417162,
+          "right": 750.9999902993441,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p5",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 694.999987795949,
+          "top": 367.43749368656427,
+          "bottom": 376.4374940888956
+        },
+        {
+          "board": "p5",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 771.9999912381172,
+          "right": 778.9999915510416,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p5",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 687.9999874830246,
+          "right": 694.999987795949,
+          "top": 395.4374949382618,
+          "bottom": 404.43749534059316
+        },
+        {
+          "board": "p5",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 798.9999924451113,
+          "right": 805.9999927580357,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p5",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 688.9999875277281,
+          "right": 694.999987795949,
+          "top": 423.43749618995935,
+          "bottom": 432.4374965922907
+        },
+        {
+          "board": "p5",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 841.9999943673611,
+          "right": 847.999994635582,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p5",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 683.9999873042107,
+          "right": 698.9999879747629,
+          "top": 465.43749806750566,
+          "bottom": 474.437498469837
+        },
+        {
+          "board": "p5",
+          "text": "ШТИЛЬ",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 712.9999886006117,
+          "right": 778.9999915510416,
+          "top": 273.7031144963112,
+          "bottom": 287.70311512215994
+        },
+        {
+          "board": "p5",
+          "text": "112",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 732.9999894946814,
+          "right": 755.9999905228615,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p5",
+          "text": "Ф06",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 827.9999937415123,
+          "right": 850.9999947696924,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p5",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 711.9999885559082,
+          "right": 831.9999939203262,
+          "top": 491.43749922979623,
+          "bottom": 501.43749967683107
+        },
+        {
+          "board": "p6",
+          "text": "A",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 899.000007763505,
+          "right": 907.0000081211329,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p6",
+          "text": "1",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 880.0000069141388,
+          "top": 339.4374924348667,
+          "bottom": 348.4374928371981
+        },
+        {
+          "board": "p6",
+          "text": "C",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 927.0000090152025,
+          "right": 935.0000093728304,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p6",
+          "text": "3",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 879.0000068694353,
+          "top": 367.43749368656427,
+          "bottom": 376.4374940888956
+        },
+        {
+          "board": "p6",
+          "text": "E",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 956.0000103116035,
+          "right": 963.0000106245279,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p6",
+          "text": "5",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 872.0000065565109,
+          "right": 879.0000068694353,
+          "top": 395.4374949382618,
+          "bottom": 404.43749534059316
+        },
+        {
+          "board": "p6",
+          "text": "G",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 983.0000115185976,
+          "right": 990.000011831522,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p6",
+          "text": "7",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 873.0000066012144,
+          "right": 879.0000068694353,
+          "top": 423.43749618995935,
+          "bottom": 432.4374965922907
+        },
+        {
+          "board": "p6",
+          "text": "J",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 1026.0000134408474,
+          "right": 1032.0000137090683,
+          "top": 313.43749127257615,
+          "bottom": 322.4374916749075
+        },
+        {
+          "board": "p6",
+          "text": "10",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 868.000006377697,
+          "right": 883.0000070482492,
+          "top": 465.43749806750566,
+          "bottom": 474.437498469837
+        },
+        {
+          "board": "p6",
+          "text": "ФАРВАТЕР",
+          "fontPx": 18.000000804662704,
+          "name": true,
+          "left": 896.0000076293945,
+          "right": 989.0000117868185,
+          "top": 273.7031144963112,
+          "bottom": 286.70311507745646
+        },
+        {
+          "board": "p6",
+          "text": "129",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 917.0000085681677,
+          "right": 940.0000095963478,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p6",
+          "text": "Ф07",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 1012.0000128149986,
+          "right": 1035.0000138431787,
+          "top": 296.43749051261693,
+          "bottom": 305.4374909149483
+        },
+        {
+          "board": "p6",
+          "text": "10 КОР / 20 ПАЛ",
+          "fontPx": 13.000000581145287,
+          "name": false,
+          "left": 896.0000076293945,
+          "right": 1016.0000129938126,
+          "top": 491.43749922979623,
+          "bottom": 501.43749967683107
+        }
+      ]
+    },
+    {
+      "name": "landscape-172",
+      "viewport": {
+        "width": 844,
+        "height": 172
+      },
+      "boards": 4,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 257.5999995421446,
+          "right": 265.5999993917575,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 234.99999996698818,
+          "right": 242.99999981660108,
+          "top": 67.03749672516611,
+          "bottom": 76.03749655598061
+        },
+        {
+          "board": "p0",
+          "text": "D",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 274.19999923009135,
+          "right": 281.19999909850264,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p0",
+          "text": "4",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 234.99999996698818,
+          "right": 242.99999981660108,
+          "top": 82.63749643191125,
+          "bottom": 91.63749626272575
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 288.79999895563486,
+          "right": 295.79999882404616,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 235.99999994818978,
+          "right": 241.99999983539948,
+          "top": 98.23749613865638,
+          "bottom": 107.23749596947087
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 305.3999986435816,
+          "right": 311.3999985307913,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 231.00000004218174,
+          "right": 245.99999976020592,
+          "top": 113.83749584540152,
+          "bottom": 122.83749567621601
+        },
+        {
+          "board": "p0",
+          "text": "КАП…",
+          "fontPx": 17.999999661629005,
+          "name": true,
+          "left": 259.99999949702845,
+          "right": 309.99999855710905,
+          "top": 5.703122878153522,
+          "bottom": 18.70312263377447
+        },
+        {
+          "board": "p0",
+          "text": "27",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 279.9999991210607,
+          "right": 294.99999883908487,
+          "top": 28.4374974507839,
+          "bottom": 37.437497281598404
+        },
+        {
+          "board": "p0",
+          "text": "10 К …",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 258.99999951582686,
+          "right": 306.9999986135042,
+          "top": 136.43749542055792,
+          "bottom": 145.43749525137244
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 353.59999525794615,
+          "right": 361.59999510755904,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 330.99999568278974,
+          "right": 338.99999553240264,
+          "top": 67.03749672516611,
+          "bottom": 76.03749655598061
+        },
+        {
+          "board": "p1",
+          "text": "D",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 370.1999949458929,
+          "right": 377.1999948143042,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p1",
+          "text": "4",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 330.99999568278974,
+          "right": 338.99999553240264,
+          "top": 82.63749643191125,
+          "bottom": 91.63749626272575
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 384.7999946714364,
+          "right": 391.7999945398477,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 331.99999566399134,
+          "right": 337.99999555120104,
+          "top": 98.23749613865638,
+          "bottom": 107.23749596947087
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 401.3999943593832,
+          "right": 407.3999942465929,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 326.9999957579833,
+          "right": 341.9999954760075,
+          "top": 113.83749584540152,
+          "bottom": 122.83749567621601
+        },
+        {
+          "board": "p1",
+          "text": "МА…",
+          "fontPx": 17.999999661629005,
+          "name": true,
+          "left": 355.99999521283,
+          "right": 397.9999944232977,
+          "top": 5.703122878153522,
+          "bottom": 18.70312263377447
+        },
+        {
+          "board": "p1",
+          "text": "44",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 375.99999483686224,
+          "right": 391.999994536088,
+          "top": 28.4374974507839,
+          "bottom": 37.437497281598404
+        },
+        {
+          "board": "p1",
+          "text": "10 К …",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 354.9999952316284,
+          "right": 402.99999432930576,
+          "top": 136.43749542055792,
+          "bottom": 145.43749525137244
+        },
+        {
+          "board": "p2",
+          "text": "A",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 449.60000089196024,
+          "right": 457.6000007415731,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p2",
+          "text": "1",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 427.00000131680383,
+          "right": 435.0000011664167,
+          "top": 67.03749672516611,
+          "bottom": 76.03749655598061
+        },
+        {
+          "board": "p2",
+          "text": "D",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 466.200000579907,
+          "right": 473.2000004483183,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p2",
+          "text": "4",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 427.00000131680383,
+          "right": 435.0000011664167,
+          "top": 82.63749643191125,
+          "bottom": 91.63749626272575
+        },
+        {
+          "board": "p2",
+          "text": "G",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 480.8000003054505,
+          "right": 487.8000001738618,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p2",
+          "text": "7",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 428.00000129800543,
+          "right": 434.0000011852151,
+          "top": 98.23749613865638,
+          "bottom": 107.23749596947087
+        },
+        {
+          "board": "p2",
+          "text": "J",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 497.3999999933973,
+          "right": 503.39999988060697,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p2",
+          "text": "10",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 423.0000013919974,
+          "right": 438.00000111002157,
+          "top": 113.83749584540152,
+          "bottom": 122.83749567621601
+        },
+        {
+          "board": "p2",
+          "text": "ПР…",
+          "fontPx": 17.999999661629005,
+          "name": true,
+          "left": 452.0000008468441,
+          "right": 489.00000015130377,
+          "top": 5.703122878153522,
+          "bottom": 18.70312263377447
+        },
+        {
+          "board": "p2",
+          "text": "61",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 472.00000047087633,
+          "right": 488.0000001701021,
+          "top": 28.4374974507839,
+          "bottom": 37.437497281598404
+        },
+        {
+          "board": "p2",
+          "text": "10 К …",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 451.0000008656425,
+          "right": 498.99999996331985,
+          "top": 136.43749542055792,
+          "bottom": 145.43749525137244
+        },
+        {
+          "board": "p3",
+          "text": "A",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 545.5999866895493,
+          "right": 553.5999865391622,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p3",
+          "text": "1",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 522.9999871143929,
+          "right": 530.9999869640058,
+          "top": 67.03749672516611,
+          "bottom": 76.03749655598061
+        },
+        {
+          "board": "p3",
+          "text": "D",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 562.1999863774961,
+          "right": 569.1999862459073,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p3",
+          "text": "4",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 522.9999871143929,
+          "right": 530.9999869640058,
+          "top": 82.63749643191125,
+          "bottom": 91.63749626272575
+        },
+        {
+          "board": "p3",
+          "text": "G",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 576.7999861030396,
+          "right": 583.7999859714508,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p3",
+          "text": "7",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 523.9999870955945,
+          "right": 529.9999869828041,
+          "top": 98.23749613865638,
+          "bottom": 107.23749596947087
+        },
+        {
+          "board": "p3",
+          "text": "J",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 593.3999857909863,
+          "right": 599.399985678196,
+          "top": 45.4374971312113,
+          "bottom": 54.437496962025804
+        },
+        {
+          "board": "p3",
+          "text": "10",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 518.9999871895864,
+          "right": 533.9999869076106,
+          "top": 113.83749584540152,
+          "bottom": 122.83749567621601
+        },
+        {
+          "board": "p3",
+          "text": "РИФ",
+          "fontPx": 17.999999661629005,
+          "name": true,
+          "left": 547.9999866444332,
+          "right": 586.999985911296,
+          "top": 5.703122878153522,
+          "bottom": 18.70312263377447
+        },
+        {
+          "board": "p3",
+          "text": "78",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 568.999986249667,
+          "right": 582.9999859864895,
+          "top": 28.4374974507839,
+          "bottom": 37.437497281598404
+        },
+        {
+          "board": "p3",
+          "text": "10 К …",
+          "fontPx": 12.999999755620948,
+          "name": false,
+          "left": 546.9999866632315,
+          "right": 594.9999857609089,
+          "top": 136.43749542055792,
+          "bottom": 145.43749525137244
+        }
+      ]
+    },
+    {
+      "name": "landscape-210",
+      "viewport": {
+        "width": 844,
+        "height": 210
+      },
+      "boards": 4,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 183.49999905005097,
+          "right": 191.49999910965562,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 158.99999886751175,
+          "right": 166.9999989271164,
+          "top": 68.93749903840944,
+          "bottom": 77.93749910546467
+        },
+        {
+          "board": "p0",
+          "text": "C",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 201.49999918416142,
+          "right": 209.49999924376607,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p0",
+          "text": "3",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 158.99999886751175,
+          "right": 165.9999989196658,
+          "top": 86.93749917251989,
+          "bottom": 95.93749923957512
+        },
+        {
+          "board": "p0",
+          "text": "E",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 220.49999932572246,
+          "right": 227.49999937787652,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p0",
+          "text": "5",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 158.99999886751175,
+          "right": 165.9999989196658,
+          "top": 104.93749930663034,
+          "bottom": 113.93749937368557
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 237.49999945238233,
+          "right": 244.4999995045364,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 159.99999887496233,
+          "right": 165.9999989196658,
+          "top": 122.9374994407408,
+          "bottom": 131.93749950779602
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 265.4999996609986,
+          "right": 271.49999970570207,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 154.99999883770943,
+          "right": 169.99999894946814,
+          "top": 149.93749964190647,
+          "bottom": 158.9374997089617
+        },
+        {
+          "board": "p0",
+          "text": "КАПИТАН",
+          "fontPx": 18.00000013411045,
+          "name": true,
+          "left": 183.99999905377626,
+          "right": 267.99999967962503,
+          "top": 5.703123567276634,
+          "bottom": 18.703123664134182
+        },
+        {
+          "board": "p0",
+          "text": "27",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 203.99999920278788,
+          "right": 218.99999931454659,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p0",
+          "text": "ВЫ",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 257.9999996051192,
+          "right": 272.99999971687794,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p0",
+          "text": "10 К / 20 П",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 182.99999904632568,
+          "right": 269.9999996945262,
+          "top": 173.4374998169951,
+          "bottom": 183.43749989150092
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 317.4999942816794,
+          "right": 325.49999434128404,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 292.99999409914017,
+          "right": 300.9999941587448,
+          "top": 68.93749903840944,
+          "bottom": 77.93749910546467
+        },
+        {
+          "board": "p1",
+          "text": "C",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 335.49999441578984,
+          "right": 343.4999944753945,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p1",
+          "text": "3",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 292.99999409914017,
+          "right": 299.99999415129423,
+          "top": 86.93749917251989,
+          "bottom": 95.93749923957512
+        },
+        {
+          "board": "p1",
+          "text": "E",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 354.4999945573509,
+          "right": 361.49999460950494,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p1",
+          "text": "5",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 292.99999409914017,
+          "right": 299.99999415129423,
+          "top": 104.93749930663034,
+          "bottom": 113.93749937368557
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 371.49999468401074,
+          "right": 378.4999947361648,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 293.99999410659075,
+          "right": 299.99999415129423,
+          "top": 122.9374994407408,
+          "bottom": 131.93749950779602
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 399.499994892627,
+          "right": 405.4999949373305,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 288.99999406933784,
+          "right": 303.99999418109655,
+          "top": 149.93749964190647,
+          "bottom": 158.9374997089617
+        },
+        {
+          "board": "p1",
+          "text": "МАКСИ…",
+          "fontPx": 18.00000013411045,
+          "name": true,
+          "left": 317.9999942854047,
+          "right": 396.99999487400055,
+          "top": 5.703123567276634,
+          "bottom": 18.703123664134182
+        },
+        {
+          "board": "p1",
+          "text": "44",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 337.9999944344163,
+          "right": 353.9999945536256,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p1",
+          "text": "ХОД",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 382.9999947696924,
+          "right": 406.99999494850636,
+          "top": 28.437498736660928,
+          "bottom": 40.437498826067895
+        },
+        {
+          "board": "p1",
+          "text": "10 К / 20 П",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 316.9999942779541,
+          "right": 403.9999949261546,
+          "top": 173.4374998169951,
+          "bottom": 183.43749989150092
+        },
+        {
+          "board": "p2",
+          "text": "A",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 451.50001526251435,
+          "right": 459.500015322119,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p2",
+          "text": "1",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 427.0000150799751,
+          "right": 435.0000151395798,
+          "top": 68.93749903840944,
+          "bottom": 77.93749910546467
+        },
+        {
+          "board": "p2",
+          "text": "C",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 469.5000153966248,
+          "right": 477.50001545622945,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p2",
+          "text": "3",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 427.0000150799751,
+          "right": 434.0000151321292,
+          "top": 86.93749917251989,
+          "bottom": 95.93749923957512
+        },
+        {
+          "board": "p2",
+          "text": "E",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 488.50001553818583,
+          "right": 495.5000155903399,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p2",
+          "text": "5",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 427.0000150799751,
+          "right": 434.0000151321292,
+          "top": 104.93749930663034,
+          "bottom": 113.93749937368557
+        },
+        {
+          "board": "p2",
+          "text": "G",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 505.5000156648457,
+          "right": 512.5000157169998,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p2",
+          "text": "7",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 428.0000150874257,
+          "right": 434.0000151321292,
+          "top": 122.9374994407408,
+          "bottom": 131.93749950779602
+        },
+        {
+          "board": "p2",
+          "text": "J",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 533.500015873462,
+          "right": 539.5000159181654,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p2",
+          "text": "10",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 423.0000150501728,
+          "right": 438.0000151619315,
+          "top": 149.93749964190647,
+          "bottom": 158.9374997089617
+        },
+        {
+          "board": "p2",
+          "text": "ПРИБОЙ",
+          "fontPx": 18.00000013411045,
+          "name": true,
+          "left": 452.00001526623964,
+          "right": 527.0000158250332,
+          "top": 1.7031235374743119,
+          "bottom": 18.703123664134182
+        },
+        {
+          "board": "p2",
+          "text": "61",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 472.00001541525126,
+          "right": 488.00001553446054,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p2",
+          "text": "Ф03",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 517.0000157505274,
+          "right": 540.0000159218907,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p2",
+          "text": "10 К / 20 П",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 451.00001525878906,
+          "right": 538.0000159069896,
+          "top": 173.4374998169951,
+          "bottom": 183.43749989150092
+        },
+        {
+          "board": "p3",
+          "text": "A",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 585.4999847449362,
+          "right": 593.4999848045409,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p3",
+          "text": "1",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 560.999984562397,
+          "right": 568.9999846220016,
+          "top": 68.93749903840944,
+          "bottom": 77.93749910546467
+        },
+        {
+          "board": "p3",
+          "text": "C",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 603.4999848790467,
+          "right": 611.4999849386513,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p3",
+          "text": "3",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 560.999984562397,
+          "right": 567.9999846145511,
+          "top": 86.93749917251989,
+          "bottom": 95.93749923957512
+        },
+        {
+          "board": "p3",
+          "text": "E",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 622.4999850206077,
+          "right": 629.4999850727618,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p3",
+          "text": "5",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 560.999984562397,
+          "right": 567.9999846145511,
+          "top": 104.93749930663034,
+          "bottom": 113.93749937368557
+        },
+        {
+          "board": "p3",
+          "text": "G",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 639.4999851472676,
+          "right": 646.4999851994216,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p3",
+          "text": "7",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 561.9999845698476,
+          "right": 567.9999846145511,
+          "top": 122.9374994407408,
+          "bottom": 131.93749950779602
+        },
+        {
+          "board": "p3",
+          "text": "J",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 667.4999853558838,
+          "right": 673.4999854005873,
+          "top": 45.4374988633208,
+          "bottom": 54.43749893037602
+        },
+        {
+          "board": "p3",
+          "text": "10",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 556.9999845325947,
+          "right": 571.9999846443534,
+          "top": 149.93749964190647,
+          "bottom": 158.9374997089617
+        },
+        {
+          "board": "p3",
+          "text": "РИФ",
+          "fontPx": 18.00000013411045,
+          "name": true,
+          "left": 585.9999847486615,
+          "right": 624.9999850392342,
+          "top": 5.703123567276634,
+          "bottom": 18.703123664134182
+        },
+        {
+          "board": "p3",
+          "text": "78",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 606.9999849051237,
+          "right": 620.9999850094318,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p3",
+          "text": "Ф04",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 650.9999852329493,
+          "right": 674.9999854117632,
+          "top": 28.437498736660928,
+          "bottom": 37.43749880371615
+        },
+        {
+          "board": "p3",
+          "text": "10 К / 20 П",
+          "fontPx": 13.000000096857548,
+          "name": false,
+          "left": 584.9999847412109,
+          "right": 671.9999853894114,
+          "top": 173.4374998169951,
+          "bottom": 183.43749989150092
+        }
+      ]
+    },
+    {
+      "name": "duel-large",
+      "viewport": {
+        "width": 1024,
+        "height": 640
+      },
+      "boards": 2,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 63.87669504596852,
+          "right": 74.8766952662263,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 126.8360875588478,
+          "bottom": 138.83608779912902
+        },
+        {
+          "board": "p0",
+          "text": "B",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 109.2777799658943,
+          "right": 119.27778016612864,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "2",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 171.23717245875014,
+          "bottom": 183.23717269903136
+        },
+        {
+          "board": "p0",
+          "text": "C",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 153.67886486579664,
+          "right": 163.678865066031,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "3",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 215.63825735865248,
+          "bottom": 227.6382575989337
+        },
+        {
+          "board": "p0",
+          "text": "D",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 198.07994976569898,
+          "right": 207.0799499459099,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "4",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 13.925474533578381,
+          "right": 23.925474733812734,
+          "top": 260.0393422585548,
+          "bottom": 272.03934249883605
+        },
+        {
+          "board": "p0",
+          "text": "E",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 242.48103466560133,
+          "right": 251.48103484581225,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "5",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 304.44042715845717,
+          "bottom": 316.4404273987384
+        },
+        {
+          "board": "p0",
+          "text": "F",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 286.8821195655037,
+          "right": 295.8821197457146,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "6",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 348.8415120583595,
+          "bottom": 360.84151229864074
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 331.2832044654061,
+          "right": 340.283204645617,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 393.2425969582619,
+          "bottom": 405.24259719854314
+        },
+        {
+          "board": "p0",
+          "text": "H",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 375.6842893653084,
+          "right": 384.68428954551933,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "8",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 437.64368185816426,
+          "bottom": 449.6436820984455
+        },
+        {
+          "board": "p0",
+          "text": "I",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 420.0853742652107,
+          "right": 429.0853744454216,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "9",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 14.925474553601816,
+          "right": 23.925474733812734,
+          "top": 482.04476675806654,
+          "bottom": 494.04476699834777
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 464.48645916511305,
+          "right": 472.48645932530053,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 9.425474443472922,
+          "right": 29.42547484394163,
+          "top": 526.4458516579689,
+          "bottom": 538.4458518982501
+        },
+        {
+          "board": "p0",
+          "text": "КАПИТАН",
+          "fontPx": 24.97560050009731,
+          "name": true,
+          "left": 49.17615274619311,
+          "right": 166.17615508893505,
+          "top": 22.68364644896792,
+          "bottom": 40.68364680938976
+        },
+        {
+          "board": "p0",
+          "text": "27 мс",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 77.31436469173059,
+          "right": 130.31436575297266,
+          "top": 54.684324596506485,
+          "bottom": 66.68432483678771
+        },
+        {
+          "board": "p0",
+          "text": "ВАШ ФЛОТ",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 404.1869999631308,
+          "right": 491.1870017051697,
+          "top": 54.684324596506485,
+          "bottom": 66.68432483678771
+        },
+        {
+          "board": "p0",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 48.176152726169676,
+          "right": 289.1761575518176,
+          "top": 572.3970720902653,
+          "bottom": 588.3970724106402
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 568.9390357823577,
+          "right": 579.9390360026155,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 126.8360875588478,
+          "bottom": 138.83608779912902
+        },
+        {
+          "board": "p1",
+          "text": "B",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 614.3401207022835,
+          "right": 624.3401209025178,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "2",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 171.23717245875014,
+          "bottom": 183.23717269903136
+        },
+        {
+          "board": "p1",
+          "text": "C",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 658.7412056021858,
+          "right": 668.7412058024202,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "3",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 215.63825735865248,
+          "bottom": 227.6382575989337
+        },
+        {
+          "board": "p1",
+          "text": "D",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 703.1422905020881,
+          "right": 712.1422906822991,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "4",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 518.9878152699675,
+          "right": 528.9878154702019,
+          "top": 260.0393422585548,
+          "bottom": 272.03934249883605
+        },
+        {
+          "board": "p1",
+          "text": "E",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 747.5433754019905,
+          "right": 756.5433755822014,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "5",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 304.44042715845717,
+          "bottom": 316.4404273987384
+        },
+        {
+          "board": "p1",
+          "text": "F",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 791.9444603018928,
+          "right": 800.9444604821038,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "6",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 348.8415120583595,
+          "bottom": 360.84151229864074
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 836.3455452017952,
+          "right": 845.3455453820061,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 393.2425969582619,
+          "bottom": 405.24259719854314
+        },
+        {
+          "board": "p1",
+          "text": "H",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 880.7466301016975,
+          "right": 889.7466302819084,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "8",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 437.64368185816426,
+          "bottom": 449.6436820984455
+        },
+        {
+          "board": "p1",
+          "text": "I",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 925.1477150015999,
+          "right": 934.1477151818108,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "9",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 519.987815289991,
+          "right": 528.9878154702019,
+          "top": 482.04476675806654,
+          "bottom": 494.04476699834777
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 969.5487999015022,
+          "right": 977.5488000616897,
+          "top": 78.2724009495796,
+          "bottom": 90.27240118986083
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 514.4878151798621,
+          "right": 534.4878155803308,
+          "top": 526.4458516579689,
+          "bottom": 538.4458518982501
+        },
+        {
+          "board": "p1",
+          "text": "МАКСИМАЛЬНО ДЛИННЫЙ НИК…",
+          "fontPx": 24.97560050009731,
+          "name": true,
+          "left": 554.2384934825823,
+          "right": 981.2385020325892,
+          "top": 17.683646348850743,
+          "bottom": 45.68364690950693
+        },
+        {
+          "board": "p1",
+          "text": "44 мс",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 581.3767054080963,
+          "right": 635.3767064893618,
+          "top": 54.684324596506485,
+          "bottom": 66.68432483678771
+        },
+        {
+          "board": "p1",
+          "text": "ХОДИТ",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 941.2493413402699,
+          "right": 996.2493424415588,
+          "top": 54.684324596506485,
+          "bottom": 70.68432491688145
+        },
+        {
+          "board": "p1",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 18.037900361180725,
+          "name": false,
+          "left": 553.2384934625588,
+          "right": 794.2384982882068,
+          "top": 572.3970720902653,
+          "bottom": 588.3970724106402
+        }
+      ]
+    },
+    {
+      "name": "desktop-restored",
+      "viewport": {
+        "width": 1920,
+        "height": 850
+      },
+      "boards": 7,
+      "labels": [
+        {
+          "board": "p0",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 310.0499998080164,
+          "right": 318.04999949515144,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 283.00000086589114,
+          "top": 293.98749741713425,
+          "bottom": 302.9874970651611
+        },
+        {
+          "board": "p0",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 341.1499985917538,
+          "right": 348.1499983179969,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 324.0874962399797,
+          "bottom": 333.08749588800663
+        },
+        {
+          "board": "p0",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 370.2499974537074,
+          "right": 378.2499971408424,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 354.18749506282523,
+          "bottom": 363.1874947108521
+        },
+        {
+          "board": "p0",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 401.34999623744477,
+          "right": 408.3499959636879,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 283.00000086589114,
+          "top": 384.28749388567076,
+          "bottom": 393.2874935336976
+        },
+        {
+          "board": "p0",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 431.44999506029023,
+          "right": 438.4499947865334,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 414.3874927085162,
+          "bottom": 423.38749235654313
+        },
+        {
+          "board": "p0",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 461.5499938831358,
+          "right": 467.5499936484871,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 444.48749153136174,
+          "bottom": 453.4874911793886
+        },
+        {
+          "board": "p0",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 490.64999274508943,
+          "right": 497.64999247133255,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 276.000001139648,
+          "right": 282.00000090499924,
+          "top": 474.58749035420726,
+          "bottom": 483.5874900022341
+        },
+        {
+          "board": "p0",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 521.7499915288267,
+          "right": 527.749991294178,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 504.6874891770527,
+          "bottom": 513.6874888250796
+        },
+        {
+          "board": "p0",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 551.8499903516722,
+          "right": 557.8499901170235,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 275.0000011787561,
+          "right": 282.00000090499924,
+          "top": 534.7874879998982,
+          "bottom": 543.7874876479252
+        },
+        {
+          "board": "p0",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 581.9499891745178,
+          "right": 587.949988939869,
+          "top": 259.93749874876585,
+          "bottom": 268.9374983967927
+        },
+        {
+          "board": "p0",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 271.0000013351886,
+          "right": 286.0000007485668,
+          "top": 564.8874868227438,
+          "bottom": 573.8874864707707
+        },
+        {
+          "board": "p0",
+          "text": "КАПИТАН",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 300.00000020105307,
+          "right": 383.9999969159707,
+          "top": 220.20312530270263,
+          "bottom": 233.20312479429705
+        },
+        {
+          "board": "p0",
+          "text": "27 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 319.9999994188906,
+          "right": 358.9999978936738,
+          "top": 242.93749941360392,
+          "bottom": 252.93749902252267
+        },
+        {
+          "board": "p0",
+          "text": "ВАШ ФЛОТ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 536.9999909324279,
+          "right": 599.9999884686162,
+          "top": 242.93749941360392,
+          "bottom": 251.9374990616308
+        },
+        {
+          "board": "p0",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 299.00000024016117,
+          "right": 474.99999335713153,
+          "top": 596.9374855693284,
+          "bottom": 608.9374851000309
+        },
+        {
+          "board": "p1",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 655.0500005563814,
+          "right": 663.0500002435164,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p1",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 686.1499993401187,
+          "right": 693.1499990663619,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p1",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 715.2499982020724,
+          "right": 723.2499978892074,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p1",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 746.3499969858098,
+          "right": 753.3499967120529,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p1",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 776.4499958086552,
+          "right": 783.4499955348983,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p1",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 806.5499946315008,
+          "right": 812.5499943968521,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p1",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 835.6499934934544,
+          "right": 842.6499932196975,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 621.000001888013,
+          "right": 627.0000016533643,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p1",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 866.7499922771917,
+          "right": 872.749992042543,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p1",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 896.8499911000372,
+          "right": 902.8499908653885,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p1",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 926.9499899228828,
+          "right": 932.9499896882339,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p1",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 616.0000020835536,
+          "right": 631.0000014969318,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p1",
+          "text": "МАКСИМАЛЬНО ДЛИННЫЙ НИ…",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 645.000000949418,
+          "right": 941.9999893343055,
+          "top": 1.7031260547063738,
+          "bottom": 21.703125272543915
+        },
+        {
+          "board": "p1",
+          "text": "44 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 665.0000001672556,
+          "right": 703.9999986420388,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p1",
+          "text": "ХОДИТ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 904.999990781306,
+          "right": 944.9999892169811,
+          "top": 28.437500009175146,
+          "bottom": 40.43749953987767
+        },
+        {
+          "board": "p1",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 644.0000009885262,
+          "right": 819.9999941054965,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p2",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1000.0500013047464,
+          "right": 1008.0500009918813,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p2",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1031.1500000884837,
+          "right": 1038.149999814727,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p2",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1060.2499989504374,
+          "right": 1068.2499986375724,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p2",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1091.3499977341748,
+          "right": 1098.3499974604179,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p2",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1121.4499965570203,
+          "right": 1128.4499962832633,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p2",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1151.5499953798658,
+          "right": 1157.549995145217,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p2",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1180.6499942418193,
+          "right": 1187.6499939680625,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 966.000002636378,
+          "right": 972.0000024017293,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p2",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1211.7499930255567,
+          "right": 1217.749992790908,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p2",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1241.8499918484022,
+          "right": 1247.8499916137534,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p2",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1271.9499906712476,
+          "right": 1277.949990436599,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p2",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 961.0000028319186,
+          "right": 976.0000022452967,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p2",
+          "text": "ПРИБОЙ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 990.000001697783,
+          "right": 1064.9999987646738,
+          "top": 1.7031260547063738,
+          "bottom": 18.703125389868283
+        },
+        {
+          "board": "p2",
+          "text": "61 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1010.0000009156206,
+          "right": 1048.9999993904037,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p2",
+          "text": "ФЛОТ 03",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1233.999992155401,
+          "right": 1288.9999900044543,
+          "top": 28.437500009175146,
+          "bottom": 37.43749965720204
+        },
+        {
+          "board": "p2",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 989.0000017368911,
+          "right": 1164.9999948538616,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p3",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1345.0500020531113,
+          "right": 1353.0500017402464,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 79.48749801270547,
+          "bottom": 88.48749766073236
+        },
+        {
+          "board": "p3",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1376.1500008368487,
+          "right": 1383.150000563092,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 109.58749683555097,
+          "bottom": 118.58749648357787
+        },
+        {
+          "board": "p3",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1405.2499996988024,
+          "right": 1413.2499993859374,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 139.68749565839647,
+          "bottom": 148.68749530642336
+        },
+        {
+          "board": "p3",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1436.3499984825398,
+          "right": 1443.3499982087828,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 169.78749448124196,
+          "bottom": 178.78749412926885
+        },
+        {
+          "board": "p3",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1466.4499973053853,
+          "right": 1473.4499970316283,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 199.88749330408746,
+          "bottom": 208.88749295211434
+        },
+        {
+          "board": "p3",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1496.5499961282308,
+          "right": 1502.549995893582,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 229.98749212693298,
+          "bottom": 238.98749177495986
+        },
+        {
+          "board": "p3",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1525.6499949901843,
+          "right": 1532.6499947164275,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1311.000003384743,
+          "right": 1317.0000031500942,
+          "top": 260.0874909497785,
+          "bottom": 269.08749059780536
+        },
+        {
+          "board": "p3",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1556.7499937739217,
+          "right": 1562.749993539273,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 290.18748977262396,
+          "bottom": 299.1874894206509
+        },
+        {
+          "board": "p3",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1586.8499925967672,
+          "right": 1592.8499923621184,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 320.2874885954694,
+          "bottom": 329.2874882434964
+        },
+        {
+          "board": "p3",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1616.9499914196126,
+          "right": 1622.949991184964,
+          "top": 45.437499344337056,
+          "bottom": 54.43749899236395
+        },
+        {
+          "board": "p3",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1306.0000035802836,
+          "right": 1321.0000029936616,
+          "top": 350.38748741831495,
+          "bottom": 359.38748706634186
+        },
+        {
+          "board": "p3",
+          "text": "РИФ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 1335.000002446148,
+          "right": 1374.0000009209311,
+          "top": 5.703125898273882,
+          "bottom": 18.703125389868283
+        },
+        {
+          "board": "p3",
+          "text": "78 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1356.0000016248773,
+          "right": 1394.0000001387687,
+          "top": 28.437500009175146,
+          "bottom": 38.437499618093916
+        },
+        {
+          "board": "p3",
+          "text": "ФЛОТ 04",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1578.999992903766,
+          "right": 1634.9999907137112,
+          "top": 28.437500009175146,
+          "bottom": 37.43749965720204
+        },
+        {
+          "board": "p3",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1334.0000024852561,
+          "right": 1509.9999956022266,
+          "top": 382.4374861648996,
+          "bottom": 394.43748569560216
+        },
+        {
+          "board": "p4",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 655.0500005563814,
+          "right": 663.0500002435164,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p4",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 686.1499993401187,
+          "right": 693.1499990663619,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p4",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 715.2499982020724,
+          "right": 723.2499978892074,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p4",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 746.3499969858098,
+          "right": 753.3499967120529,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 628.0000016142561,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p4",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 776.4499958086552,
+          "right": 783.4499955348983,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p4",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 806.5499946315008,
+          "right": 812.5499943968521,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p4",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 835.6499934934544,
+          "right": 842.6499932196975,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 621.000001888013,
+          "right": 627.0000016533643,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p4",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 866.7499922771917,
+          "right": 872.749992042543,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p4",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 896.8499911000372,
+          "right": 902.8499908653885,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 620.000001927121,
+          "right": 627.0000016533643,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p4",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 926.9499899228828,
+          "right": 932.9499896882339,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p4",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 616.0000020835536,
+          "right": 631.0000014969318,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p4",
+          "text": "БАКЕН",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 645.000000949418,
+          "right": 700.9999987593632,
+          "top": 434.70314623632936,
+          "bottom": 447.70314572792375
+        },
+        {
+          "board": "p4",
+          "text": "95 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 665.0000001672556,
+          "right": 703.9999986420388,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p4",
+          "text": "ФЛОТ 05",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 888.9999914070361,
+          "right": 943.9999892560893,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p4",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 644.0000009885262,
+          "right": 819.9999941054965,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        },
+        {
+          "board": "p5",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1000.0500013047464,
+          "right": 1008.0500009918813,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p5",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1031.1500000884837,
+          "right": 1038.149999814727,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p5",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1060.2499989504374,
+          "right": 1068.2499986375724,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p5",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1091.3499977341748,
+          "right": 1098.3499974604179,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 973.0000023626211,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p5",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1121.4499965570203,
+          "right": 1128.4499962832633,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p5",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1151.5499953798658,
+          "right": 1157.549995145217,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p5",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1180.6499942418193,
+          "right": 1187.6499939680625,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 966.000002636378,
+          "right": 972.0000024017293,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p5",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1211.7499930255567,
+          "right": 1217.749992790908,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p5",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1241.8499918484022,
+          "right": 1247.8499916137534,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 965.000002675486,
+          "right": 972.0000024017293,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p5",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1271.9499906712476,
+          "right": 1277.949990436599,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p5",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 961.0000028319186,
+          "right": 976.0000022452967,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p5",
+          "text": "ШТИЛЬ",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 990.000001697783,
+          "right": 1055.999999116647,
+          "top": 434.70314623632936,
+          "bottom": 448.70314568881565
+        },
+        {
+          "board": "p5",
+          "text": "112 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1010.0000009156206,
+          "right": 1056.9999990775389,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p5",
+          "text": "ФЛОТ 06",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1233.999992155401,
+          "right": 1288.9999900044543,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p5",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 989.0000017368911,
+          "right": 1164.9999948538616,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        },
+        {
+          "board": "p6",
+          "text": "A",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1345.0500020531113,
+          "right": 1353.0500017402464,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "1",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 508.487518350761,
+          "bottom": 517.4875179987879
+        },
+        {
+          "board": "p6",
+          "text": "B",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1376.1500008368487,
+          "right": 1383.150000563092,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "2",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 538.5875171736064,
+          "bottom": 547.5875168216334
+        },
+        {
+          "board": "p6",
+          "text": "C",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1405.2499996988024,
+          "right": 1413.2499993859374,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "3",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 568.687515996452,
+          "bottom": 577.6875156444788
+        },
+        {
+          "board": "p6",
+          "text": "D",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1436.3499984825398,
+          "right": 1443.3499982087828,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "4",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1318.0000031109862,
+          "top": 598.7875148192975,
+          "bottom": 607.7875144673244
+        },
+        {
+          "board": "p6",
+          "text": "E",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1466.4499973053853,
+          "right": 1473.4499970316283,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "5",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 628.887513642143,
+          "bottom": 637.8875132901699
+        },
+        {
+          "board": "p6",
+          "text": "F",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1496.5499961282308,
+          "right": 1502.549995893582,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "6",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 658.9875124649884,
+          "bottom": 667.9875121130153
+        },
+        {
+          "board": "p6",
+          "text": "G",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1525.6499949901843,
+          "right": 1532.6499947164275,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "7",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1311.000003384743,
+          "right": 1317.0000031500942,
+          "top": 689.087511287834,
+          "bottom": 698.0875109358608
+        },
+        {
+          "board": "p6",
+          "text": "H",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1556.7499937739217,
+          "right": 1562.749993539273,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "8",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 719.1875101106795,
+          "bottom": 728.1875097587064
+        },
+        {
+          "board": "p6",
+          "text": "I",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1586.8499925967672,
+          "right": 1592.8499923621184,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "9",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1310.000003423851,
+          "right": 1317.0000031500942,
+          "top": 749.2875089335249,
+          "bottom": 758.287508581552
+        },
+        {
+          "board": "p6",
+          "text": "J",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1616.9499914196126,
+          "right": 1622.949991184964,
+          "top": 474.4375196823926,
+          "bottom": 483.43751933041943
+        },
+        {
+          "board": "p6",
+          "text": "10",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1306.0000035802836,
+          "right": 1321.0000029936616,
+          "top": 779.3875077563705,
+          "bottom": 788.3875074043974
+        },
+        {
+          "board": "p6",
+          "text": "ФАРВАТЕР",
+          "fontPx": 17.999999296053787,
+          "name": true,
+          "left": 1334.0000024852561,
+          "right": 1426.9999988482007,
+          "top": 434.70314623632936,
+          "bottom": 447.70314572792375
+        },
+        {
+          "board": "p6",
+          "text": "129 мс",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1355.0000016639856,
+          "right": 1401.9999998259038,
+          "top": 457.43752034723065,
+          "bottom": 467.4375199561494
+        },
+        {
+          "board": "p6",
+          "text": "ФЛОТ 07",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1578.999992903766,
+          "right": 1633.9999907528193,
+          "top": 457.43752034723065,
+          "bottom": 466.4375199952575
+        },
+        {
+          "board": "p6",
+          "text": "10 КОРАБЛЕЙ / 20 ПАЛУБ",
+          "fontPx": 12.999999491594401,
+          "name": false,
+          "left": 1334.0000024852561,
+          "right": 1509.9999956022266,
+          "top": 811.4375065029551,
+          "bottom": 823.4375060336577
+        }
+      ]
+    }
+  ]
+}

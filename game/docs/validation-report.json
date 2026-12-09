@@ -1,0 +1,84 @@
+{
+  "version": "0.6.3",
+  "scope": "Focused aircraft timing, rendering and burst-audio checks; no full regression or live multiplayer party.",
+  "server_tests": {
+    "version": "0.6.3",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "abyss-server",
+      "--lib",
+      "--locked",
+      "--offline",
+      "aircraft"
+    ],
+    "scope": "Focused aircraft/fighter server unit tests only; no full workspace test run.",
+    "exit_code": 0,
+    "seconds": 6.86,
+    "passed": 2,
+    "failed": 0,
+    "test_names": [
+      "action_lock_tests::fighter_aircraft_burst_keeps_twelve_contacts_in_118_ms_and_sparse_cell_timing",
+      "action_lock_tests::aircraft_and_payload_times_are_fixed_for_all_viewers_and_include_the_full_flight"
+    ],
+    "log": "artifacts/fighter-server-v063.log",
+    "log_sha256": "d2150b8f3444ab60bb733dd8f8fcac407b61c727cd7022a52ed3326105c23804",
+    "source_hashes": {
+      "crates/server/src/action_timing.rs": "94052a7efa7d8d000e1e781157e36bf32b43ec09654ee2704dcb89a5bf0471e0",
+      "crates/server/src/action_lock_tests.rs": "bb4cd546c0ae8752b844b678926e9171a6691a87473c7de4e9d9973f97a1ef01"
+    },
+    "sources_unchanged_during_test": true
+  },
+  "renderer": {
+    "passed": 13,
+    "file": "validation-fighter-v063.json"
+  },
+  "audio": {
+    "passed": 10,
+    "file": "validation-fighter-audio-v063.json"
+  },
+  "frozen_sources": {
+    "web/scene.js": "7838da4b10927fcc1aa0902fb7ed29625994a3d2d4ad9332dbd13d21ab03c701",
+    "web/app.js": "bf78d95004ea8ae04713602a1c12041e0a1f3a56c82a174fe6b5a73d68b6544e",
+    "web/audio.js": "ec4f6fc2a983881552f2827a2c457c9433be00f760e9752eb173c60b0827e7c5",
+    "crates/server/src/action_timing.rs": "94052a7efa7d8d000e1e781157e36bf32b43ec09654ee2704dcb89a5bf0471e0",
+    "crates/server/src/action_lock_tests.rs": "bb4cd546c0ae8752b844b678926e9171a6691a87473c7de4e9d9973f97a1ef01"
+  },
+  "builds": {
+    "linux": {
+      "bytes": 7093960,
+      "sha256": "4dec1ae14f33048349e8f7857d71b5bf24c46164d719537907535f5b12d24793",
+      "updated_js_embedded": [
+        "web/scene.js",
+        "web/audio.js",
+        "web/app.js"
+      ]
+    },
+    "windows": {
+      "bytes": 18615296,
+      "sha256": "ea97650301574bad5d660394c0384a49bdd6ee575025cf7d7a4324a633550d57",
+      "updated_js_embedded": [
+        "web/scene.js",
+        "web/audio.js",
+        "web/app.js"
+      ]
+    },
+    "android": {
+      "bytes": 19888502,
+      "sha256": "747b5e9433e21093da35ec042d2a3f39ad6aab7b797da4196906160cc3244d2a",
+      "updated_js_embedded": [
+        "web/scene.js",
+        "web/audio.js",
+        "web/app.js"
+      ]
+    }
+  },
+  "android_version": "0.6.3",
+  "android_version_code": 6003,
+  "android_certificate_sha256": "1fa11c59830812113d7b1c84d58c8c020bb716a6ba6f7f4d3eb55cd58a0320fa",
+  "windows_physical_run": false,
+  "android_physical_run": false,
+  "vps_deployed": false,
+  "video_created": false
+}

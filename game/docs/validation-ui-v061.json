@@ -1,0 +1,143 @@
+{
+  "version": "0.6.1",
+  "mock_api": true,
+  "scope": "Controlled API, real static UI and pointer gestures; authoritative prices tested separately.",
+  "checks": [
+    {
+      "name": "Fresh shared and local default use the second mint swatch",
+      "ok": true
+    },
+    {
+      "name": "Runtime default geometry exactly matches the retained upstream Bibata SVG",
+      "ok": true
+    },
+    {
+      "name": "Runtime pointer geometry exactly matches the retained upstream Bibata SVG",
+      "ok": true
+    },
+    {
+      "name": "Native arrow and hand use the scaled upstream hotspots",
+      "ok": true
+    },
+    {
+      "name": "Ordinary cursor uses the shared Bibata SVG",
+      "ok": true
+    },
+    {
+      "name": "Enabled button uses the Bibata hand cursor",
+      "ok": true
+    },
+    {
+      "name": "Second profile swatch is selected by default",
+      "ok": true
+    },
+    {
+      "name": "Profile checkbox uses the Bibata hand rather than a text caret",
+      "ok": true
+    },
+    {
+      "name": "Unapplied color and checkbox remain a draft without changing the actual cursor",
+      "ok": true
+    },
+    {
+      "name": "Dirty profile offers the two existing save-or-discard choices",
+      "ok": true
+    },
+    {
+      "name": "Applying a shared color keeps standard local cursor mint when opt-in is off",
+      "ok": true
+    },
+    {
+      "name": "Apply with local opt-in colors the same Bibata geometry",
+      "ok": true
+    },
+    {
+      "name": "Chosen color and local opt-in persist after reload",
+      "ok": true
+    },
+    {
+      "name": "Client rejects the old-price 0.6.0 server before joining",
+      "ok": true
+    },
+    {
+      "name": "Two points do not enable a three-point salvo",
+      "ok": true
+    },
+    {
+      "name": "Exactly three points immediately select two shots for three points",
+      "ok": true
+    },
+    {
+      "name": "At the minimum budget neither one-shot nor unaffordable third-shot selection is possible",
+      "ok": true
+    },
+    {
+      "name": "One plus adds one shot and one point to the total",
+      "ok": true
+    },
+    {
+      "name": "Minus stops at the two-shot minimum",
+      "ok": true
+    },
+    {
+      "name": "Six-shot salvo costs seven points",
+      "ok": true
+    },
+    {
+      "name": "Six distinct board clicks produce a confirmable six-shot volley",
+      "ok": true
+    },
+    {
+      "name": "Budget decrease clamps stale selection and previews to two affordable shots",
+      "ok": true
+    },
+    {
+      "name": "Malformed one-shot salvo is stopped before an API command",
+      "ok": true
+    },
+    {
+      "name": "An unaffordable current selection cannot be confirmed after a budget update",
+      "ok": true
+    },
+    {
+      "name": "Own three-point reservation can replace its plan without spending allied reserved points",
+      "ok": true
+    },
+    {
+      "name": "Team replacement grows by exactly one available shared point",
+      "ok": true
+    },
+    {
+      "name": "Twenty-shot limit is preserved with the new twenty-one-point total",
+      "ok": true
+    },
+    {
+      "name": "Guide explains the new base price without the obsolete quadratic formula",
+      "ok": true
+    },
+    {
+      "name": "Hotfix interfaces render without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "source_sha256": {
+    "app.js": "f50edaf894b2d8313f994bf4516528c6a7540d97e6955ae2396370f539a196fc",
+    "profile.js": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839",
+    "v05.css": "d333324cb241161d00216a3e871daf04b45623a1cdf056ea9131f504e788a2a2",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8",
+    "index.html": "ce0a05ef409978c3673a85c0dd535b6a9484b44b41ae6a388eb96a290c0bf56f",
+    "cursors/bibata/left_ptr.svg": "dcaec7b594b577c7b396a4e327f6b30b2ef40bf200c4fd54ce029ab2fa519669",
+    "cursors/bibata/hand2.svg": "a4e67b28cac42e857da7bfeac442879c0786770a8416cf65495eaf6f50fc1a57"
+  },
+  "source_sha256_at_start": {
+    "app.js": "f50edaf894b2d8313f994bf4516528c6a7540d97e6955ae2396370f539a196fc",
+    "profile.js": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839",
+    "v05.css": "d333324cb241161d00216a3e871daf04b45623a1cdf056ea9131f504e788a2a2",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8",
+    "index.html": "ce0a05ef409978c3673a85c0dd535b6a9484b44b41ae6a388eb96a290c0bf56f",
+    "cursors/bibata/left_ptr.svg": "dcaec7b594b577c7b396a4e327f6b30b2ef40bf200c4fd54ce029ab2fa519669",
+    "cursors/bibata/hand2.svg": "a4e67b28cac42e857da7bfeac442879c0786770a8416cf65495eaf6f50fc1a57"
+  },
+  "source_unchanged": true
+}

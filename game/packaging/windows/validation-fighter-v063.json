@@ -1,0 +1,52 @@
+{
+  "version": "0.6.3",
+  "scope": "focused renderer fixture, not network integration",
+  "passed": 13,
+  "checks": [
+    "24 direction/scale/edge scenarios retain twelve 140 ms tracers and the 710..828 ms burst",
+    "Every tracer starts at the real gun tip and travels forward, including reverse flights and extreme zoom",
+    "Aircraft stays 106 px before the near footprint edge at release and advances only 40 px during the burst",
+    "Four route nodes preserve smooth forward motion without jumps or a reverse segment",
+    "Small descent and ascent are smooth at 430/710/828/1010 ms for every direction and zoom",
+    "Actual canvas gun endpoints, current muzzle flashes, model descent and release pose agree in both directions",
+    "Twelve separate firing and impact callbacks survive a frame skipping over the whole burst without duplication",
+    "Late join restores the same route clock and suppresses already played firing/contact cues",
+    "Already resolved cells omitted by the server receive neither new tracers nor sounds",
+    "Viewport reflow reanchors route, model and gun origins together while preserving authoritative time",
+    "AA interception still stops the fighter before any gunfire or target contacts",
+    "Compatibility fallback uses the same compact timing when animation metadata is absent",
+    "Focused preview has no browser runtime errors"
+  ],
+  "metrics": {
+    "cases": 24,
+    "forwardMinimum": 45.999940822600934,
+    "advanceError": 9.237055564881302e-14,
+    "anchorError": 9.947598300641403e-14,
+    "monotone": true,
+    "continuous": true,
+    "dive": true,
+    "schedules": true,
+    "origins": true,
+    "largestDive": 18,
+    "smallestDive": 1.2375,
+    "largestAngle": 0.16
+  },
+  "render": [
+    {
+      "rendered": true,
+      "attached": true,
+      "gunError": 8.265168666516725e-06,
+      "sharedPose": true,
+      "tiltMatches": true
+    },
+    {
+      "rendered": true,
+      "attached": true,
+      "gunError": 3.0175903050860637e-05,
+      "sharedPose": true,
+      "tiltMatches": true
+    }
+  ],
+  "errors": [],
+  "source_sha256": "7838da4b10927fcc1aa0902fb7ed29625994a3d2d4ad9332dbd13d21ab03c701"
+}

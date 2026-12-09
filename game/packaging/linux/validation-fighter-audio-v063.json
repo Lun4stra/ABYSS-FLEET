@@ -1,0 +1,747 @@
+{
+  "version": "0.6.3",
+  "checks": [
+    {
+      "name": "Real AudioContext is running with the production cannon asset",
+      "ok": true
+    },
+    {
+      "name": "All twelve distinct burst rounds are accepted within 118 ms",
+      "ok": true,
+      "detail": {
+        "elapsed_ms": 3.3999999999068677
+      }
+    },
+    {
+      "name": "Production onBurst preserves fighter and room identity",
+      "ok": true
+    },
+    {
+      "name": "Repeated event/cell is rejected while a different room remains independent",
+      "ok": true
+    },
+    {
+      "name": "Ordinary cannon retains its cooldown and invalid fighter cells cannot bypass it",
+      "ok": true
+    },
+    {
+      "name": "Ordinary cannon becomes available after its 130 ms cooldown",
+      "ok": true
+    },
+    {
+      "name": "Only fighter rounds use envelopes at most 160 ms",
+      "ok": true
+    },
+    {
+      "name": "Every shortened envelope ramps from zero and reaches zero before source stop",
+      "ok": true
+    },
+    {
+      "name": "Fighter strength defaults to 0.075 and is capped at 0.1",
+      "ok": true
+    },
+    {
+      "name": "No JavaScript or audio errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "source_sha256": {
+    "audio.js": "ec4f6fc2a983881552f2827a2c457c9433be00f760e9752eb173c60b0827e7c5",
+    "app.js": "bf78d95004ea8ae04713602a1c12041e0a1f3a56c82a174fe6b5a73d68b6544e"
+  },
+  "scope": "Only fighter-burst identity, strength, envelope and ordinary cannon cooldown. Real Chromium AudioContext and cannon asset; production onBurst callback extracted unchanged. Twelve rounds are dispatched in one event-loop task, a denser case than the 118 ms flight burst.",
+  "subjective_listening": false,
+  "burst": {
+    "accepted": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "rounds": [
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 1,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 20,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 2,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 30,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 3,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 21,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 4,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 31,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 5,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 22,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.852,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.852
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.86
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.972
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.012
+          }
+        ],
+        "stops": [
+          1.042
+        ],
+        "effect": {
+          "serial": 6,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 32,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 852,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 7,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 23,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 8,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 33,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 9,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 24,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 10,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 34,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 11,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 25,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      },
+      {
+        "started": 0.86,
+        "trace": [
+          {
+            "method": "setValueAtTime",
+            "value": 0,
+            "time": 0.86
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.868
+          },
+          {
+            "method": "setValueAtTime",
+            "value": 0.057749999999999996,
+            "time": 0.98
+          },
+          {
+            "method": "linearRampToValueAtTime",
+            "value": 0,
+            "time": 1.02
+          }
+        ],
+        "stops": [
+          1.05
+        ],
+        "effect": {
+          "serial": 12,
+          "name": "cannon",
+          "buffer": "cannon",
+          "kind": "effect",
+          "roomId": "fighter-test-room",
+          "eventId": "701",
+          "cellIndex": 35,
+          "totalCells": 12,
+          "weapon": "fighter",
+          "phase": null,
+          "scheduledAtMs": 860,
+          "pan": 0,
+          "toPan": null,
+          "duration": 0.16
+        }
+      }
+    ],
+    "elapsed": 3.3999999999068677,
+    "duplicate": false,
+    "duplicateCount": 0,
+    "defaultAccepted": true,
+    "defaultRound": {
+      "started": 0.86,
+      "trace": [
+        {
+          "method": "setValueAtTime",
+          "value": 0,
+          "time": 0.86
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0.057749999999999996,
+          "time": 0.868
+        },
+        {
+          "method": "setValueAtTime",
+          "value": 0.057749999999999996,
+          "time": 0.98
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0,
+          "time": 1.02
+        }
+      ],
+      "stops": [
+        1.05
+      ],
+      "effect": {
+        "serial": 13,
+        "name": "cannon",
+        "buffer": "cannon",
+        "kind": "effect",
+        "roomId": "fighter-test-room",
+        "eventId": "702",
+        "cellIndex": 40,
+        "totalCells": null,
+        "weapon": "fighter",
+        "phase": null,
+        "scheduledAtMs": 860,
+        "pan": 0,
+        "toPan": null,
+        "duration": 0.16
+      }
+    },
+    "cappedAccepted": true,
+    "cappedRound": {
+      "started": 0.86,
+      "trace": [
+        {
+          "method": "setValueAtTime",
+          "value": 0,
+          "time": 0.86
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0.07700000000000001,
+          "time": 0.868
+        },
+        {
+          "method": "setValueAtTime",
+          "value": 0.07700000000000001,
+          "time": 0.98
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0,
+          "time": 1.02
+        }
+      ],
+      "stops": [
+        1.05
+      ],
+      "effect": {
+        "serial": 14,
+        "name": "cannon",
+        "buffer": "cannon",
+        "kind": "effect",
+        "roomId": "fighter-test-room",
+        "eventId": "702",
+        "cellIndex": 41,
+        "totalCells": null,
+        "weapon": "fighter",
+        "phase": null,
+        "scheduledAtMs": 860,
+        "pan": 0,
+        "toPan": null,
+        "duration": 0.16
+      }
+    },
+    "ordinaryFirst": true,
+    "ordinarySecond": false,
+    "ordinary": {
+      "started": 0.86,
+      "trace": [
+        {
+          "method": "setValueAtTime",
+          "value": 0,
+          "time": 0.86
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0.77,
+          "time": 0.868
+        },
+        {
+          "method": "setValueAtTime",
+          "value": 0.77,
+          "time": 3.2689795918367346
+        },
+        {
+          "method": "linearRampToValueAtTime",
+          "value": 0,
+          "time": 3.3089795918367346
+        }
+      ],
+      "stops": [
+        3.3389795918367344
+      ],
+      "effect": {
+        "serial": 15,
+        "name": "cannon",
+        "buffer": "cannon",
+        "kind": "effect",
+        "roomId": null,
+        "eventId": null,
+        "cellIndex": null,
+        "totalCells": null,
+        "weapon": "cannon",
+        "phase": null,
+        "scheduledAtMs": 860,
+        "pan": 0,
+        "toPan": null,
+        "duration": 2.449
+      }
+    },
+    "invalidCell": false,
+    "otherRoom": true
+  },
+  "source_sha256_at_end": {
+    "audio.js": "ec4f6fc2a983881552f2827a2c457c9433be00f760e9752eb173c60b0827e7c5",
+    "app.js": "bf78d95004ea8ae04713602a1c12041e0a1f3a56c82a174fe6b5a73d68b6544e"
+  },
+  "source_unchanged": true
+}

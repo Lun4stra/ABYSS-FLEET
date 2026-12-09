@@ -1,0 +1,8 @@
+target
+desktop/target
+.git
+artifacts
+*.mp4
+*.webm
+*.zip
+.env

@@ -1,0 +1,12 @@
+{
+  "name": "abyss-fleet-app",
+  "private": true,
+  "version": "0.6.3",
+  "scripts": {
+    "tauri": "tauri",
+    "android:build": "tauri android build --target aarch64 --apk --ci"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

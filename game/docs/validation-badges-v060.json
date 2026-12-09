@@ -1,0 +1,232 @@
+{
+  "mock_api": true,
+  "purpose": "Visual Elo fixtures only",
+  "checks": [
+    {
+      "name": "profile-level-1 badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-1 enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-1 rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "profile-level-4 badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-4 enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-4 rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "profile-level-10 badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-10 enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "profile-level-10 rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "leaderboard badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "leaderboard enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "leaderboard rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "results badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "results enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "results rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "results-landscape badges use a closed, unclipped SVG frame",
+      "ok": true
+    },
+    {
+      "name": "results-landscape enlarged one- and two-digit levels stay centered inside the frame",
+      "ok": true
+    },
+    {
+      "name": "results-landscape rendered contour contains all eight connected sides",
+      "ok": true
+    },
+    {
+      "name": "Rating badges render without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "source_sha256": {
+    "app.js": "0b352ecee501839b9260984ac511cbcbd39021b95fbe95bb01f078b2843189a0",
+    "v05.css": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d",
+    "rating.js": "22aee6ac678a740d65a28e10db00cfe8966c9f621ee10807d8384a94dd100cf9"
+  },
+  "contexts": {
+    "profile-level-1": [
+      {
+        "level": "1",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(154, 176, 185)"
+      }
+    ],
+    "profile-level-4": [
+      {
+        "level": "4",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(209, 187, 125)"
+      }
+    ],
+    "profile-level-10": [
+      {
+        "level": "10",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(240, 187, 115)"
+      }
+    ],
+    "leaderboard": [
+      {
+        "level": "4",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(209, 187, 125)"
+      },
+      {
+        "level": "1",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(154, 176, 185)"
+      },
+      {
+        "level": "4",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(209, 187, 125)"
+      },
+      {
+        "level": "10",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(240, 187, 115)"
+      }
+    ],
+    "results": [
+      {
+        "level": "1",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(154, 176, 185)"
+      },
+      {
+        "level": "4",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(209, 187, 125)"
+      },
+      {
+        "level": "10",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(240, 187, 115)"
+      }
+    ],
+    "results-landscape": [
+      {
+        "level": "1",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(154, 176, 185)"
+      },
+      {
+        "level": "4",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(209, 187, 125)"
+      },
+      {
+        "level": "10",
+        "closed": true,
+        "stroke": "2px",
+        "clip": "none",
+        "frameFits": true,
+        "textFits": true,
+        "center": true,
+        "color": "rgb(240, 187, 115)"
+      }
+    ]
+  }
+}

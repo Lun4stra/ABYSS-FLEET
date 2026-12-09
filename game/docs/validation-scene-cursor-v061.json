@@ -1,0 +1,114 @@
+{
+  "version": "0.6.1",
+  "scope": "Real production Canvas renderer and Bibata Path2D artwork against controlled private team projections.",
+  "checks": [
+    {
+      "name": "The shared default cursor is the second mint profile swatch",
+      "ok": true
+    },
+    {
+      "name": "Allied cursor matches shared Bibata geometry and hotspot within rasterization tolerance at scale 0.25",
+      "ok": true
+    },
+    {
+      "name": "Allied cursor matches shared Bibata geometry and hotspot within rasterization tolerance at scale 1",
+      "ok": true
+    },
+    {
+      "name": "Allied cursor matches shared Bibata geometry and hotspot within rasterization tolerance at scale 2.4",
+      "ok": true
+    },
+    {
+      "name": "An applied custom ally color renders through the same Bibata artwork",
+      "ok": true
+    },
+    {
+      "name": "The ally nickname is placed below the complete cursor rather than over its body",
+      "ok": true
+    },
+    {
+      "name": "Fallback color is mint and opposing pointer payloads are still excluded",
+      "ok": true
+    },
+    {
+      "name": "The replacement cursor preserves smooth 110 ms movement without an initial jump",
+      "ok": true
+    },
+    {
+      "name": "Cursor interpolation preserves both coordinates",
+      "ok": true
+    },
+    {
+      "name": "Allied Bibata rendering and movement complete without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "source_sha256_at_start": {
+    "scene.js": "d1a84019838ad6a07f326f0de18ddeba925d897a3b3bd2abb20f987c0526b7c3",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8"
+  },
+  "comparisons": {
+    "0.25": {
+      "different": 0,
+      "painted": 347,
+      "lastRow": 44,
+      "labelBelow": true,
+      "hotspot": [
+        6,
+        2
+      ],
+      "premulError": 0,
+      "alphaError": 0,
+      "boundsMatch": true
+    },
+    "1": {
+      "different": 0,
+      "painted": 347,
+      "lastRow": 44,
+      "labelBelow": true,
+      "hotspot": [
+        6,
+        2
+      ],
+      "premulError": 0,
+      "alphaError": 0,
+      "boundsMatch": true
+    },
+    "2.4": {
+      "different": 65,
+      "painted": 347,
+      "lastRow": 44,
+      "labelBelow": true,
+      "hotspot": [
+        6,
+        2
+      ],
+      "premulError": 0.006950827205882353,
+      "alphaError": 0.006184895833333333,
+      "boundsMatch": true
+    }
+  },
+  "movement": {
+    "start": {
+      "board_id": "enemy",
+      "x": 2,
+      "y": 3
+    },
+    "middle": {
+      "board_id": "enemy",
+      "x": 5,
+      "y": 5
+    },
+    "end": {
+      "board_id": "enemy",
+      "x": 8,
+      "y": 7
+    }
+  },
+  "source_sha256": {
+    "scene.js": "d1a84019838ad6a07f326f0de18ddeba925d897a3b3bd2abb20f987c0526b7c3",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8"
+  },
+  "count": 10
+}

@@ -1,0 +1,161 @@
+{
+  "binary_sha256": "879663bca86692e9770eb1afe09600c983bd47bb52c5edda195f846d890384c5",
+  "checks": [
+    {
+      "name": "Actual Rust server is version 0.6.0",
+      "ok": true
+    },
+    {
+      "name": "Embedded app.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Embedded scene.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Embedded profile.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Twenty normal hits and ten sinkings yield 43 points for СЕВЕР",
+      "ok": true
+    },
+    {
+      "name": "The scored fixture fleet is eliminated through real attacks",
+      "ok": true
+    },
+    {
+      "name": "Twenty normal hits and ten sinkings yield 43 points for ПРИБОЙ",
+      "ok": true
+    },
+    {
+      "name": "The scored fixture fleet is eliminated through real attacks",
+      "ok": true
+    },
+    {
+      "name": "The real server emits jammed radar event kind consumed by the renderer",
+      "ok": true
+    },
+    {
+      "name": "Jammed radar exposes neither contacts nor scanned water",
+      "ok": true
+    },
+    {
+      "name": "One hostile radar consumes the previously paid jammer",
+      "ok": true
+    },
+    {
+      "name": "Jammed scan still spends its radar charge and five earned points",
+      "ok": true
+    },
+    {
+      "name": "Actual jammed event draws clipped interference without ship-revealing contacts",
+      "ok": true
+    },
+    {
+      "name": "A legal decoy appears as an indistinguishable radar contact",
+      "ok": true
+    },
+    {
+      "name": "The successful decoy scan reaches the real radar renderer",
+      "ok": true
+    },
+    {
+      "name": "Decoy deployment spends one use",
+      "ok": true
+    },
+    {
+      "name": "A real fighter attack resolves the complete shifted 6x2 region",
+      "ok": true
+    },
+    {
+      "name": "Fighter renderer receives twelve machinegun projectiles and no bomb payloads",
+      "ok": true
+    },
+    {
+      "name": "Own aircraft traverses the actual scene left to right",
+      "ok": true
+    },
+    {
+      "name": "Fighter deducts ten genuinely earned points",
+      "ok": true
+    },
+    {
+      "name": "Twelve fighter cell impacts reach individual impact callbacks",
+      "ok": true
+    },
+    {
+      "name": "Improved gun resolves the five-cell plus via the real server",
+      "ok": true
+    },
+    {
+      "name": "Improved shot animates from the attacking fleet through the gun renderer",
+      "ok": true
+    },
+    {
+      "name": "Improved gun costs six points and one of its two uses",
+      "ok": true
+    },
+    {
+      "name": "Real UI composes three unique shells for 2+4+6 points",
+      "ok": true
+    },
+    {
+      "name": "One multishot command emits three authoritative single-cell attacks",
+      "ok": true
+    },
+    {
+      "name": "Renderer receives and animates each authoritative multishot projectile",
+      "ok": true
+    },
+    {
+      "name": "Three-shell salvo spends the escalating total of twelve points",
+      "ok": true
+    },
+    {
+      "name": "New real defense and weapon event kinds render without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "mocked": false,
+  "fixture": "Four players. Two earn points through ordinary cannon hits against two legal fleets.",
+  "economy": {
+    "combat_points": 19,
+    "inventory": {
+      "aa": 2,
+      "bomber": 2,
+      "decoy": 2,
+      "fighter": 1,
+      "improved": 1,
+      "jammer": 2,
+      "mine": 2,
+      "multishot": 1,
+      "nuke": 1,
+      "radar": 0,
+      "torpedo": 2
+    },
+    "stats": {
+      "accuracy": 70.0,
+      "damage": 28,
+      "hits": 28,
+      "interceptions": 0,
+      "kills": 1,
+      "mines_triggered": 0,
+      "points_earned": 57,
+      "points_spent": 38,
+      "radars": 2,
+      "shots": 40,
+      "sunk": 13,
+      "turns": 26
+    }
+  },
+  "trace_frames": {
+    "jammed-radar": 22,
+    "decoy-radar": 23,
+    "fighter": 40,
+    "improved": 15,
+    "multishot": 31
+  }
+}

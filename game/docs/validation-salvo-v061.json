@@ -1,0 +1,131 @@
+{
+  "version": "0.6.1",
+  "binary_sha256": "88b0fc0a8ad883d79e6308c4ef51ae1eae765f61ba94194c6b9871b8f8696c6f",
+  "source_sha256": {
+    "app.js": "f50edaf894b2d8313f994bf4516528c6a7540d97e6955ae2396370f539a196fc",
+    "profile.js": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839",
+    "v05.css": "d333324cb241161d00216a3e871daf04b45623a1cdf056ea9131f504e788a2a2",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8",
+    "index.html": "ce0a05ef409978c3673a85c0dd535b6a9484b44b41ae6a388eb96a290c0bf56f",
+    "scene.js": "d1a84019838ad6a07f326f0de18ddeba925d897a3b3bd2abb20f987c0526b7c3"
+  },
+  "source_preview": false,
+  "mock_api": false,
+  "checks": [
+    {
+      "name": "Actual Rust host is version 0.6.1",
+      "ok": true
+    },
+    {
+      "name": "Final embedded app.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Final embedded profile.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Final embedded v05.css matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Final embedded cursors.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Final embedded index.html matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "Final embedded scene.js matches the tested source",
+      "ok": true
+    },
+    {
+      "name": "New mint profile color reaches the real authenticated player projection",
+      "ok": true
+    },
+    {
+      "name": "Two genuine cannon hits earn two points and leave the three-point salvo disabled",
+      "ok": true
+    },
+    {
+      "name": "Exactly three genuinely earned points select the minimum two-shot salvo",
+      "ok": true
+    },
+    {
+      "name": "Minimum-budget controls cannot choose one shot or an unaffordable third shot",
+      "ok": true
+    },
+    {
+      "name": "One selected target is insufficient to fire a salvo",
+      "ok": true
+    },
+    {
+      "name": "Two fresh targets enable a single explicit launch",
+      "ok": true
+    },
+    {
+      "name": "Rust charges exactly three points for the two-shot UI command",
+      "ok": true
+    },
+    {
+      "name": "One salvo use produces exactly two additional shots",
+      "ok": true
+    },
+    {
+      "name": "Server emits two independent authoritative shell events for the chosen cells",
+      "ok": true
+    },
+    {
+      "name": "Both actual fresh water targets resolve visibly",
+      "ok": true
+    },
+    {
+      "name": "The salvo hands the turn to the next player after resolution",
+      "ok": true
+    },
+    {
+      "name": "Four more unsunk cannon hits earn an exact four-point second budget",
+      "ok": true
+    },
+    {
+      "name": "One real plus click changes two shots for three points into three shots for four points",
+      "ok": true
+    },
+    {
+      "name": "Second real salvo spends four points and the remaining use, total spent seven",
+      "ok": true
+    },
+    {
+      "name": "Two real UI salvos produce exactly five independently targeted shells",
+      "ok": true
+    },
+    {
+      "name": "Actual embedded frontend handles both new prices without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "scope": "Two actual human sessions, real fleets and cannon hits earn exact budgets of three then four points; UI launches two- and three-shot salvos.",
+  "first_salvo": {
+    "combat_points": 0,
+    "points_spent": 3,
+    "shots": 5,
+    "salvo_events": 2
+  },
+  "outcome": {
+    "combat_points": 0,
+    "points_spent": 7,
+    "shots": 12,
+    "salvo_events": 5
+  },
+  "source_sha256_at_end": {
+    "app.js": "f50edaf894b2d8313f994bf4516528c6a7540d97e6955ae2396370f539a196fc",
+    "profile.js": "7b779a80ccbfc2176d09b2befe6e6f849c400d2793cd62c11d7e9364770c7839",
+    "v05.css": "d333324cb241161d00216a3e871daf04b45623a1cdf056ea9131f504e788a2a2",
+    "cursors.js": "6069f24d9ff1c1b89c29a29498ed59ad8209494f4101cab184c6a56da87479b8",
+    "index.html": "ce0a05ef409978c3673a85c0dd535b6a9484b44b41ae6a388eb96a290c0bf56f",
+    "scene.js": "d1a84019838ad6a07f326f0de18ddeba925d897a3b3bd2abb20f987c0526b7c3"
+  },
+  "source_unchanged": true
+}

@@ -1,0 +1,650 @@
+{
+  "version": "0.6.0",
+  "source_preview": false,
+  "binary_sha256": "879663bca86692e9770eb1afe09600c983bd47bb52c5edda195f846d890384c5",
+  "source_sha256": {
+    "app.js": "0b352ecee501839b9260984ac511cbcbd39021b95fbe95bb01f078b2843189a0",
+    "profile.js": "58b4a1028e2e1fea163a6ae0a6740d87eb4047bc0d101eb187b43c75a251f3f5",
+    "v05.css": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d",
+    "scene.js": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258"
+  },
+  "checks": [
+    {
+      "name": "menu 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "menu 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "menu 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "settings 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "settings 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "settings 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "profile 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "profile 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "profile 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "create 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "create 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "create 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "menu 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "menu 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "menu 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "settings 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "settings 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "settings 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "profile 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "profile 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "profile 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "create 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "create 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "create 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "menu 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "menu 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "menu 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "settings 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "settings 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "settings 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "profile 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "profile 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "profile 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "create 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "create 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "create 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "menu 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "menu 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "menu 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "settings 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "settings 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "settings 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "profile 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "profile 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "profile 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "create 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "create 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "create 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "lobby 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "lobby 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "lobby 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "lobby 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "lobby 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "lobby 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "lobby 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "lobby 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "lobby 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "lobby 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "lobby 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "lobby 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "battle 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "battle 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "battle 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "Battle board retains useful height at 1920x1080",
+      "ok": true
+    },
+    {
+      "name": "Per-shot event log stays absent at 1920x1080",
+      "ok": true
+    },
+    {
+      "name": "battle 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "battle 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "battle 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "Battle board retains useful height at 1366x768",
+      "ok": true
+    },
+    {
+      "name": "Per-shot event log stays absent at 1366x768",
+      "ok": true
+    },
+    {
+      "name": "battle 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "battle 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "battle 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "Battle board retains useful height at 844x390",
+      "ok": true
+    },
+    {
+      "name": "Camera controls never cover a landscape player board at 844x390",
+      "ok": true
+    },
+    {
+      "name": "Per-shot event log stays absent at 844x390",
+      "ok": true
+    },
+    {
+      "name": "battle 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "battle 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "battle 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "Battle board retains useful height at 667x375",
+      "ok": true
+    },
+    {
+      "name": "Camera controls never cover a landscape player board at 667x375",
+      "ok": true
+    },
+    {
+      "name": "Per-shot event log stays absent at 667x375",
+      "ok": true
+    },
+    {
+      "name": "stats 1920x1080 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "stats 1920x1080 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "stats 1920x1080 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "stats 1366x768 has no visible text below 13 px",
+      "ok": true
+    },
+    {
+      "name": "stats 1366x768 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "stats 1366x768 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "stats 844x390 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "stats 844x390 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "stats 844x390 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "stats 667x375 has no visible text below 11 px",
+      "ok": true
+    },
+    {
+      "name": "stats 667x375 stays within the viewport",
+      "ok": true
+    },
+    {
+      "name": "stats 667x375 fixed controls remain contained",
+      "ok": true
+    },
+    {
+      "name": "All enlarged interfaces render without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "fonts": {
+    "menu-1920x1080": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 20,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "settings-1920x1080": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 37,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "profile-1920x1080": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 57,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "create-1920x1080": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 37,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "menu-1366x768": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 20,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "settings-1366x768": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 37,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "profile-1366x768": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 57,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "create-1366x768": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 37,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "menu-844x390": {
+      "minimum": 12,
+      "violations": [],
+      "textNodes": 18,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "settings-844x390": {
+      "minimum": 12,
+      "violations": [],
+      "textNodes": 35,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "profile-844x390": {
+      "minimum": 12,
+      "violations": [],
+      "textNodes": 55,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "create-844x390": {
+      "minimum": 12,
+      "violations": [],
+      "textNodes": 35,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "menu-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 18,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "settings-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 35,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "profile-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 55,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "create-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 35,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "lobby-1920x1080": {
+      "minimum": 13,
+      "violations": [],
+      "textNodes": 88,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "lobby-1366x768": {
+      "minimum": 13,
+      "violations": [],
+      "textNodes": 88,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "lobby-844x390": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 88,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "lobby-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 88,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "battle-1920x1080": {
+      "minimum": 13,
+      "violations": [],
+      "textNodes": 66,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "battle-1366x768": {
+      "minimum": 13,
+      "violations": [],
+      "textNodes": 63,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "battle-844x390": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 54,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "battle-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 54,
+      "documentWidth": 667,
+      "viewport": 667
+    },
+    "stats-1920x1080": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 132,
+      "documentWidth": 1920,
+      "viewport": 1920
+    },
+    "stats-1366x768": {
+      "minimum": 14,
+      "violations": [],
+      "textNodes": 132,
+      "documentWidth": 1366,
+      "viewport": 1366
+    },
+    "stats-844x390": {
+      "minimum": 12,
+      "violations": [],
+      "textNodes": 132,
+      "documentWidth": 844,
+      "viewport": 844
+    },
+    "stats-667x375": {
+      "minimum": 11,
+      "violations": [],
+      "textNodes": 132,
+      "documentWidth": 667,
+      "viewport": 667
+    }
+  },
+  "board_geometry": {
+    "1920x1080": {
+      "canvas": {
+        "x": 0,
+        "y": 148,
+        "width": 1920,
+        "height": 750
+      },
+      "camera_controls": {
+        "x": 1858,
+        "y": 166,
+        "width": 44,
+        "height": 200
+      }
+    },
+    "1366x768": {
+      "canvas": {
+        "x": 0,
+        "y": 148,
+        "width": 1366,
+        "height": 438
+      },
+      "camera_controls": {
+        "x": 1304,
+        "y": 166,
+        "width": 44,
+        "height": 200
+      }
+    },
+    "844x390": {
+      "canvas": {
+        "x": 0,
+        "y": 82,
+        "width": 788,
+        "height": 210
+      },
+      "camera_controls": {
+        "x": 797,
+        "y": 92,
+        "width": 37,
+        "height": 164
+      }
+    },
+    "667x375": {
+      "canvas": {
+        "x": 0,
+        "y": 82,
+        "width": 611,
+        "height": 195
+      },
+      "camera_controls": {
+        "x": 624,
+        "y": 90,
+        "width": 35,
+        "height": 155
+      }
+    }
+  },
+  "errors": []
+}

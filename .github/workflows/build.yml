@@ -5,13 +5,6 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
-    paths:
-      - 'ABYSS-FLEET-Source.zip'
-      - 'ABYSS-FLEET-0.7.0-Source.zip'
-      - '.github/workflows/build.yml'
-      - 'hotfix/apply_v071.py'
-      - 'hotfix/v072.patch'
-      - 'hotfix/fix_v072_lock.py'
 
 permissions:
   contents: read
@@ -19,49 +12,32 @@ permissions:
 jobs:
   linux-server:
     name: Linux VPS server
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore source snapshot from repository history
-        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
-      - name: Extract source
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive=ABYSS-FLEET-Source.zip
-          if [ ! -f "$archive" ]; then archive=ABYSS-FLEET-0.7.0-Source.zip; fi
-          test -f "$archive" || { echo 'Upload the source ZIP into repository root first'; exit 1; }
-          mkdir -p source
-          unzip -q "$archive" -d source
-          test -f source/ABYSS-FLEET-Source/Cargo.toml
-      - name: Apply v0.7.1 game hotfix
-        run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
-      - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
-        working-directory: source/ABYSS-FLEET-Source
-        run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
-      - name: Restore correct third-party Rust dependency versions
-        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
-      - name: Validate patched JavaScript
-        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
+      - name: Validate game scripts
+        run: for file in game/web/*.js; do node --check "$file"; done
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: source/ABYSS-FLEET-Source
+          workspaces: game
+      - name: Test game rules, action timing and networking
+        working-directory: game
+        run: cargo test --workspace --locked
       - name: Build server
-        working-directory: source/ABYSS-FLEET-Source
+        working-directory: game
         run: cargo build --release --locked -p abyss-server
       - name: Pack server
         run: |
           mkdir package
-          cp source/ABYSS-FLEET-Source/target/release/abyss-server package/
-          cp source/ABYSS-FLEET-Source/docs/UPDATE-VPS-SHORT-RU.txt package/
-          tar -czf ABYSS-FLEET-Server-Linux-x64.tar.gz -C package .
+          cp game/target/release/abyss-server package/
+          cp deploy/update-abyss.sh package/
+          tar -czf ABYSS-FLEET-Server-Linux-x64.tar.gz -C package abyss-server update-abyss.sh
+          sha256sum ABYSS-FLEET-Server-Linux-x64.tar.gz > ABYSS-FLEET-Server-Linux-x64.tar.gz.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: ABYSS-FLEET-Server-Linux-x64
-          path: ABYSS-FLEET-Server-Linux-x64.tar.gz
+          path: ABYSS-FLEET-Server-Linux-x64.tar.gz*
           if-no-files-found: error
 
   windows-client:
@@ -69,43 +45,22 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore source snapshot from repository history
-        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
-      - name: Extract source
-        shell: pwsh
-        run: |
-          $archive = 'ABYSS-FLEET-Source.zip'
-          if (!(Test-Path $archive)) { $archive = 'ABYSS-FLEET-0.7.0-Source.zip' }
-          if (!(Test-Path $archive)) { throw 'Upload the source ZIP into repository root first' }
-          Expand-Archive -LiteralPath $archive -DestinationPath source -Force
-          if (!(Test-Path 'source/ABYSS-FLEET-Source/desktop/Cargo.toml')) { throw 'Invalid source archive' }
-      - name: Apply v0.7.1 game hotfix
-        run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
-      - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
-        working-directory: source/ABYSS-FLEET-Source
-        run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
-      - name: Restore correct third-party Rust dependency versions
-        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
-      - name: Validate patched JavaScript
-        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: source/ABYSS-FLEET-Source/desktop
+          workspaces: game/desktop
       - name: Build game
-        working-directory: source/ABYSS-FLEET-Source
+        working-directory: game
         shell: pwsh
         run: cargo build --manifest-path desktop/Cargo.toml --release --locked
       - name: Pack game and SHA256
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force package | Out-Null
-          $bin = 'source/ABYSS-FLEET-Source/desktop/target/release/abyss-fleet.exe'
+          $bin = 'game/desktop/target/release/abyss-fleet.exe'
           if (!(Test-Path $bin)) { throw 'Game EXE was not built' }
           Copy-Item $bin package/
-          $dll = Get-ChildItem 'source/ABYSS-FLEET-Source/desktop/target/release' -Filter WebView2Loader.dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          $dll = Get-ChildItem 'game/desktop/target/release' -Filter WebView2Loader.dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($dll) { Copy-Item $dll.FullName package/ }
           Compress-Archive -Path 'package/*' -DestinationPath 'ABYSS-FLEET-Windows-x64.zip' -Force
           $sum = (Get-FileHash 'ABYSS-FLEET-Windows-x64.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -119,63 +74,17 @@ jobs:
           if-no-files-found: error
 
   windows-launcher:
-    name: Windows Rust launcher
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore source snapshot from repository history
-        run: python -c "import pathlib,subprocess; p=pathlib.Path('ABYSS-FLEET-Source.zip'); p.exists() or p.write_bytes(subprocess.check_output(['git','show','91324c1f77ac5983e5708cf53eb38cc8b2f5e19e:ABYSS-FLEET-Source.zip']))"
-      - name: Extract source
-        shell: pwsh
-        run: |
-          $archive = 'ABYSS-FLEET-Source.zip'
-          if (!(Test-Path $archive)) { $archive = 'ABYSS-FLEET-0.7.0-Source.zip' }
-          if (!(Test-Path $archive)) { throw 'Upload the source ZIP into repository root first' }
-          Expand-Archive -LiteralPath $archive -DestinationPath source -Force
-          if (!(Test-Path 'source/ABYSS-FLEET-Source/launcher/Cargo.toml')) { throw 'Launcher source is missing' }
-      - name: Apply v0.7.1 game hotfix
-        run: python -c "import json,subprocess,sys; p='source/ABYSS-FLEET-Source'; v=json.load(open(p+'/web/config.json', encoding='utf-8'))['version']; subprocess.check_call([sys.executable,'hotfix/apply_v071.py',p]) if v=='0.7.0' else print('Using pre-patched sources:',v)"
-      - name: Apply v0.7.2 statistics and battle UI fixes (only for older sources)
-        working-directory: source/ABYSS-FLEET-Source
-        run: python -c "import json,subprocess; v=json.load(open('web/config.json', encoding='utf-8'))['version']; print('Source version:',v); subprocess.check_call(['git','apply','../../hotfix/v072.patch']) if v in ('0.7.0','0.7.1') else print('v0.7.2 patch already included; skipping')"
-      - name: Restore correct third-party Rust dependency versions
-        run: python hotfix/fix_v072_lock.py source/ABYSS-FLEET-Source
-      - name: Validate patched JavaScript
-        run: node --check source/ABYSS-FLEET-Source/web/app.js && node --check source/ABYSS-FLEET-Source/web/scene.js
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: source/ABYSS-FLEET-Source/launcher
-      - name: Build launcher
-        working-directory: source/ABYSS-FLEET-Source
-        shell: pwsh
-        run: cargo build --manifest-path launcher/Cargo.toml --release
-      - name: Pack launcher
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force package | Out-Null
-          $bin = 'source/ABYSS-FLEET-Source/launcher/target/release/abyss-fleet-launcher.exe'
-          if (!(Test-Path $bin)) { throw 'Launcher EXE was not built' }
-          Copy-Item $bin package/
-          $dll = Get-ChildItem 'source/ABYSS-FLEET-Source/launcher/target/release' -Filter WebView2Loader.dll -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if ($dll) { Copy-Item $dll.FullName package/ }
-          Compress-Archive -Path 'package/*' -DestinationPath 'ABYSS-FLEET-Launcher-Windows-x64.zip' -Force
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ABYSS-FLEET-Launcher-Windows-x64
-          path: ABYSS-FLEET-Launcher-Windows-x64.zip
-          if-no-files-found: error
+    uses: ./.github/workflows/native-launcher.yml
 
   publish-release:
     name: Publish tagged GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [linux-server, windows-client, windows-launcher]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: ABYSS-FLEET-*
@@ -186,7 +95,10 @@ jobs:
           files: |
             release/ABYSS-FLEET-Windows-x64.zip
             release/ABYSS-FLEET-Windows-x64.zip.sha256
-            release/ABYSS-FLEET-Launcher-Windows-x64.zip
+            release/ABYSS-FLEET-Launcher.exe
+            release/ABYSS-FLEET-Launcher.exe.sha256
             release/ABYSS-FLEET-Server-Linux-x64.tar.gz
+            release/ABYSS-FLEET-Server-Linux-x64.tar.gz.sha256
+            deploy/update-abyss.sh
           generate_release_notes: true
           fail_on_unmatched_files: true

@@ -1,0 +1,186 @@
+{
+  "binary_sha256": "879663bca86692e9770eb1afe09600c983bd47bb52c5edda195f846d890384c5",
+  "source_sha256": {
+    "app.js": "0b352ecee501839b9260984ac511cbcbd39021b95fbe95bb01f078b2843189a0",
+    "profile.js": "58b4a1028e2e1fea163a6ae0a6740d87eb4047bc0d101eb187b43c75a251f3f5",
+    "v05.css": "dcf75e2428aed81e0b28f813521ed6501cfefd8eda2e933b7eca60afb0afec4d",
+    "scene.js": "63b07f7703a7e36af5c0489409fa7f01a8ee93c521e8e9affae4a14604a0b258"
+  },
+  "checks": [
+    {
+      "name": "Actual Rust server reports version 0.6.0",
+      "ok": true
+    },
+    {
+      "name": "Embedded app.js exactly matches the current source",
+      "ok": true
+    },
+    {
+      "name": "Embedded profile.js exactly matches the current source",
+      "ok": true
+    },
+    {
+      "name": "Embedded v05.css exactly matches the current source",
+      "ok": true
+    },
+    {
+      "name": "Menu creation and lobby assignment produce two actual teams of two",
+      "ok": true
+    },
+    {
+      "name": "Own cursor color opt-in is off for a new profile",
+      "ok": true
+    },
+    {
+      "name": "Publishing allied color does not color the local pointer without opt-in",
+      "ok": true
+    },
+    {
+      "name": "Server reveals ally fleets while enemy live ship geometry stays hidden",
+      "ok": true
+    },
+    {
+      "name": "The opposing team cannot see the allies private fleets",
+      "ok": true
+    },
+    {
+      "name": "Fast presence delivers the applied profile color and actual cursor to the ally",
+      "ok": true
+    },
+    {
+      "name": "Enemy presence response excludes opposing cursors and attack previews",
+      "ok": true
+    },
+    {
+      "name": "Cursor movement does not change combat revision or the planning deadline",
+      "ok": true
+    },
+    {
+      "name": "An unapplied profile draft is never published",
+      "ok": true
+    },
+    {
+      "name": "Apply-and-close activates own custom color and keeps live game session",
+      "ok": true
+    },
+    {
+      "name": "Changing color during battle updates the ally cursor after Apply",
+      "ok": true
+    },
+    {
+      "name": "Choosing targets only previews until the team confirms (stage 1)",
+      "ok": true
+    },
+    {
+      "name": "First committed ally waits without firing (stage 1)",
+      "ok": true
+    },
+    {
+      "name": "Last ally commit launches a synchronized server batch (stage 1)",
+      "ok": true
+    },
+    {
+      "name": "Confirmed hits accumulate shared team points (stage 1)",
+      "ok": true
+    },
+    {
+      "name": "Inactive team members still publish their real cursor while the enemy plans",
+      "ok": true
+    },
+    {
+      "name": "Opening a profile explicitly clears the ally cursor without waiting for presence expiry",
+      "ok": true
+    },
+    {
+      "name": "Choosing targets only previews until the team confirms (stage 2)",
+      "ok": true
+    },
+    {
+      "name": "First committed ally waits without firing (stage 2)",
+      "ok": true
+    },
+    {
+      "name": "Last ally commit launches a synchronized server batch (stage 2)",
+      "ok": true
+    },
+    {
+      "name": "Confirmed hits accumulate shared team points (stage 2)",
+      "ok": true
+    },
+    {
+      "name": "Choosing targets only previews until the team confirms (stage 3)",
+      "ok": true
+    },
+    {
+      "name": "First committed ally waits without firing (stage 3)",
+      "ok": true
+    },
+    {
+      "name": "Last ally commit launches a synchronized server batch (stage 3)",
+      "ok": true
+    },
+    {
+      "name": "Confirmed hits accumulate shared team points (stage 3)",
+      "ok": true
+    },
+    {
+      "name": "A real two-projectile plan reserves six shared points",
+      "ok": true
+    },
+    {
+      "name": "Cancelling a real plan releases reserved points",
+      "ok": true
+    },
+    {
+      "name": "A real eliminated ally observes surviving teammates planning with the correct neutral caption",
+      "ok": true
+    },
+    {
+      "name": "An eliminated allied player still shares their applied-color cursor with the surviving ally",
+      "ok": true
+    },
+    {
+      "name": "The combat HUD contains no per-shot event log above the pass control",
+      "ok": true
+    },
+    {
+      "name": "Two independent real-server clients complete the flow without JavaScript errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "mocked": false,
+  "source_preview": false,
+  "state": {
+    "format": "teams",
+    "phase": "battle",
+    "teams": [
+      {
+        "combat_points": 6,
+        "id": 1,
+        "name": "Команда 1",
+        "ready_count": 0,
+        "required_count": 1,
+        "reserved_points": 0
+      },
+      {
+        "combat_points": null,
+        "id": 2,
+        "name": "Команда 2",
+        "ready_count": 0,
+        "required_count": 2,
+        "reserved_points": null
+      }
+    ],
+    "planning": {
+      "active": true,
+      "epoch": 27,
+      "plans": [],
+      "required": [
+        "6138f8788b088edc"
+      ],
+      "submitted": []
+    },
+    "revision": 68
+  }
+}

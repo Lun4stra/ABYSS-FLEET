@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const app = fs.readFileSync(path.join(root, 'web/app.js'), 'utf8');
+assert.ok(app.includes('class="battle-hud"') && app.includes('class="battle-stage"'), 'Battle UI still has HUD and board');
+assert.equal(app.includes('id="turn-queue"'), false, 'Player queue should not mount');
+assert.equal(app.includes("$('#turn-queue')"), false, 'No queue DOM update should execute');
+assert.equal(app.includes('const queueMarkup = state.players.map'), false, 'Removed unused queue rerender');
+assert.ok(app.includes('currentTeam?.ready_count'), 'Team ready count still shown in battle HUD');
+assert.ok(app.includes("$('#turn-name').innerHTML"), 'Active player name still shown in battle HUD');
+assert.ok(app.includes('id="round-value"') && app.includes('id="alive-value"'), 'Battle counters preserved');
+assert.ok(app.includes('id="battle-canvas"'), 'Canvas is still present');
+assert.ok(app.includes('id="route-planner"'), 'Route planner is still present');
+console.log('PASS v0.7.2 HUD: removed redundant player queue; battle HUD, route planner and canvas intact');

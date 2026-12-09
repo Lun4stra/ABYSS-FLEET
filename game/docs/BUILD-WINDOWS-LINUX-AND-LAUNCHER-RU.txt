@@ -1,0 +1,10 @@
+ABYSS FLEET - сборка Windows, лаунчера и Linux-сервера
+
+1. Загрузить ABYSS-FLEET-Source.zip в корень github.com/Lun4stra/ABYSS-FLEET (Add file -> Upload files -> Commit).
+2. В репозитории уже настроена вкладка Actions -> Build ABYSS FLEET - Windows, Launcher and VPS.
+3. После успешного запуска скачать в разделе Artifacts три архива:
+   ABYSS-FLEET-Windows-x64, ABYSS-FLEET-Launcher-Windows-x64, ABYSS-FLEET-Server-Linux-x64.
+4. Чтобы лаунчер автоматически устанавливал новые версии, опубликовать релиз с тегом v0.7.0. При отправке тега workflow сам прикрепит собранные файлы и SHA-256 к GitHub Release.
+5. При следующем выпуске обновить ZIP исходников и номера версий, затем опубликовать новый тег (v0.7.1 и так далее). Лаунчер проверяет https://api.github.com/repos/Lun4stra/ABYSS-FLEET/releases/latest и загружает архив игры, не трогая рейтинг и конфигурацию сервера.
+
+Важно: архив в GitHub должен содержать папку ABYSS-FLEET-Source с файлами Cargo.toml, launcher/, desktop/, crates/ и web/. Ни один .exe нельзя считать готовым, пока нужная сборка GitHub Actions не завершилась успешно.

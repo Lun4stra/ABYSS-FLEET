@@ -1,0 +1,13 @@
+[package]
+name = "abyss-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Authoritative multiplayer naval tactics rules and privacy-safe views"
+
+[dependencies]
+serde.workspace = true
+rand.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

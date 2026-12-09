@@ -80,7 +80,30 @@ fn emit(tx: &Sender<Event>, stage: &str, percent: f32, downloaded: u64, total: u
 
 /// Tauri's app_data_dir for identifier dev.abyssfleet.launcher is
 /// %APPDATA%\dev.abyssfleet.launcher. Reuse it to preserve installed games.
+fn preference_path() -> Option<PathBuf> {
+    env::var_os("APPDATA").map(PathBuf::from)
+        .map(|dir| dir.join("dev.abyssfleet.launcher").join("install-location.json"))
+}
+
+pub fn select_parent(parent: &Path) -> Result<(), String> {
+    let root = parent.join("ABYSS FLEET").join("installed-game");
+    if root.exists() && fs::read_dir(&root).map_err(|e| e.to_string())?.next().is_some()
+        && installed(&root.join("current")).is_none() {
+        return Err("В выбранной папке уже есть файлы. Выберите другую папку.".into());
+    }
+    fs::create_dir_all(&root).map_err(|e| e.to_string())?;
+    let path = preference_path().ok_or("Недоступна папка настроек Windows")?;
+    fs::create_dir_all(path.parent().unwrap()).map_err(|e| e.to_string())?;
+    let temp=path.with_extension(format!("{}.tmp",std::process::id()));
+    fs::write(&temp, serde_json::to_vec(&root).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    fs::rename(temp,path).map_err(|e| e.to_string())
+}
+
 pub fn install_root() -> PathBuf {
+    if let Some(root) = preference_path().and_then(|path| fs::read(path).ok())
+        .and_then(|bytes| serde_json::from_slice::<PathBuf>(&bytes).ok()).filter(|p| p.is_absolute()) {
+        return root;
+    }
     let roaming = env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| {

@@ -1,0 +1,29 @@
+{
+  "version": "0.6.3",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "abyss-server",
+    "--lib",
+    "--locked",
+    "--offline",
+    "aircraft"
+  ],
+  "scope": "Focused aircraft/fighter server unit tests only; no full workspace test run.",
+  "exit_code": 0,
+  "seconds": 6.86,
+  "passed": 2,
+  "failed": 0,
+  "test_names": [
+    "action_lock_tests::fighter_aircraft_burst_keeps_twelve_contacts_in_118_ms_and_sparse_cell_timing",
+    "action_lock_tests::aircraft_and_payload_times_are_fixed_for_all_viewers_and_include_the_full_flight"
+  ],
+  "log": "artifacts/fighter-server-v063.log",
+  "log_sha256": "d2150b8f3444ab60bb733dd8f8fcac407b61c727cd7022a52ed3326105c23804",
+  "source_hashes": {
+    "crates/server/src/action_timing.rs": "94052a7efa7d8d000e1e781157e36bf32b43ec09654ee2704dcb89a5bf0471e0",
+    "crates/server/src/action_lock_tests.rs": "bb4cd546c0ae8752b844b678926e9171a6691a87473c7de4e9d9973f97a1ef01"
+  },
+  "sources_unchanged_during_test": true
+}

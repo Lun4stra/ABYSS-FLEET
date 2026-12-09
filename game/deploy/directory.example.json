@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eu-north",
+    "name": "ABYSS | NORTH",
+    "region": "EU-N",
+    "url": "https://north.fleet.example.com",
+    "online": null,
+    "rooms": null,
+    "players": null,
+    "description": "Адрес из каталога; доступность проверяется при подключении"
+  },
+  {
+    "id": "eu-west",
+    "name": "ABYSS | WEST",
+    "region": "EU-W",
+    "url": "https://west.fleet.example.com",
+    "online": null,
+    "rooms": null,
+    "players": null,
+    "description": "Адрес из каталога; доступность проверяется при подключении"
+  }
+]

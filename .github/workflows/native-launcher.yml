@@ -2,11 +2,7 @@ name: Build Native ABYSS FLEET Launcher (single EXE)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'native-launcher/**'
-      - '.github/workflows/native-launcher.yml'
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,18 +16,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare official game icon and bundled fonts
-        shell: pwsh
-        run: |
-          $zip = 'ABYSS-FLEET-Source.zip'
-          if (!(Test-Path $zip)) { throw 'ABYSS-FLEET-Source.zip not found in repository.' }
-          Expand-Archive -LiteralPath $zip -DestinationPath unpacked -Force
-          $source = 'unpacked/ABYSS-FLEET-Source'
-          New-Item -ItemType Directory -Force -Path native-launcher/assets | Out-Null
-          Copy-Item "$source/desktop/icons/icon.ico" 'native-launcher/assets/icon.ico'
-          Copy-Item "$source/desktop/icons/icon.png" 'native-launcher/assets/icon.png'
-          Copy-Item "$source/web/assets/interface-regular.ttf" 'native-launcher/assets/interface-regular.ttf'
-          Copy-Item "$source/web/assets/interface-semibold.ttf" 'native-launcher/assets/interface-semibold.ttf'
       - name: Rust toolchain
         uses: dtolnay/rust-toolchain@stable
       - name: Cache Rust
@@ -40,10 +24,10 @@ jobs:
           workspaces: native-launcher
       - name: Compile native single-file launcher
         shell: pwsh
-        run: cargo build --manifest-path native-launcher/Cargo.toml --release
+        run: cargo build --manifest-path native-launcher/Cargo.toml --release --locked
       - name: Run updater regression tests
         shell: pwsh
-        run: cargo test --manifest-path native-launcher/Cargo.toml --release
+        run: cargo test --manifest-path native-launcher/Cargo.toml --release --locked
       - name: Package one EXE (no Tauri or WebView2)
         shell: pwsh
         run: |
