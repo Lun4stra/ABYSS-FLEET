@@ -187,7 +187,7 @@
       if (!this.context) return null;
       const task = (async () => {
         try {
-          const response = await fetch(new URL(name + '.ogg', this.assetRoot));
+          const response = await fetch(new URL(name + '.ogg' + (MUSIC_NAMES.has(name) && name !== MUSIC.menu ? '?score=077' : ''), this.assetRoot));
           if (!response.ok) throw new Error('HTTP ' + response.status);
           const bytes = await response.arrayBuffer();
           if (this.destroyed) return null;

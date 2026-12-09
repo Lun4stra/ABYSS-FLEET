@@ -48,7 +48,7 @@
             this.frameFires = [];
             this.frames = 0;
             this.fps = 60;
-            this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            this.reduced = false;
             this.pointerMap = new Map();
             this.lastTime = performance.now();
             this.abort = new AbortController();
@@ -63,7 +63,7 @@
             this.lastActionKey = '';
             this.serverClock = null;
             this.seenAnimations = new Set();
-            this.viewMode='2d'; this.routePoints = []; this.routeIndex = 0; this.multiTargets = [];
+            this.viewMode='2d'; this.orbitYaw=-.16; this.orbitPitch=.52; this.routePoints = []; this.routeIndex = 0; this.multiTargets = [];
             this.teamIntents = [];
             this.remotePointers = new Map();
             this.makeSprites();
@@ -204,7 +204,7 @@
                     const sides=[leftId,rightId].map(id=>state.players.filter(p=>p.team_id===id));
                     const count=Math.max(...sides.map(side=>side.length));
                     const cols=count<=3 ? 1 : Math.ceil(Math.sqrt(count/2));
-                    const rows=Math.ceil(count/cols), pitch=this.viewMode==='3d'?Math.sin(1.02):1;
+                    const rows=Math.ceil(count/cols), pitch=Math.sin(1.02);
                     const firstY=72,footer=24,rowSpace=66,colSpace=42;
                     const halfWidth=width/2;
                     const zoom=Math.max(.06,Math.min(
@@ -250,9 +250,22 @@
                 this.world = { width: cols * SIZE + (left + right + (cols - 1) * gapX) * unit, height: rows * SIZE + (top + bottom + (rows - 1) * gapY) * unit };
             }
         }
-        viewMatrix() { if(this.viewMode!=='3d')return {a:1,b:0,c:0,d:1};
-            const yaw=this.harbor ? -.28 : this.teamLayout ? 0 : -.43, elevation=this.harbor ? .31 : this.teamLayout ? 1.02 : .67;
-            return {a:Math.cos(yaw), b:Math.sin(yaw)*Math.sin(elevation), c:-Math.sin(yaw), d:Math.cos(yaw)*Math.sin(elevation)}; }
+        angles() {
+            if(this.harbor)return {yaw:-.28,pitch:.31};
+            if(this.viewMode==='3d')return {yaw:this.orbitYaw,pitch:this.orbitPitch};
+            return this.teamLayout ? {yaw:0,pitch:1.02} : {yaw:-.43,pitch:.67};
+        }
+        viewMatrix() {
+            const {yaw,pitch}=this.angles();
+            return {a:Math.cos(yaw),b:Math.sin(yaw)*Math.sin(pitch),c:-Math.sin(yaw),d:Math.cos(yaw)*Math.sin(pitch)};
+        }
+        orbit(dx,dy,anchor) {
+            const before=this.toView(anchor.x,anchor.y);
+            this.orbitYaw=(this.orbitYaw+dx*.008)%(2*Math.PI);
+            this.orbitPitch=clamp(this.orbitPitch+dy*.007,.115,Math.PI/2);
+            const after=this.toView(anchor.x,anchor.y);
+            this.pan(before.x-after.x,before.y-after.y);
+        }
         toView(x,y) { const m=this.viewMatrix();return {x:this.camera.x+(m.a*x+m.c*y)*this.camera.scale,y:this.camera.y+(m.b*x+m.d*y)*this.camera.scale}; }
         toWorld(clientX,clientY){
             const r=this.canvas.getBoundingClientRect(),sx=(clientX-r.left-this.camera.x)/this.camera.scale,sy=(clientY-r.top-this.camera.y)/this.camera.scale,m=this.viewMatrix(),det=m.a*m.d-m.b*m.c;
@@ -261,10 +274,15 @@
         setViewMode(mode){ if(mode!=='2d'&&mode!=='3d')return;if(this.viewMode===mode)return;this.viewMode=mode;if(this.state)this.reflow();else this.fit(); }
         fit(){
             if(!this.world)return;
-            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix(),corners=[[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]].map(([x,y])=>({x:m.a*x+m.c*y,y:m.b*x+m.d*y}));
-            const minx=Math.min(...corners.map(p=>p.x)),maxx=Math.max(...corners.map(p=>p.x)),miny=Math.min(...corners.map(p=>p.y)),maxy=Math.max(...corners.map(p=>p.y));
-            const scale=Math.min(w/Math.max(1,maxx-minx),h/Math.max(1,maxy-miny))*.97;
-            this.camera={x:(w-(maxx-minx)*scale)/2-minx*scale,y:(h-(maxy-miny)*scale)/2-miny*scale,scale};this.cb.onCamera?.();
+            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix();
+            const overview=this.viewMode==='3d' && this.boards.length;
+            const points=overview ? this.boards.flatMap(b=>[[b.x,b.y],[b.x+SIZE,b.y],[b.x,b.y+SIZE],[b.x+SIZE,b.y+SIZE]]) :
+                [[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]];
+            const xs=points.map(([x,y])=>m.a*x+m.c*y),ys=points.map(([x,y])=>m.b*x+m.d*y);
+            const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+            const scale=Math.min((w-(overview?104:0))/Math.max(1,right-left),(h-(overview?112:0))/Math.max(1,bottom-top),2.4)*.97;
+            this.camera={x:w/2-(left+right)*scale/2,y:h/2+(overview?14:0)-(top+bottom)*scale/2,scale};
+            this.cb.onCamera?.();
         }
         zoom(factor, clientX = null, clientY = null) { if (!this.world)
             return; const rect = this.canvas.getBoundingClientRect(), px = clientX === null ? rect.width / 2 : clientX - rect.x, py = clientY === null ? rect.height / 2 : clientY - rect.y; const old = this.camera.scale, minimum = Math.min(rect.width / this.world.width, rect.height / this.world.height) * .85, next = clamp(old * factor, minimum, 2.4); this.camera.x = px - (px - this.camera.x) * next / old; this.camera.y = py - (py - this.camera.y) * next / old; this.camera.scale = next; this.cb.onCamera?.(); }
@@ -274,16 +292,13 @@
             this.multiTargets = []; }
         setFocus(id) { if (this.boards.some(b => b.id === id))
             this.focusId = id; }
-        focusBoard(id = this.focusId) { const b = this.boards.find(b => b.id === id); if (!b)
-            return;
-            if(this.viewMode==='3d'){
-                const m=this.viewMatrix(),w=this.viewport.width,h=this.viewport.height;
-                const scale=Math.max(.055,Math.min((w-64)/(SIZE*(Math.abs(m.a)+Math.abs(m.c))),(h-150)/(SIZE*(Math.abs(m.b)+Math.abs(m.d))),2.4));
-                const x=b.x+SIZE/2,y=b.y+SIZE/2;
-                this.camera={x:w/2-(m.a*x+m.c*y)*scale,y:h/2-(m.b*x+m.d*y)*scale,scale};
-                this.focusId=id;this.hover=null;this.cb.onCamera?.();return;
-            }
-            const w = this.viewport.width, h = this.viewport.height, screenFit = Math.min((w - 56) / SIZE, (h - 120) / SIZE, 2.4), scale = Math.max(.055, screenFit <= 1 ? screenFit : Math.min(w / (SIZE + 56), h / (SIZE + 120), 2.4)), zoom = Math.max(1, scale), topSpace = 70 * zoom, bottomSpace = 50 * zoom, available = h - topSpace - bottomSpace; this.camera = { x: w / 2 - (b.x + SIZE / 2) * scale, y: topSpace + (available - SIZE * scale) / 2 - b.y * scale, scale }; this.focusId = id; this.hover = null; this.cb.onCamera?.(); }
+        focusBoard(id = this.focusId) { const b = this.boards.find(b => b.id === id); if (!b)return;
+            const m=this.viewMatrix(),w=this.viewport.width,h=this.viewport.height;
+            const scale=Math.max(.055,Math.min((w-64)/(SIZE*(Math.abs(m.a)+Math.abs(m.c))),(h-150)/(SIZE*(Math.abs(m.b)+Math.abs(m.d))),2.4));
+            const x=b.x+SIZE/2,y=b.y+SIZE/2;
+            this.camera={x:w/2-(m.a*x+m.c*y)*scale,y:h/2-(m.b*x+m.d*y)*scale,scale};
+            this.focusId=id;this.hover=null;this.cb.onCamera?.();
+        }
         visiblePoint(x, y, padding = 100) { const {x:sx,y:sy}=this.toView(x,y); return sx > -padding && sy > -padding && sx < this.viewport.width + padding && sy < this.viewport.height + padding; }
         setSelection(selection) { this.selected = selection ? { ...selection, ...this.cellValidity(selection.playerId, selection.index ?? selection.y * 10 + selection.x) } : null; if (selection)
             this.focusId = selection.playerId; }
@@ -358,7 +373,7 @@
                 if (this.drag)
                     this.drag.moved = true;
                 return;
-            } this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, pan: e.button === 1 || e.button === 2 || this.space || !this.hitTest(e.clientX, e.clientY), touch: e.pointerType !== 'mouse' }; }, opts);
+            } this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, orbit: this.viewMode==='3d' && !e.shiftKey && !this.space && (e.button===1 || e.button===2 || e.pointerType==='touch'), anchor:this.toWorld(e.clientX,e.clientY), pan: e.button === 1 || e.button === 2 || this.space || !this.hitTest(e.clientX, e.clientY), touch: e.pointerType !== 'mouse' }; }, opts);
             c.addEventListener('pointermove', e => { const d = this.drag; this.pointerMap.has(e.pointerId) && this.pointerMap.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (this.pointerMap.size === 2 && this.pinch) {
                 const [a, b] = [...this.pointerMap.values()], distance = Math.hypot(a.x - b.x, a.y - b.y), px = (a.x + b.x) / 2, py = (a.y + b.y) / 2;
                 this.zoom(distance / Math.max(1, this.pinch.distance), this.pinch.x, this.pinch.y);
@@ -369,7 +384,8 @@
                 if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 7)
                     d.moved = true;
                 if (d.moved && (d.pan || d.touch)) {
-                    this.pan(e.clientX - d.lastX, e.clientY - d.lastY);
+                    if(d.orbit)this.orbit(e.clientX-d.lastX,e.clientY-d.lastY,d.anchor);
+                    else this.pan(e.clientX - d.lastX, e.clientY - d.lastY);
                     d.lastX = e.clientX;
                     d.lastY = e.clientY;
                     c.style.cursor = 'var(--game-pointer, pointer)';
@@ -871,9 +887,6 @@
             return; this.frameFires = []; c.save(); c.translate(this.camera.x, this.camera.y); c.scale(this.camera.scale, this.camera.scale); const m=this.viewMatrix();c.transform(m.a,m.b,m.c,m.d,0,0);
             if(this.teamLayout)this.drawTeamSides(c);
             for (const b of this.boards) {
-            const sx = this.camera.x + b.x * this.camera.scale, sy = this.camera.y + b.y * this.camera.scale;
-            if (this.viewMode!=='3d' && (sx + SIZE * this.camera.scale < -120 || sy + SIZE * this.camera.scale < -140 || sx > w + 120 || sy > h + 140))
-                continue;
             this.drawBoard(c, b, time);
             if(this.teamLayout){
                 const friendly=b.player.team_id===this.teamLayout.leftId;
@@ -886,7 +899,13 @@
             const layout=this.teamLayout,scale=this.camera.scale;
             line(c,layout.mid,layout.headY,layout.mid,this.world.height-16,'rgba(197,218,220,.49)',1.5/scale);
             layout.centers.forEach((x,i)=>{
-                const p=this.toView(x,layout.headY);
+                let p=this.toView(x,layout.headY);
+                if(this.viewMode==='3d'){
+                    const side=this.boards.filter(b=>(b.player.team_id===layout.leftId)===(i===0));
+                    const corners=side.flatMap(b=>[[0,0],[SIZE,0],[0,SIZE],[SIZE,SIZE]].map(([dx,dy])=>this.toView(b.x+dx,b.y+dy)));
+                    const xs=corners.map(v=>v.x);
+                    p={x:(Math.min(...xs)+Math.max(...xs))/2,y:Math.min(...corners.map(v=>v.y))-54};
+                }
                 c.save();c.setTransform(this.dpr,0,0,this.dpr,this.dpr*p.x,this.dpr*p.y);
                 c.font='600 14px Interface,sans-serif';c.textAlign='center';c.textBaseline='top';
                 c.fillStyle=i?'#ffb29f':'#9ddfff';c.fillText(layout.labels[i],0,0);c.restore();
@@ -931,7 +950,7 @@
                 return;
             const x = b.x, y = b.y, own = b.own, focused = this.focusId === b.id, turn = this.isCurrentTurn(b), alive = p.alive, cells = this.visualCells(b), reveal = this.revealEnabled && this.state.phase === 'finished' && this.state.reveal_all === true;
             c.save();
-            if(this.viewMode==='3d'){
+            {
                 c.fillStyle=b.allied?'rgba(58,115,132,.12)':'rgba(41,76,92,.10)';
                 c.fillRect(x,y,SIZE,SIZE);
                 c.beginPath();c.strokeStyle='rgba(163,199,210,.48)';
@@ -941,7 +960,7 @@
                     c.moveTo(x,y+i*CELL);c.lineTo(x+SIZE,y+i*CELL);
                 }
                 c.stroke();
-            }else c.drawImage(this.boardSprite(own || b.allied),x-32,y-32,384,384);
+            }
             c.strokeStyle = focused ? '#c5ac72' : own ? '#698c91' : '#416170';
             c.lineWidth = focused ? 1.6 : 1;
             if(!this.teamLayout)c.strokeRect(x - .5, y - .5, SIZE + 1, SIZE + 1);
@@ -962,6 +981,12 @@
                 c.restore();
             }
             const hulls = (p.board.ships || []).filter(s => own || b.allied || reveal || s.sunk && s.cells.every(i => cells[i] === 'sunk'));
+            const matrix=this.viewMatrix();
+            const depth=ship=>{
+                const first=ship.cells[0],last=ship.cells[ship.cells.length-1];
+                return matrix.b*(first%10+last%10)+matrix.d*(Math.floor(first/10)+Math.floor(last/10));
+            };
+            hulls.sort((a,b)=>depth(a)-depth(b));
             for (const ship of hulls) {
                 const sunk = ship.sunk && ship.cells.every(i => cells[i] === 'sunk');
                 c.save();
@@ -1088,11 +1113,19 @@
             c.save();c.setTransform(this.dpr,0,0,this.dpr,0,0);
             c.textBaseline='middle';c.font='11px Interface,sans-serif';c.textAlign='center';
             c.fillStyle='#a8c0c9';
-            const step=Math.max(1,Math.ceil(15/(CELL*zoom*.73)));
-            for(let i=0;i<10;i+=step){
-                const x=project((i+.5)*CELL,0),y=project(0,(i+.5)*CELL);
-                c.fillText('ABCDEFGHIJ'[i],x.x,x.y-10);
-                c.fillText(String(i+1),y.x-12,y.y);
+            const m=this.viewMatrix();
+            const axis=(dx,dy,nx,ny,letters)=>{
+                const step=Math.max(1,Math.ceil(16/(CELL*zoom*Math.hypot(dx,dy))));
+                const normal=Math.hypot(nx,ny);
+                for(let i=0;i<10;i+=step){
+                    const p=project(letters?(i+.5)*CELL:0,letters?0:(i+.5)*CELL);
+                    c.fillText(letters?'ABCDEFGHIJ'[i]:String(i+1),p.x+nx*11/normal,p.y+ny*11/normal);
+                }
+            };
+            axis(m.a,m.b,m.b,-m.a,true);axis(m.c,m.d,-m.d,m.c,false);
+            if(this.viewMode==='3d'){
+                c.fillStyle=b.allied?'#9ddfff':'#ffb29f';c.textAlign='left';
+                c.font='600 13px Interface,sans-serif';c.fillText(this.truncateLabel(c,player.name,width),left,top-24);c.restore();return;
             }
             const status=!player.alive?'Выбыл':turn?(this.state.pending_action?'Атакует':player.planned?'Готов':'Выбирает'):b.own?'Ваш флот':'';
             c.font='12px Interface,sans-serif';
@@ -1111,76 +1144,7 @@
             c.restore();
         }
         drawBoardLabels(c, b, turn) {
-            if(this.teamLayout || this.viewMode==='3d'){this.drawProjectedLabels(c,b,turn);return;}
-            const p = b.player, scale = this.camera.scale, unit = 1 / scale, size = SIZE * scale, zoom = Math.max(1, scale), alive = p.alive;
-            const nameFont = 18 * zoom, detailFont = 13 * zoom, axisFont = 13 * zoom, index = this.state.players.findIndex(v => v.id === b.id) + 1;
-            const fullRole = turn ? (this.state.format === 'teams' ? (this.state.pending_action ? 'АТАКУЕТ' : p.planned ? 'ГОТОВ' : 'ВЫБИРАЕТ') : 'ХОДИТ') : b.own ? 'ВАШ ФЛОТ' : b.allied ? 'СОЮЗНИК' : !alive ? 'ПОТОПЛЕН' : 'ФЛОТ ' + String(index).padStart(2, '0');
-            const shortRole = turn ? (this.state.pending_action ? 'ОГОНЬ' : p.planned ? 'ГОТОВ' : 'ХОД') : b.own ? 'ВЫ' : b.allied ? 'СОЮЗ' : !alive ? 'ВЫБЫЛ' : 'Ф' + String(index).padStart(2, '0');
-            c.save();
-            c.translate(b.x, b.y);
-            c.scale(unit, unit);
-            c.textBaseline = 'middle';
-            c.font = axisFont + 'px Terminal,monospace';
-            c.textAlign = 'center';
-            c.fillStyle = this.focusId === b.id ? '#c4c6b0' : '#8aa5af';
-            const step = Math.max(1, Math.ceil(axisFont * 1.12 / (size / 10))), ticks = [];
-            for (let i = 0; i < 10; i += step)
-                ticks.push(i);
-            if (ticks.at(-1) !== 9) {
-                if (ticks.length > 1 && 9 - ticks.at(-1) < step)
-                    ticks.pop();
-                ticks.push(9);
-            }
-            for (const i of ticks) {
-                c.fillText('ABCDEFGHIJ'[i], (i + .5) * size / 10, -19 * zoom);
-                c.fillText(String(i + 1), -20 * zoom, (i + .5) * size / 10);
-            }
-            c.textAlign = 'left';
-            c.font = '600 ' + nameFont + 'px Interface,sans-serif';
-            c.fillStyle = turn ? '#c2f0f2' : b.own ? '#c9ddda' : alive ? '#d0dcdd' : '#c99889';
-            c.fillText(this.truncateLabel(c, p.name, size), 0, -56 * zoom);
-            if (turn)
-                circle(c, -12 * zoom, -56 * zoom, 3.8 * zoom, '#83dce2');
-            c.font = detailFont + 'px Terminal,monospace';
-            const badge = this.connectionBadge(p), badgeLabel = size < 180 * zoom ? badge.label.replace(' мс', '') : badge.label, badgeWidth = Math.min(size, c.measureText(badgeLabel).width + 22 * zoom);
-            this.drawConnection(c, p, 0, -36 * zoom, badgeWidth, zoom);
-            const role = this.truncateLabel(c, size >= 225 * zoom ? fullRole : shortRole, Math.max(0, size - badgeWidth - 10 * zoom)), roleWidth = c.measureText(role).width;
-            if (turn && role) {
-                c.fillStyle = 'rgba(40,102,116,.58)';
-                c.fillRect(size - roleWidth - 5 * zoom, -45 * zoom, roleWidth + 9 * zoom, 18 * zoom);
-            }
-            c.textAlign = 'right';
-            c.fillStyle = turn ? '#b8f1f0' : b.own || b.allied ? '#a0c9bd' : alive ? '#9cb1b8' : '#c99889';
-            c.fillText(role, size, -36 * zoom);
-            line(c, 0, -27 * zoom, size, -27 * zoom, turn ? 'rgba(126,214,220,.46)' : 'rgba(119,158,168,.16)', .7 * zoom);
-            c.textAlign = 'left';
-            c.fillStyle = alive ? '#9fb5bc' : '#ca9b8b';
-            const ships = String(p.remaining_ships).padStart(2, '0'), decks = String(p.remaining_decks).padStart(2, '0');
-            let counts = alive ? ships + ' КОРАБЛЕЙ / ' + decks + ' ПАЛУБ' : 'ФЛОТ УНИЧТОЖЕН';
-            const bars = size >= 280 * zoom ? 83 * zoom : 0, available = size - bars - (bars ? 12 * zoom : 0);
-            if (c.measureText(counts).width > available && alive)
-                counts = ships + ' КОР / ' + decks + ' ПАЛ';
-            if (c.measureText(counts).width > available && alive)
-                counts = ships + ' К / ' + decks + ' П';
-            // A public roster reveals sizes and sunk state, never positions of surviving ships.
-            this.drawFleetInventory(c,b,size,zoom);
-            // Legacy numeric totals are replaced by recognisable ship silhouettes.
-            // c.fillText(this.truncateLabel(c, counts, available), 0, size + 20 * zoom);
-            if (false && bars)
-                for (let i = 0; i < 20; i++) {
-                    c.fillStyle = i < p.remaining_decks ? (b.allied ? '#90b8a8' : '#90a7b2') : '#2d4853';
-                    c.fillRect(size - bars + i * 4.2 * zoom, size + 16 * zoom, 2.4 * zoom, 8 * zoom);
-                }
-            if (b.allied && p.jammer_active) {
-                c.save();
-                c.translate(12 * zoom, size + 43 * zoom);
-                c.scale(zoom * .7, zoom * .7);
-                this.drawJammer(c, 0, 0);
-                c.restore();
-                c.fillStyle = '#b7d6ca';
-                c.fillText(this.truncateLabel(c, 'ПОМЕХА', size - 32 * zoom), 30 * zoom, size + 43 * zoom);
-            }
-            c.restore();
+            this.drawProjectedLabels(c,b,turn);
         }
         isCurrentTurn(board) { return this.state?.phase === 'battle' && !!board.player?.alive && (this.state.format === 'teams' ? board.player.team_id === this.state.current_team_id : this.state.current_player_id === board.id); }
         crosshair(c, x, y, color = '#f0d7a1', valid = true) { c.strokeStyle = color; c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, 8, 0, TAU); c.stroke(); if (valid) {
@@ -1622,7 +1586,8 @@
             const motion = this.shipWavePose(b, ship, time, sunk);
             c.save();
             c.translate(cx + motion.sway, cy + motion.heave);
-            if (this.viewMode === '3d') {
+            {
+                const {yaw,pitch}=this.angles();
                 const m=this.viewMatrix(), det=m.a*m.d-m.b*m.c;
                 c.save();
                 if(horizontal)c.rotate(-Math.PI/2);
@@ -1632,13 +1597,8 @@
                 c.translate(horizontal ? -12 : 0, horizontal ? 0 : -12);
                 c.transform(m.d/det,-m.b/det,-m.c/det,m.a/det,0,0);
                 c.rotate(motion.roll);
-                const view=window.NavalModels3D.getShipView(len,sunk,damage,horizontal,this.harbor,Boolean(this.teamLayout),Math.min(4,Math.hypot(matrix.a,matrix.b)));
+                const view=window.NavalModels3D.getShipView(len,sunk,damage,yaw+(horizontal?-Math.PI/2:0),pitch,Math.min(4,this.camera ? this.dpr*this.camera.scale : Math.hypot(matrix.a,matrix.b)));
                 c.drawImage(view.image,-view.anchorX,-view.anchorY,view.width,view.height);
-            } else {
-                const sprite=this.hullSprite(len,sunk,damage,Math.hypot(matrix.a,matrix.b));
-                c.rotate(motion.roll);
-                if(horizontal)c.rotate(-Math.PI/2);
-                c.drawImage(sprite,-24,-24,48,CELL*len+16);
             }
             c.restore();
             if (sunk) {

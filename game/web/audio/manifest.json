@@ -137,69 +137,66 @@
       "seam_jump": 0.00497353
     },
     "music_preparation": {
-      "duration": 64.0,
-      "bytes": 521319,
-      "sha256": "14f1a9829ccc84dd5a18b15da1ba393364bb0aab40cf3197ad02c03ce8346271",
-      "peak_dbfs": -9.04,
-      "rms_dbfs": -21.73,
+      "duration": 51.4286,
+      "bytes": 365638,
+      "sha256": "0be749359f1db87a881ffadb8388dab45887f10c6ef9d00b339ee3aa0b736b89",
       "loop": true,
-      "seam_jump": 0.00246821
+      "peak_dbfs": -5.51,
+      "rms_dbfs": -19.73
     },
     "music_ffa": {
-      "duration": 80.0,
-      "bytes": 626214,
-      "sha256": "822f2258a352d332a1ad2a0213c9fd6dae6e8277c294ae633b972f67e007ba1f",
-      "peak_dbfs": -9.22,
-      "rms_dbfs": -21.21,
+      "duration": 46.4516,
+      "bytes": 611203,
+      "sha256": "ffb2d8bebb85102df5cf31b492c072623e0c9786e226cf0194b619b93cd58b09",
       "loop": true,
-      "seam_jump": 0.00422652
+      "peak_dbfs": -5.51,
+      "rms_dbfs": -20.46
     },
     "music_teams": {
-      "duration": 72.0,
-      "bytes": 565326,
-      "sha256": "5917b7c09e118d54321dcd6045fa5c021a45c858e19230acc38d8eaca3b027b6",
-      "peak_dbfs": -9.64,
-      "rms_dbfs": -21.21,
+      "duration": 53.3333,
+      "bytes": 683909,
+      "sha256": "6bd4d3d4e5ec8fdebcc0e2e14782949178bcb0439d528791d25603a20cf30d37",
       "loop": true,
-      "seam_jump": 0.01293967
+      "peak_dbfs": -5.51,
+      "rms_dbfs": -21.73
     },
     "music_results": {
-      "duration": 48,
-      "bytes": 479745,
-      "sha256": "ea11233af1e300ae04c2111d56b0989a8b544834af91282049399c9864c9a84e",
+      "duration": 65.4545,
+      "bytes": 509352,
+      "sha256": "61a9c34470a51032db34bd3a4e5cd32213eea009859177d7050064c256dc6a60",
       "loop": true,
-      "peak_dbfs": -11.47,
-      "rms_dbfs": -25.05
+      "peak_dbfs": -5.51,
+      "rms_dbfs": -20.24
     }
   },
   "themes": {
     "music_preparation": {
-      "title": "Dockyard lights",
-      "bpm": 60,
-      "meter": "4/4",
-      "bars": 16,
-      "seconds": 64
+      "title": "Harbour watch",
+      "bpm": 84,
+      "meter": "3/4",
+      "bars": 24,
+      "seconds": 51.4286
     },
     "music_ffa": {
-      "title": "Open water",
-      "bpm": 72,
+      "title": "Night pursuit",
+      "bpm": 124,
       "meter": "4/4",
       "bars": 24,
-      "seconds": 80
+      "seconds": 46.4516
     },
     "music_teams": {
-      "title": "One bearing",
-      "bpm": 60,
-      "meter": "6/8",
+      "title": "Signal fires",
+      "bpm": 108,
+      "meter": "4/4",
       "bars": 24,
-      "seconds": 72
+      "seconds": 53.3333
     },
     "music_results": {
-      "title": "After the watch",
-      "bpm": 60,
-      "meter": "6/4",
-      "bars": 8,
-      "seconds": 48
+      "title": "Homeward",
+      "bpm": 66,
+      "meter": "3/4",
+      "bars": 24,
+      "seconds": 65.4545
     }
   }
 }

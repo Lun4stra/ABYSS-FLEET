@@ -89,7 +89,9 @@
       this.drag = null; this.motion = null; this.feedback = null; this.preview = null;
       this.hoverIndex = -1; this.frames = 0; this.raf = null; this.dead = false;
       this.suppressClickUntil = 0; this.status = null; this.lastStatusKey = '';
-      this.reduced = options.reducedMotion ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.reduced=false;
+      this.frame=this.board.closest('.deployment-frame') || this.board;
+      this.yaw=0;this.pitch=1.15;this.orbitEnabled=false;this.updateProjection();
       this.abort = new AbortController(); this.board.classList.add('fleet-placement-board');
       this.board.dataset.placementEnabled = String(this.enabled);
       this.canvas.classList.add('fleet-placement-canvas');
@@ -143,10 +145,32 @@
       this.canvas.height = Math.max(1, Math.round(this.cssHeight * this.dpr));
       this.renderPalette(); this.requestDraw();
     }
-    position(event) {
-      const rect = this.board.getBoundingClientRect();
-      return {x: (event.clientX - rect.left - this.board.clientLeft) * SIZE / (this.board.clientWidth || rect.width),
-        y: (event.clientY - rect.top - this.board.clientTop) * SIZE / (this.board.clientHeight || rect.height)};
+    updateProjection(){
+      const sin=Math.sin(this.yaw),cos=Math.cos(this.yaw),pitch=Math.sin(this.pitch);
+      // Fit the rotated square inside its original layout footprint.
+      this.fitScale=1/(Math.abs(sin)+Math.abs(cos));
+      this.projection=new DOMMatrix([cos,sin*pitch,-sin,cos*pitch,0,0]).scale(this.fitScale);
+      this.inverse=this.projection.inverse();
+      this.frame.style.transform=this.projection.toString();
+      this.frame.style.setProperty('--axis-transform',this.inverse.toString());
+      const gap=(this.board.clientWidth || 320)/10;
+      for(const [selector,spacing] of [['.axis-top',Math.hypot(this.projection.a,this.projection.b)],['.axis-left',Math.hypot(this.projection.c,this.projection.d)]]){
+        const step=Math.max(1,Math.ceil(13/(gap*spacing)));
+        this.frame.querySelectorAll(selector+' span').forEach((label,i)=>{label.style.visibility=i%step?'hidden':'visible';});
+      }
+    }
+    screenCenter(){
+      const r=this.board.getBoundingClientRect();
+      return {x:r.left+r.width/2,y:r.top+r.height/2};
+    }
+    position(event){
+      const center=this.screenCenter(),scale=this.cssWidth/SIZE;
+      const p=this.inverse.transformPoint({x:event.clientX-center.x,y:event.clientY-center.y});
+      return {x:SIZE/2+p.x/scale,y:SIZE/2+p.y/scale};
+    }
+    changeView(yaw,pitch){
+      this.yaw=yaw%(2*Math.PI);this.pitch=clamp(pitch,.15,Math.PI/2);
+      this.updateProjection();this.requestDraw();
     }
     shipAt(point) {
       if (point.x < 0 || point.y < 0 || point.x >= SIZE || point.y >= SIZE) return -1;
@@ -236,12 +260,28 @@
     }
     bind() {
       const signal = this.abort.signal, options = {signal};
+      const toggle=document.querySelector('#placement-camera');
+      toggle?.addEventListener('click',()=>{
+        this.orbitEnabled=!this.orbitEnabled;toggle.setAttribute('aria-pressed',String(this.orbitEnabled));
+        toggle.textContent=this.orbitEnabled?'3D · ОБЗОР':'2D';
+        this.changeView(this.orbitEnabled?-.18:0,this.orbitEnabled?.49:1.15);
+      },options);
+      this.board.addEventListener('contextmenu',event=>event.preventDefault(),options);
       this.board.addEventListener('pointerdown', event => {
+        if(this.orbitEnabled && !this.drag && (event.button===2 || event.button===1 || (event.pointerType==='touch' && this.shipAt(this.position(event))<0))){
+          event.preventDefault();this.orbitDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
+          this.board.setPointerCapture(event.pointerId);return;
+        }
         const point = this.position(event), index = this.shipAt(point);
         if (index < 0) return;
         this.startDrag(event, index);
       }, options);
       this.board.addEventListener('pointermove', event => {
+        const drag=this.orbitDrag;
+        if(drag?.id===event.pointerId){
+          this.changeView(this.yaw+(event.clientX-drag.x)*.008,this.pitch+(event.clientY-drag.y)*.007);
+          drag.x=event.clientX;drag.y=event.clientY;return;
+        }
         if (!this.enabled || this.drag) return;
         const point = this.position(event);
         const hover = this.shipAt(point);
@@ -255,6 +295,7 @@
         d.moved ||= Math.hypot(point.x - d.startPoint.x, point.y - d.startPoint.y) > 2;
         this.updatePreview(); this.requestDraw();
       }, {...options, passive: false});
+      this.board.addEventListener('lostpointercapture',()=>{this.orbitDrag=null;},options);
       document.addEventListener('pointerup', event => {
         if (this.drag?.pointerId !== event.pointerId) return;
         event.preventDefault(); event.stopPropagation();
@@ -400,16 +441,17 @@
     }
     drawHull(index, pivot, angle, segment = 0, alpha = 1, context = this.ctx) {
       const length = LENGTHS[index];
-      const sprite = window.NavalModels3D?.getShip(length, false, 0, this.canvas.width / SIZE);
-      const c = context; c.save(); c.globalAlpha = alpha; c.translate(pivot.x, pivot.y); c.rotate(angle);
-      if (sprite) c.drawImage(sprite, -24, -24 - segment * CELL, 48, length * CELL + 16);
-      else {
-        c.fillStyle = '#b7c8b7'; c.strokeStyle = '#567b82'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(0, -13 - segment * CELL); c.lineTo(9, -1 - segment * CELL);
-        c.lineTo(9, (length - segment) * CELL - 19); c.lineTo(-9, (length - segment) * CELL - 19);
-        c.lineTo(-9, -1 - segment * CELL); c.closePath(); c.fill(); c.stroke();
+      const view=NavalModels3D.getShipView(length,false,0,this.yaw+angle,this.pitch,this.canvas.width/SIZE);
+      const c=context,offset=12+segment*CELL;
+      const dx=Math.sin(angle)*offset,dy=-Math.cos(angle)*offset;
+      c.save();c.globalAlpha=alpha;c.translate(pivot.x,pivot.y);
+      if(c===this.ctx){
+        c.translate(dx,dy);
+        const m=this.inverse;c.transform(m.a,m.b,m.c,m.d,0,0);
+      }else{
+        const projected=this.projection.transformPoint({x:dx,y:dy});c.translate(projected.x,projected.y);
       }
-      c.restore();
+      c.scale(this.fitScale,this.fitScale);c.drawImage(view.image,-view.anchorX,-view.anchorY,view.width,view.height);c.restore();
     }
     drawDragModel(time) {
       const d = this.drag; if (!d) return;
@@ -417,13 +459,14 @@
         this.ghostCanvas = document.createElement('canvas'); this.ghostCanvas.className = 'fleet-drag-model';
         this.ghostCanvas.setAttribute('aria-hidden', 'true'); document.body.appendChild(this.ghostCanvas);
       }
-      const canvas = this.ghostCanvas, rect = this.board.getBoundingClientRect(), scale = this.cssWidth / SIZE;
+      const canvas = this.ghostCanvas, scale = this.cssWidth / SIZE;
       const extent = LENGTHS[d.index] * CELL * 2 + 64, pixels = extent * scale, dpr = this.dpr;
       const width = Math.ceil(pixels * dpr);
       if (canvas.width !== width) canvas.width = canvas.height = width;
       canvas.style.width = canvas.style.height = pixels + 'px';
-      canvas.style.left = rect.left + this.board.clientLeft + d.pivot.x * scale - pixels / 2 + 'px';
-      canvas.style.top = rect.top + this.board.clientTop + d.pivot.y * scale - pixels / 2 + 'px';
+      const center=this.screenCenter(),p=this.projection.transformPoint({x:(d.pivot.x-SIZE/2)*scale,y:(d.pivot.y-SIZE/2)*scale});
+      canvas.style.left = center.x+p.x - pixels/2 + 'px';
+      canvas.style.top = center.y+p.y - pixels/2 + 'px';
       const context = canvas.getContext('2d'); context.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
       context.clearRect(0, 0, extent, extent);
       this.drawHull(d.index, {x: extent / 2, y: extent / 2}, this.currentAngle(time), d.segment, .94, context);
@@ -512,7 +555,7 @@
       this.paletteAbort?.abort();
       this.ghostCanvas?.remove();
       this.resizeObserver.disconnect(); if (this.raf !== null) cancelAnimationFrame(this.raf);
-      this.raf = null; this.board.classList.remove('fleet-placement-board');
+      this.frame.style.transform='';this.raf = null; this.board.classList.remove('fleet-placement-board');
       delete this.board.dataset.placementEnabled; delete this.board.dataset.dragging;
       this.board.style.cursor = ''; this.canvas.classList.remove('fleet-placement-canvas');
     }

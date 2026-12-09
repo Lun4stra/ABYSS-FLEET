@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-art = root / 'artifacts' / 'v076'
+art = root / 'artifacts' / 'v077'
 art.mkdir(parents=True, exist_ok=True)
 errors=[]
 with sync_playwright() as pw:
@@ -27,7 +27,8 @@ with sync_playwright() as pw:
         if not pages:
             assert page.locator('#connect-server').bounding_box()['x']<width*.3
             page.screenshot(path=str(art/'harbor.png'))
-            page.locator('.menu-more summary').click()
+            assert not page.locator('.menu-more').count()
+            assert page.locator('#menu-guide').is_visible()
             page.locator('#menu-guide').click()
             page.wait_for_selector('.modal')
         page.evaluate("""() => {
@@ -43,6 +44,12 @@ with sync_playwright() as pw:
             page.evaluate("([i,n])=>roster(i,n)",[i*2,count])
             for mode in ('2d','3d'):
                 assert page.evaluate("""mode=>{s.setViewMode(mode);s.draw(0);const mid=s.toView(s.teamLayout.mid,0).x;
+                    if(mode==='3d'){
+                        const board=s.boards[0],x=board.x+160,y=board.y+160;
+                        s.orbit(67,-150,{x,y});
+                        const p=s.projectCell(board.id,56),hit=s.hitTest(p.x,p.y);
+                        return s.orbitPitch<.16 && hit?.index===56 && hit.playerId===board.id;
+                    }
                     return s.boards.every(b=>Math.abs(s.toView(b.x,b.y).y-s.toView(b.x+320,b.y).y)<.001) && s.boards.every(b=>[[0,0],[0,320],[320,0],[320,320]].every(([x,y])=>b.allied?s.toView(b.x+x,b.y+y).x<mid:s.toView(b.x+x,b.y+y).x>mid));
                 }""",mode)
     for page in pages: page.evaluate("()=>roster(0,4)")

@@ -212,7 +212,18 @@
 .menu-screen .menu-vignette {background:linear-gradient(90deg,rgba(6,18,26,.96),rgba(6,18,26,.86) 32%,transparent 67%)}
 .menu-console details>summary {cursor:pointer;color:#ccdad8;font-size:14px;padding:12px 0}
 .menu-console details>summary:focus-visible {outline:2px solid #78dec9}
-.menu-console .menu-more {border-top:1px solid #416069;margin-top:12px}
 @media(max-width:680px){.menu-screen .menu-console{left:16px;width:55vw;max-width:55vw}.menu-screen .main-brand{left:67%}}
 
 .team-battle .visual-action-label:empty::after{content:none}
+
+.menu-console .connection-modes{margin-bottom:14px}
+.menu-console .menu-utility{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:14px}
+.menu-utility .button{flex:1 1 74px}
+.crew-member{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;column-gap:8px;align-items:center}
+.crew-member:has(.team-select){grid-template-columns:max-content minmax(0,1fr) max-content max-content max-content}
+.crew-member>strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crew-member>.player-ping{width:max-content;min-width:0;margin:0!important;gap:4px}
+.crew-member>.player-ping .signal-bars{position:static;width:max-content;gap:2px;align-items:flex-end}
+.crew-member>.player-ping .signal-bars i{flex:none}
+
+.deployment-frame .axis-top span,.deployment-frame .axis-left span{transform:var(--axis-transform,none)}

@@ -125,9 +125,9 @@ function buildShip(len,sunk,damage){
  };
  const bridge=(y,w,h)=>{
   panel(-w/2,y,w,h,pal.hull,deckZ+.45,2.4);
-  panel(-w*.37,y-3,w*.74,h*.45,pal.steel,deckZ+2.4,2.7);
-  b.box(-w*.32,y-3.05,deckZ+3.4,w*.64,.22,1.3,pal.glass,.05);
-  for(let i=0;i<4;i++)b.box(-w*.32+i*w*.21,y-3.22,deckZ+3.4,.22,.35,1.4,pal.bright);
+  panel(-w*.37,y+.8,w*.74,h*.45,pal.steel,deckZ+2.4,2.7);
+  b.box(-w*.32,y+.75,deckZ+3.4,w*.64,.22,1.3,pal.glass,.05);
+  for(let i=0;i<4;i++)b.box(-w*.32+i*w*.21,y+.58,deckZ+3.4,.22,.35,1.4,pal.bright);
   panel(-w*.27,y+h*.45,w*.54,h*.43,pal.steel,deckZ+2.4,1.4);
   for(const x of [-w*.42,w*.42])b.tube([x,y+h*.6,deckZ+2.9],[x,y+h*.6,deckZ+4.4],.24,pal.bright,8);
  };
@@ -184,7 +184,7 @@ class Renderer {
    if(!gl)throw Error('WebGL unavailable; using shaded triangle renderer');
    const compile=(type,source)=>{const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader;};
    const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-   this.gl=gl;this.program=program;this.buffer=gl.createBuffer();this.locations={};
+   this.gl=gl;this.program=program;this.buffers=new WeakMap();this.locations={};
    for(const name of ['uSize','uAnchor','uBank','uShadow','uRight','uDown','uEye'])this.locations[name]=gl.getUniformLocation(program,name);
    this.attributes=['aPosition','aNormal','aColor'].map(name=>gl.getAttribLocation(program,name));
    this.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.gl=null;this.views.clear();this.cachedPixels=0;this.error='WebGL context lost; shaded triangle fallback active';});
@@ -212,7 +212,9 @@ class Renderer {
  }
  renderGL(out,model,bank){
   const gl=this.gl,loc=this.locations;this.canvas.width=out.width;this.canvas.height=out.height;gl.viewport(0,0,out.width,out.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,model.mesh.vertices,gl.STATIC_DRAW);
+  let buffer=this.buffers.get(model.mesh);
+  if(!buffer){buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,model.mesh.vertices,gl.STATIC_DRAW);this.buffers.set(model.mesh,buffer);}
+  else gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   this.attributes.forEach((location,i)=>{gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,3,gl.FLOAT,false,36,i*12);});
   gl.uniform3fv(loc.uRight,model.right || [1,0,.16]);gl.uniform3fv(loc.uDown,model.down || [0,1,-.42]);gl.uniform3fv(loc.uEye,model.eye || [-.16,.42,1]);
   gl.uniform2f(loc.uSize,model.width,model.height);gl.uniform2f(loc.uAnchor,model.anchorX,model.anchorY);gl.uniform1f(loc.uBank,bank);
@@ -257,25 +259,31 @@ window.NavalModels3D={
  getShip(len,sunk=false,damage=0,pixelRatio=2){const r=engine(),key='ship:'+len+':'+Number(sunk)+':'+damage,m=r.model(key,()=>buildShip(clamp(len,1,4),sunk,damage));return r.render(key,m,{pixelRatio});},
  // The board and model share their horizontal axes. Elevation is applied to
  // mesh vertices before the depth test, so masts stay upright in both headings.
- getShipView(len,sunk,damage,horizontal,harbor,teamView,pixelRatio){
-  const renderer=engine(), key='ship:'+len+':'+Number(sunk)+':'+damage;
+ getShipView(len,sunk,damage,yaw,pitch,pixelRatio){
+  const renderer=engine(),key='ship:'+len+':'+Number(sunk)+':'+damage;
   const source=renderer.model(key,()=>buildShip(len,sunk,damage));
-  const viewKey=key+':view:'+Number(horizontal)+':'+Number(harbor)+':'+Number(teamView);
-  if(!source.projections)source.projections=new Map();
-  if(!source.projections.has(viewKey)){
-   const yaw=(harbor ? -.28 : teamView ? 0 : -.43)+(horizontal?-Math.PI/2:0);
-   const pitch=harbor ? .31 : teamView ? 1.02 : .67, right=[Math.cos(yaw),-Math.sin(yaw),0];
-   const down=[Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),-Math.cos(pitch)];
-   const eye=cross(right,down), v=source.mesh.vertices;
-   let left=Infinity,top=Infinity,lastX=-Infinity,lastY=-Infinity;
-   for(let i=0;i<v.length;i+=9){
-    const x=v[i]*right[0]+v[i+1]*right[1],y=v[i]*down[0]+v[i+1]*down[1]+v[i+2]*down[2];
-    left=Math.min(left,x);top=Math.min(top,y);lastX=Math.max(lastX,x);lastY=Math.max(lastY,y);
+  if(!source.corners){
+   const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity],vertices=source.mesh.vertices;
+   for(let i=0;i<vertices.length;i+=9)for(let axis=0;axis<3;axis++){
+    min[axis]=Math.min(min[axis],vertices[i+axis]);max[axis]=Math.max(max[axis],vertices[i+axis]);
    }
-   source.projections.set(viewKey,{mesh:source.mesh,right,down,eye,shadow:false,anchorX:2-left,anchorY:2-top,width:Math.ceil(lastX-left)+4,height:Math.ceil(lastY-top)+4});
+   source.corners=[];
+   for(const x of [min[0],max[0]])for(const y of [min[1],max[1]])for(const z of [min[2],max[2]])source.corners.push([x,y,z]);
   }
-  const model=source.projections.get(viewKey);
-  return {...model,image:renderer.render(viewKey,model,{pixelRatio})};
+  const viewKey=yaw.toFixed(5)+':'+pitch.toFixed(5);
+  source.views ??= new Map();
+  let model=source.views.get(viewKey);
+  if(!model){
+   const right=[Math.cos(yaw),-Math.sin(yaw),0];
+   const down=[Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),-Math.cos(pitch)];
+   const xs=source.corners.map(p=>dot(p,right)),ys=source.corners.map(p=>dot(p,down));
+   const left=Math.min(...xs),top=Math.min(...ys);
+   model={mesh:source.mesh,right,down,eye:cross(right,down),shadow:false,anchorX:2-left,anchorY:2-top,
+    width:Math.ceil(Math.max(...xs)-left)+4,height:Math.ceil(Math.max(...ys)-top)+4};
+   if(source.views.size>=12)source.views.delete(source.views.keys().next().value);
+   source.views.set(viewKey,model);
+  }
+  return {...model,image:renderer.render(key+':'+viewKey,model,{pixelRatio})};
  },
  getObject(kind,options={}){if(!window.NavalObjectModels3D)return null;const r=engine(),key='object:'+kind,m=r.model(key,()=>window.NavalObjectModels3D(kind));if(!m)return null;m.shadow=!['bomber','fighter','nuke_plane','bomb','nuke_bomb','torpedo'].includes(kind);return {image:r.render(key,m,options),width:m.width,height:m.height,anchorX:m.anchorX,anchorY:m.anchorY};},
  snapshot(){return engine().snapshot();}
