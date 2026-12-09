@@ -204,6 +204,10 @@ class Renderer {
   const out=document.createElement('canvas');out.width=Math.ceil(model.width*q);out.height=Math.ceil(model.height*q);
   if(this.gl){try{this.renderGL(out,model,bank);}catch(error){this.error=String(error.message||error);this.renderCPU(out,model,bank);}}
   else this.renderCPU(out,model,bank);
+  if(model.eye){
+   const image=out.getContext('2d');image.save();image.globalCompositeOperation='source-atop';
+   image.fillStyle='rgba(16,44,66,.21)';image.fillRect(0,0,out.width,out.height);image.restore();
+  }
   this.views.set(cacheKey,out);this.cachedPixels+=out.width*out.height;while(this.views.size>96||this.cachedPixels>16*1024*1024){const oldest=this.views.keys().next().value,removed=this.views.get(oldest);this.cachedPixels-=removed.width*removed.height;this.views.delete(oldest);}return out;
  }
  renderGL(out,model,bank){
@@ -259,8 +263,8 @@ window.NavalModels3D={
   const viewKey=key+':view:'+Number(horizontal)+':'+Number(harbor)+':'+Number(teamView);
   if(!source.projections)source.projections=new Map();
   if(!source.projections.has(viewKey)){
-   const yaw=(harbor ? -.28 : teamView ? 0 : -.43)+(horizontal?-Math.PI/2:0);
-   const pitch=harbor ? .31 : .67, right=[Math.cos(yaw),-Math.sin(yaw),0];
+   const yaw=(harbor ? -.28 : teamView ? -.22 : -.43)+(horizontal?-Math.PI/2:0);
+   const pitch=harbor ? .31 : teamView ? .85 : .67, right=[Math.cos(yaw),-Math.sin(yaw),0];
    const down=[Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),-Math.cos(pitch)];
    const eye=cross(right,down), v=source.mesh.vertices;
    let left=Infinity,top=Infinity,lastX=-Infinity,lastY=-Infinity;

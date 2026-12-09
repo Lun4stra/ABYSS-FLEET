@@ -715,12 +715,16 @@
             for(const ship of ships){
                 const x=ship.x+Math.sin(t*.10+ship.y)*3;
                 const stern=x+32*ship.cells.length-5, y=ship.y+16;
-                ctx.lineWidth=.85;
-                for(let k=0;k<5;k++){
-                    const u=(t*.43+k/5)%1;
-                    ctx.strokeStyle='rgba(200,225,222,'+((1-u)*.28)+')';
-                    ctx.beginPath();ctx.moveTo(stern+u*26,y-3-u*7);
-                    ctx.quadraticCurveTo(stern+u*32,y,stern+u*26,y+3+u*7);ctx.stroke();
+                ctx.lineCap='round';
+                for(const side of [-1,1]){
+                    for(let k=0;k<8;k++){
+                        const u=(t*.19+k/8)%1;
+                        ctx.lineWidth=.28+.64*(1-u);
+                        ctx.strokeStyle='rgba(146,178,188,'+((1-u)*.27)+')';
+                        const start=stern-3+u*30,edge=y+side*(4+u*8);
+                        ctx.beginPath();ctx.moveTo(start,edge);
+                        ctx.quadraticCurveTo(start+2,edge+side*(.4+Math.sin(k+t)*.36),start+4,edge+side*.9);ctx.stroke();
+                    }
                 }
                 renderer.drawShip(ctx,{id:ship.id,x,y:ship.y},ship,false,[],t);
             }

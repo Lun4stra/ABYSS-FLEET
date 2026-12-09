@@ -1,6 +1,6 @@
 [package]
 name = "abyss-fleet"
-version = "0.7.3"
+version = "0.7.4"
 description = "ABYSS FLEET - multiplayer naval command"
 authors = ["ABYSS FLEET contributors"]
 edition = "2021"

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-art = root / 'artifacts' / 'v073'
+art = root / 'artifacts' / 'v074'
 art.mkdir(parents=True, exist_ok=True)
 errors=[]
 with sync_playwright() as pw:
@@ -42,8 +42,8 @@ with sync_playwright() as pw:
         for i,page in enumerate(pages):
             page.evaluate("([i,n])=>roster(i,n)",[i*2,count])
             for mode in ('2d','3d'):
-                assert page.evaluate("""mode=>{s.setViewMode(mode);s.draw(0);const mid=s.toView(s.teamLayout.mid,0).x;
-                    return s.boards.every(b=> b.allied ? s.toView(b.x+320,b.y+320).x<mid : s.toView(b.x,b.y).x>mid);
+                assert page.evaluate("""mode=>{s.setViewMode(mode);s.draw(0);const q=s.teamWorldPoint(s.teamLayout.mid,0),mid=s.toView(q.x,q.y).x;
+                    return s.boards.every(b=>[[0,0],[0,320],[320,0],[320,320]].every(([x,y])=>b.allied?s.toView(b.x+x,b.y+y).x<mid:s.toView(b.x+x,b.y+y).x>mid));
                 }""",mode)
     for page in pages: page.evaluate("()=>roster(0,4)")
     pages[0].evaluate("()=>{s.setViewMode('2d');s.zoom(1.7);s.pan(-42,73)}")
@@ -58,6 +58,14 @@ with sync_playwright() as pw:
         return anchor && Math.abs(anchor.e-s.dpr*p.x)<.001 && Math.abs(anchor.f-s.dpr*p.y)<.001;
     }""",position)
     pages[1].evaluate("()=>{s.fit();s.draw(0)}")
+    assert pages[1].evaluate("""()=>{const c=document.createElement('canvas');c.width=320;c.height=200;
+        const ctx=c.getContext('2d');FleetOcean.draw(ctx,320,200,0,false,s.camera,s.viewMatrix());
+        const a=ctx.getImageData(0,0,320,200).data;FleetOcean.draw(ctx,320,200,1,false,s.camera,s.viewMatrix());
+        const b=ctx.getImageData(0,0,320,200).data;
+        const plate=s.boardSprite(true).getContext('2d').getImageData(88,88,1,1).data;
+        let delta=0,peak=0;for(let i=0;i<b.length;i+=4){delta+=Math.abs(a[i+1]-b[i+1]);peak=Math.max(peak,b[i+1]);}
+        return delta>320*200 && peak<110 && plate[3]<80;
+    }""")
     pages[1].screenshot(path=str(art/'teams.png'))
     print('PASS menu, volume rendering, 2v2, 3v2, 4v4, and cursor between independent cameras')
     assert not errors,errors

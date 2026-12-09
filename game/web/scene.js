@@ -66,7 +66,6 @@
             this.viewMode='2d'; this.routePoints = []; this.routeIndex = 0; this.multiTargets = [];
             this.teamIntents = [];
             this.remotePointers = new Map();
-            this.makeWater();
             this.makeSprites();
             this.registerDecoyModel();
             this.bind();
@@ -76,11 +75,6 @@
             this.tick = this.tick.bind(this);
             this.raf = requestAnimationFrame(this.tick);
         }
-        makeWater() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#153341'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 1100; i++) {
-            const a = hash(i + 1), b = hash(i + 70);
-            x.fillStyle = i % 2 ? 'rgba(130,178,188,.025)' : 'rgba(0,7,17,.035)';
-            x.fillRect(a * 256, b * 256, hash(i + 800) * 18 + 1, 1);
-        } this.water = c; }
         resize() { const r = this.canvas.getBoundingClientRect(), had = this.viewport.width > 1, changed = Math.abs(r.width - this.viewport.width) > .5 || Math.abs(r.height - this.viewport.height) > .5; this.viewport = { x: r.x, y: r.y, width: r.width, height: r.height }; const dpr = Math.min(devicePixelRatio || 1, 2); this.canvas.width = Math.round(r.width * dpr); this.canvas.height = Math.round(r.height * dpr); this.dpr = dpr; if (changed && this.state)
             this.reflow();
         else
@@ -211,13 +205,16 @@
                     const count=Math.max(...sides.map(side=>side.length));
                     const cols=count<=3 ? 1 : Math.ceil(Math.sqrt(count/2));
                     const rows=Math.ceil(count/cols),unit=Math.min(3,1/fitting(cols*2,rows));
-                    const dx=SIZE+gapX*unit,dy=SIZE+gapY*unit,aisle=90*unit;
-                    const group=SIZE+(cols-1)*dx,margin=left*unit,firstY=124*unit;
+                    const tilt=this.viewMode==='3d', footprint=tilt?SIZE*(Math.cos(.22)+Math.sin(.22)):SIZE;
+                    const dx=footprint+gapX*unit,dy=footprint+gapY*unit*(tilt?1.13:1),aisle=90*unit;
+                    const group=footprint+(cols-1)*dx,margin=left*unit,firstY=124*unit;
                     sides.forEach((side,k)=>side.forEach((p,i)=>{
-                        this.boards.push(board(p,margin+k*(group+aisle)+(i%cols)*dx,firstY+Math.floor(i/cols)*dy));
+                        const x=margin+k*(group+aisle)+(i%cols)*dx+footprint/2,y=firstY+Math.floor(i/cols)*dy+footprint/2;
+                        const center=this.teamWorldPoint(x,y);
+                        this.boards.push(board(p,center.x-SIZE/2,center.y-SIZE/2));
                     }));
-                    this.world={width:2*(margin+group)+aisle,height:firstY+(rows-1)*dy+SIZE+bottom*unit};
-                    this.teamLayout={mid:this.world.width/2,headY:22*unit,
+                    this.world={width:2*(margin+group)+aisle,height:firstY+(rows-1)*dy+footprint+bottom*unit};
+                    this.teamLayout={leftId,mid:this.world.width/2,headY:22*unit,
                         centers:[margin+group/2,margin+1.5*group+aisle],
                         labels:own?.team_id!=null ? ['СОЮЗНИКИ','ПРОТИВНИКИ'] : [leftId,rightId].map(id=>'КОМАНДА '+id)};
                     return;
@@ -244,18 +241,23 @@
                 this.world = { width: cols * SIZE + (left + right + (cols - 1) * gapX) * unit, height: rows * SIZE + (top + bottom + (rows - 1) * gapY) * unit };
             }
         }
+        teamWorldPoint(x,y){
+            if(this.viewMode!=='3d')return {x,y};
+            const c=Math.cos(.22),s=Math.sin(.22);
+            return {x:c*x-s*y,y:s*x+c*y};
+        }
         viewMatrix() { if(this.viewMode!=='3d')return {a:1,b:0,c:0,d:1};
-            const yaw=this.harbor ? -.28 : this.teamLayout ? 0 : -.43, elevation=this.harbor ? .31 : .67;
+            const yaw=this.harbor ? -.28 : this.teamLayout ? -.22 : -.43, elevation=this.harbor ? .31 : this.teamLayout ? .85 : .67;
             return {a:Math.cos(yaw), b:Math.sin(yaw)*Math.sin(elevation), c:-Math.sin(yaw), d:Math.cos(yaw)*Math.sin(elevation)}; }
         toView(x,y) { const m=this.viewMatrix();return {x:this.camera.x+(m.a*x+m.c*y)*this.camera.scale,y:this.camera.y+(m.b*x+m.d*y)*this.camera.scale}; }
         toWorld(clientX,clientY){
             const r=this.canvas.getBoundingClientRect(),sx=(clientX-r.left-this.camera.x)/this.camera.scale,sy=(clientY-r.top-this.camera.y)/this.camera.scale,m=this.viewMatrix(),det=m.a*m.d-m.b*m.c;
             return {x:(m.d*sx-m.c*sy)/det,y:(-m.b*sx+m.a*sy)/det};
         }
-        setViewMode(mode){ if(mode!=='2d'&&mode!=='3d')return;this.viewMode=mode;this.fit(); }
+        setViewMode(mode){ if(mode!=='2d'&&mode!=='3d')return;if(this.viewMode===mode)return;this.viewMode=mode;if(this.state)this.reflow();else this.fit(); }
         fit(){
             if(!this.world)return;
-            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix(),corners=[[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]].map(([x,y])=>({x:m.a*x+m.c*y,y:m.b*x+m.d*y}));
+            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix(),corners=[[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]].map(([x,y])=>{const p=this.teamLayout?this.teamWorldPoint(x,y):{x,y};return {x:m.a*p.x+m.c*p.y,y:m.b*p.x+m.d*p.y};});
             const minx=Math.min(...corners.map(p=>p.x)),maxx=Math.max(...corners.map(p=>p.x)),miny=Math.min(...corners.map(p=>p.y)),maxy=Math.max(...corners.map(p=>p.y));
             const scale=Math.min(w/Math.max(1,maxx-minx),h/Math.max(1,maxy-miny))*.97;
             this.camera={x:(w-(maxx-minx)*scale)/2-minx*scale,y:(h-(maxy-miny)*scale)/2-miny*scale,scale};this.cb.onCamera?.();
@@ -870,7 +872,7 @@
                 continue;
             this.drawBoard(c, b, time);
             if(this.teamLayout){
-                const friendly=b.x<this.teamLayout.mid;
+                const friendly=b.player.team_id===this.teamLayout.leftId;
                 c.strokeStyle=friendly?'rgba(106,202,247,.8)':'rgba(236,140,124,.8)';
                 c.lineWidth=2/this.camera.scale;c.strokeRect(b.x-6,b.y-6,SIZE+12,SIZE+12);
             }
@@ -878,16 +880,18 @@
             this.drawFire(c, f.x, f.y, time, f.seed, f.intensity); this.drawEffects(c, time); this.drawBlasts(c); this.drawParticles(c); this.drawTeamIntents(c, time); this.drawRoutePoints(c); c.restore(); this.drawScreenAllyPointers(c); this.drawVignette(c, w, h); }
         drawTeamSides(c){
             const layout=this.teamLayout,scale=this.camera.scale;
-            line(c,layout.mid,layout.headY,layout.mid,this.world.height-16,'rgba(197,218,220,.49)',1.5/scale);
+            const top=this.teamWorldPoint(layout.mid,layout.headY),bottom=this.teamWorldPoint(layout.mid,this.world.height-16);
+            line(c,top.x,top.y,bottom.x,bottom.y,'rgba(197,218,220,.49)',1.5/scale);
             layout.centers.forEach((x,i)=>{
-                const p=this.toView(x,layout.headY);
+                const head=this.teamWorldPoint(x,layout.headY),p=this.toView(head.x,head.y);
                 c.save();c.setTransform(this.dpr,0,0,this.dpr,this.dpr*p.x,this.dpr*p.y);
                 c.font='600 14px Interface,sans-serif';c.textAlign='center';c.textBaseline='top';
                 c.fillStyle=i?'#ffb29f':'#9ddfff';c.fillText(layout.labels[i],0,0);c.restore();
             });
         }
         drawBackdrop(c, w, h, time) {
-            window.FleetOcean.draw(c,w,h,this.reduced ? 0 : time,Boolean(this.harbor));
+            if(!window.FleetOcean){c.fillStyle="#0d202d";c.fillRect(0,0,w,h);return;}
+            window.FleetOcean.draw(c,w,h,this.reduced ? 0 : time,Boolean(this.harbor),this.camera,this.camera?this.viewMatrix():null);
         }
         boardSprite(own) {
             if (!this.boardCache)
@@ -895,27 +899,13 @@
             const key = own ? 'own' : 'enemy';
             if (this.boardCache[key])
                 return this.boardCache[key];
-            if (!this.water)
-                this.makeWater();
             const canvas = document.createElement('canvas');
             canvas.width = canvas.height = 768;
             const c = canvas.getContext('2d');
             c.scale(2, 2);
             const x = 32, y = 32;
-            c.shadowColor = 'rgba(0,0,0,.4)';
-            c.shadowBlur = 24;
-            c.shadowOffsetY = 9;
-            c.fillStyle = '#10242e';
-            c.fillRect(x - 9, y - 9, SIZE + 18, SIZE + 18);
-            c.shadowBlur = 0;
-            c.shadowOffsetY = 0;
-            c.fillStyle = c.createPattern(this.water, 'repeat');
-            c.fillRect(x, y, SIZE, SIZE);
-            const shade = c.createLinearGradient(x, y, x + SIZE, y + SIZE);
-            shade.addColorStop(0, own ? 'rgba(62,115,128,.15)' : 'rgba(36,80,96,.1)');
-            shade.addColorStop(1, 'rgba(0,7,18,.23)');
-            c.fillStyle = shade;
-            c.fillRect(x, y, SIZE, SIZE);
+            c.fillStyle=own ? 'rgba(58,115,132,.12)' : 'rgba(41,76,92,.10)';
+            c.fillRect(x,y,SIZE,SIZE);
             c.lineWidth = .8;
             c.strokeStyle = own ? 'rgba(178,223,227,.67)' : 'rgba(164,211,219,.63)';
             c.beginPath();
@@ -938,27 +928,21 @@
                 return;
             const x = b.x, y = b.y, own = b.own, focused = this.focusId === b.id, turn = this.isCurrentTurn(b), alive = p.alive, cells = this.visualCells(b), reveal = this.revealEnabled && this.state.phase === 'finished' && this.state.reveal_all === true;
             c.save();
-            c.drawImage(this.boardSprite(own || b.allied), x - 32, y - 32, 384, 384);
-            c.save();
-            c.beginPath();
-            c.rect(x, y, SIZE, SIZE);
-            c.clip();
-            c.lineWidth = .65;
-            c.strokeStyle = 'rgba(136,181,190,.07)';
-            for (let i = 0; i < 10; i++) {
-                c.beginPath();
-                const yy = y + i * 39 + Math.sin(time * .25 + i) * 3;
-                for (let xx = -10; xx <= SIZE + 10; xx += 10) {
-                    const py = yy + Math.sin(xx * .027 + time * .22 + i * 1.8) * 5;
-                    xx === -10 ? c.moveTo(x + xx, py) : c.lineTo(x + xx, py);
+            if(this.viewMode==='3d'){
+                c.fillStyle=b.allied?'rgba(58,115,132,.12)':'rgba(41,76,92,.10)';
+                c.fillRect(x,y,SIZE,SIZE);
+                c.beginPath();c.strokeStyle='rgba(163,199,210,.48)';
+                c.lineWidth=clamp(.8/this.camera.scale,.55,2.4);
+                for(let i=1;i<10;i++){
+                    c.moveTo(x+i*CELL,y);c.lineTo(x+i*CELL,y+SIZE);
+                    c.moveTo(x,y+i*CELL);c.lineTo(x+SIZE,y+i*CELL);
                 }
                 c.stroke();
-            }
-            c.restore();
+            }else c.drawImage(this.boardSprite(own || b.allied),x-32,y-32,384,384);
             c.strokeStyle = focused ? '#c5ac72' : own ? '#698c91' : '#416170';
             c.lineWidth = focused ? 1.6 : 1;
             c.strokeRect(x - .5, y - .5, SIZE + 1, SIZE + 1);
-            if (turn) {
+            if (turn && !this.teamLayout) {
                 c.save();
                 c.strokeStyle = '#7ed6dc';
                 c.lineWidth = 2.2;
@@ -1092,7 +1076,39 @@
             }
             c.restore();
         }
+        drawProjectedLabels(c,b,turn){
+            const project=(x,y)=>this.toView(b.x+x,b.y+y);
+            const corners=[project(0,0),project(SIZE,0),project(0,SIZE),project(SIZE,SIZE)];
+            const left=Math.min(...corners.map(p=>p.x)),right=Math.max(...corners.map(p=>p.x));
+            const top=Math.min(...corners.map(p=>p.y)),bottom=Math.max(...corners.map(p=>p.y));
+            const width=right-left,player=b.player,zoom=this.camera.scale;
+            c.save();c.setTransform(this.dpr,0,0,this.dpr,0,0);
+            c.textBaseline='middle';c.font='11px Interface,sans-serif';c.textAlign='center';
+            c.fillStyle='#a8c0c9';
+            const step=Math.max(1,Math.ceil(15/(CELL*zoom*.73)));
+            for(let i=0;i<10;i+=step){
+                const x=project((i+.5)*CELL,0),y=project(0,(i+.5)*CELL);
+                c.fillText('ABCDEFGHIJ'[i],x.x,x.y-10);
+                c.fillText(String(i+1),y.x-12,y.y);
+            }
+            const status=!player.alive?'Выбыл':turn?(this.state.pending_action?'Атакует':player.planned?'Готов':'Выбирает'):b.own?'Ваш флот':'';
+            c.font='12px Interface,sans-serif';
+            const tagWidth=c.measureText(status).width;
+            c.fillStyle='#c0d0d5';c.textAlign='right';c.fillText(status,right,top-29);
+            c.textAlign='left';c.font='600 15px Interface,sans-serif';c.fillStyle='#e2ebec';
+            c.fillText(this.truncateLabel(c,player.name,width-tagWidth-9),left,top-29);
+            c.font='12px Interface,sans-serif';c.fillStyle='#9cb6bf';
+            const fleet=player.remaining_ships==null?'':('Корабли  '+player.remaining_ships);
+            const details=[fleet,b.allied && player.jammer_active?'Помеха':''].filter(Boolean).join('   ·   ');
+            c.fillText(this.truncateLabel(c,details,width*.68),left,bottom+15);
+            const connection=this.connectionBadge(player);
+            if(connection.label!=='...'){
+                c.textAlign='right';c.fillStyle=connection.color;c.fillText(connection.label,right,bottom+15);
+            }
+            c.restore();
+        }
         drawBoardLabels(c, b, turn) {
+            if(this.viewMode==='3d'){this.drawProjectedLabels(c,b,turn);return;}
             const p = b.player, scale = this.camera.scale, unit = 1 / scale, size = SIZE * scale, zoom = Math.max(1, scale), alive = p.alive;
             const nameFont = 18 * zoom, detailFont = 13 * zoom, axisFont = 13 * zoom, index = this.state.players.findIndex(v => v.id === b.id) + 1;
             const fullRole = turn ? (this.state.format === 'teams' ? (this.state.pending_action ? 'АТАКУЕТ' : p.planned ? 'ГОТОВ' : 'ВЫБИРАЕТ') : 'ХОДИТ') : b.own ? 'ВАШ ФЛОТ' : b.allied ? 'СОЮЗНИК' : !alive ? 'ПОТОПЛЕН' : 'ФЛОТ ' + String(index).padStart(2, '0');
@@ -1605,6 +1621,11 @@
             c.translate(cx + motion.sway, cy + motion.heave);
             if (this.viewMode === '3d') {
                 const m=this.viewMatrix(), det=m.a*m.d-m.b*m.c;
+                c.save();
+                if(horizontal)c.rotate(-Math.PI/2);
+                c.fillStyle='rgba(2,12,22,.33)';c.beginPath();
+                c.ellipse(1.4,CELL*len/2-13,Math.min(13,5+len*2.1),CELL*len*.49,0,0,TAU);c.fill();
+                c.restore();
                 c.translate(horizontal ? -12 : 0, horizontal ? 0 : -12);
                 c.transform(m.d/det,-m.b/det,-m.c/det,m.a/det,0,0);
                 c.rotate(motion.roll);
