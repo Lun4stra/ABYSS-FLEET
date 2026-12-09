@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "abyss-core"
-version = "0.7.4"
+version = "0.7.5"
 dependencies = [
  "rand 0.8.8",
  "serde",
@@ -12,7 +12,7 @@ dependencies = [
 
 [[package]]
 name = "abyss-fleet"
-version = "0.7.4"
+version = "0.7.5"
 dependencies = [
  "abyss-server",
  "axum",
@@ -26,7 +26,7 @@ dependencies = [
 
 [[package]]
 name = "abyss-server"
-version = "0.7.4"
+version = "0.7.5"
 dependencies = [
  "abyss-core",
  "axum",

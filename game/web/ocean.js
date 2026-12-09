@@ -26,21 +26,17 @@ vec3 sea(vec2 p,float detail){
     vec2 q=p+.68*bend+vec2(1.7,-1.3)*drift;
     float swell=sin(dot(q,vec2(.65,1.43))-.52*t);
     float crossed=sin(dot(q,vec2(-.83,1.12))-.37*t);
-    float shortWave=sin(dot(q,vec2(1.33,4.7))+.8*swell-.87*t);
-    float ripple=sin(dot(q,vec2(-3.2,12.6))+.8*crossed-1.42*t);
-    float crest=smoothstep(.70,1.0,shortWave)*smoothstep(-.4,.85,swell+.27*crossed);
-    float gust=grain(vec2(q.x*1.6,q.y*3.1)+vec2(.12*t,-.19*t));
-    float flecks=smoothstep(.46,1.,ripple)*smoothstep(.42,.88,gust)*detail;
-    crest*=.22+.78*gust;
-    vec3 deep=vec3(.025,.069,.104), face=vec3(.072,.162,.204);
-    return mix(deep,face,clamp(.43+.25*swell+.17*crossed,0.,1.))
-           +vec3(.031,.054,.064)*crest*detail+vec3(.036,.054,.070)*flecks;
+    float face=.5+.3*swell+.2*crossed;
+    float rim=smoothstep(.72,.99,face)*drift*detail;
+    return mix(vec3(.026,.058,.084),vec3(.043,.091,.119),face)
+           +vec3(.009,.014,.017)*rim;
+
 }
 void main() {
     vec2 uv=gl_FragCoord.xy/size;
     if(harbor<.5){
         vec2 screen=vec2(uv.x,1.-uv.y)*span;
-        vec2 p=inverseView*(screen-origin)*.053;
+        vec2 p=inverseView*(screen-origin)*.021;
         gl_FragColor=vec4(sea(p,1.),1.);
         return;
     }
@@ -54,7 +50,7 @@ void main() {
         color=mix(color,vec3(.67,.75,.80),1.-smoothstep(.011,.013,distanceToMoon));
     }else{
         float d=1./max(gap,.014);
-        vec2 p=vec2((uv.x-.5)*size.x/size.y,1.)*d*7.;
+        vec2 p=vec2((uv.x-.5)*size.x/size.y,1.)*d*4.;
         float detail=1.-smoothstep(8.,32.,d);
         color=sea(p,detail);
         float lane=exp(-abs(uv.x-.91)*10.);
@@ -101,12 +97,12 @@ void main() {
             }else{
                 const horizon=harbor?height*.28:0, g=ctx.createLinearGradient(0,0,0,height);
                 g.addColorStop(0,'#101f33');if(harbor)g.addColorStop(.28,'#203447');g.addColorStop(1,'#0b202e');
-                ctx.fillStyle=g;ctx.fillRect(0,0,width,height);ctx.strokeStyle='rgba(121,167,186,.14)';
+                ctx.fillStyle=g;ctx.fillRect(0,0,width,height);ctx.strokeStyle='rgba(92,132,153,.065)';
                 if(harbor){
                     ctx.fillStyle='#8499aa';ctx.beginPath();ctx.arc(width*.91,height*.153,height*.012,0,Math.PI*2);ctx.fill();
                 }
-                for(let row=1;row<=46;row++){
-                    const d=row/46,y=horizon+(harbor?d*d:d)*(height-horizon);
+                for(let row=1;row<=22;row++){
+                    const d=row/22,y=horizon+(harbor?d*d:d)*(height-horizon);
                     ctx.beginPath();
                     for(let x=0;x<=width+12;x+=12){const yy=y+d*(Math.sin(x*.024+row+t)*2+Math.cos(x*.054+t*.6+row));if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}
                     ctx.stroke();

@@ -263,8 +263,8 @@ window.NavalModels3D={
   const viewKey=key+':view:'+Number(horizontal)+':'+Number(harbor)+':'+Number(teamView);
   if(!source.projections)source.projections=new Map();
   if(!source.projections.has(viewKey)){
-   const yaw=(harbor ? -.28 : teamView ? -.22 : -.43)+(horizontal?-Math.PI/2:0);
-   const pitch=harbor ? .31 : teamView ? .85 : .67, right=[Math.cos(yaw),-Math.sin(yaw),0];
+   const yaw=(harbor ? -.28 : teamView ? 0 : -.43)+(horizontal?-Math.PI/2:0);
+   const pitch=harbor ? .31 : teamView ? 1.02 : .67, right=[Math.cos(yaw),-Math.sin(yaw),0];
    const down=[Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),-Math.cos(pitch)];
    const eye=cross(right,down), v=source.mesh.vertices;
    let left=Infinity,top=Infinity,lastX=-Infinity,lastY=-Infinity;

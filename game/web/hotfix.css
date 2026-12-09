@@ -214,3 +214,5 @@
 .menu-console details>summary:focus-visible {outline:2px solid #78dec9}
 .menu-console .menu-more {border-top:1px solid #416069;margin-top:12px}
 @media(max-width:680px){.menu-screen .menu-console{left:16px;width:55vw;max-width:55vw}.menu-screen .main-brand{left:67%}}
+
+.team-battle .visual-action-label:empty::after{content:none}

@@ -34,6 +34,24 @@ jobs:
           cp deploy/update-abyss.sh package/
           tar -czf ABYSS-FLEET-Server-Linux-x64.tar.gz -C package abyss-server update-abyss.sh
           sha256sum ABYSS-FLEET-Server-Linux-x64.tar.gz > ABYSS-FLEET-Server-Linux-x64.tar.gz.sha256
+      - name: Start the packaged server on Ubuntu 26.04 x64
+        run: |
+          docker run --rm -i -v "$PWD/package:/release:ro" ubuntu:26.04 bash -se <<'SMOKE'
+          BIND_ADDR=127.0.0.1:8787 RATING_FILE=/tmp/ratings.json /release/abyss-server &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            kill -0 "$server"
+            if (exec 3<>/dev/tcp/127.0.0.1/8787
+                printf 'GET /api/health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+                cat <&3) 2>/dev/null | grep -q '"ok":true'; then
+              echo "Ubuntu 26.04 health check passed"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+          SMOKE
       - uses: actions/upload-artifact@v4
         with:
           name: ABYSS-FLEET-Server-Linux-x64

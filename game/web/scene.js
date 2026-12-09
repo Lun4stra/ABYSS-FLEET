@@ -204,18 +204,27 @@
                     const sides=[leftId,rightId].map(id=>state.players.filter(p=>p.team_id===id));
                     const count=Math.max(...sides.map(side=>side.length));
                     const cols=count<=3 ? 1 : Math.ceil(Math.sqrt(count/2));
-                    const rows=Math.ceil(count/cols),unit=Math.min(3,1/fitting(cols*2,rows));
-                    const tilt=this.viewMode==='3d', footprint=tilt?SIZE*(Math.cos(.22)+Math.sin(.22)):SIZE;
-                    const dx=footprint+gapX*unit,dy=footprint+gapY*unit*(tilt?1.13:1),aisle=90*unit;
-                    const group=footprint+(cols-1)*dx,margin=left*unit,firstY=124*unit;
+                    const rows=Math.ceil(count/cols), pitch=this.viewMode==='3d'?Math.sin(1.02):1;
+                    const firstY=72,footer=24,rowSpace=66,colSpace=42;
+                    const halfWidth=width/2;
+                    const zoom=Math.max(.06,Math.min(
+                        (halfWidth-58-(cols-1)*colSpace)/(cols*SIZE),
+                        (height-firstY-footer-(rows-1)*rowSpace)/(rows*SIZE*pitch),2.4));
+                    const fieldWidth=SIZE*zoom,fieldHeight=fieldWidth*pitch;
+                    const groupWidth=cols*fieldWidth+(cols-1)*colSpace;
+                    const half=Math.max(halfWidth,groupWidth+58);
+                    const separation=Math.min(half,groupWidth+Math.max(58,fieldWidth*.78));
+                    const teamCenters=[half-separation/2,half+separation/2];
+                    const mapHeight=Math.max(height,firstY+rows*fieldHeight+(rows-1)*rowSpace+footer);
+                    const firstTop=firstY+(mapHeight-firstY-footer-rows*fieldHeight-(rows-1)*rowSpace)/2;
                     sides.forEach((side,k)=>side.forEach((p,i)=>{
-                        const x=margin+k*(group+aisle)+(i%cols)*dx+footprint/2,y=firstY+Math.floor(i/cols)*dy+footprint/2;
-                        const center=this.teamWorldPoint(x,y);
-                        this.boards.push(board(p,center.x-SIZE/2,center.y-SIZE/2));
+                        const x=teamCenters[k]-groupWidth/2+(i%cols)*(fieldWidth+colSpace);
+                        const y=firstTop+Math.floor(i/cols)*(fieldHeight+rowSpace);
+                        this.boards.push(board(p,x/zoom,y/(zoom*pitch)));
                     }));
-                    this.world={width:2*(margin+group)+aisle,height:firstY+(rows-1)*dy+footprint+bottom*unit};
-                    this.teamLayout={leftId,mid:this.world.width/2,headY:22*unit,
-                        centers:[margin+group/2,margin+1.5*group+aisle],
+                    this.world={width:2*half/zoom,height:mapHeight/(zoom*pitch)};
+                    this.teamLayout={leftId,mid:half/zoom,headY:8/(zoom*pitch),
+                        centers:teamCenters.map(center=>center/zoom),
                         labels:own?.team_id!=null ? ['СОЮЗНИКИ','ПРОТИВНИКИ'] : [leftId,rightId].map(id=>'КОМАНДА '+id)};
                     return;
                 }
@@ -241,13 +250,8 @@
                 this.world = { width: cols * SIZE + (left + right + (cols - 1) * gapX) * unit, height: rows * SIZE + (top + bottom + (rows - 1) * gapY) * unit };
             }
         }
-        teamWorldPoint(x,y){
-            if(this.viewMode!=='3d')return {x,y};
-            const c=Math.cos(.22),s=Math.sin(.22);
-            return {x:c*x-s*y,y:s*x+c*y};
-        }
         viewMatrix() { if(this.viewMode!=='3d')return {a:1,b:0,c:0,d:1};
-            const yaw=this.harbor ? -.28 : this.teamLayout ? -.22 : -.43, elevation=this.harbor ? .31 : this.teamLayout ? .85 : .67;
+            const yaw=this.harbor ? -.28 : this.teamLayout ? 0 : -.43, elevation=this.harbor ? .31 : this.teamLayout ? 1.02 : .67;
             return {a:Math.cos(yaw), b:Math.sin(yaw)*Math.sin(elevation), c:-Math.sin(yaw), d:Math.cos(yaw)*Math.sin(elevation)}; }
         toView(x,y) { const m=this.viewMatrix();return {x:this.camera.x+(m.a*x+m.c*y)*this.camera.scale,y:this.camera.y+(m.b*x+m.d*y)*this.camera.scale}; }
         toWorld(clientX,clientY){
@@ -257,7 +261,7 @@
         setViewMode(mode){ if(mode!=='2d'&&mode!=='3d')return;if(this.viewMode===mode)return;this.viewMode=mode;if(this.state)this.reflow();else this.fit(); }
         fit(){
             if(!this.world)return;
-            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix(),corners=[[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]].map(([x,y])=>{const p=this.teamLayout?this.teamWorldPoint(x,y):{x,y};return {x:m.a*p.x+m.c*p.y,y:m.b*p.x+m.d*p.y};});
+            const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix(),corners=[[0,0],[this.world.width,0],[0,this.world.height],[this.world.width,this.world.height]].map(([x,y])=>({x:m.a*x+m.c*y,y:m.b*x+m.d*y}));
             const minx=Math.min(...corners.map(p=>p.x)),maxx=Math.max(...corners.map(p=>p.x)),miny=Math.min(...corners.map(p=>p.y)),maxy=Math.max(...corners.map(p=>p.y));
             const scale=Math.min(w/Math.max(1,maxx-minx),h/Math.max(1,maxy-miny))*.97;
             this.camera={x:(w-(maxx-minx)*scale)/2-minx*scale,y:(h-(maxy-miny)*scale)/2-miny*scale,scale};this.cb.onCamera?.();
@@ -874,16 +878,15 @@
             if(this.teamLayout){
                 const friendly=b.player.team_id===this.teamLayout.leftId;
                 c.strokeStyle=friendly?'rgba(106,202,247,.8)':'rgba(236,140,124,.8)';
-                c.lineWidth=2/this.camera.scale;c.strokeRect(b.x-6,b.y-6,SIZE+12,SIZE+12);
+                c.lineWidth=1.5/this.camera.scale;c.strokeRect(b.x,b.y,SIZE,SIZE);
             }
         } for (const f of this.frameFires)
             this.drawFire(c, f.x, f.y, time, f.seed, f.intensity); this.drawEffects(c, time); this.drawBlasts(c); this.drawParticles(c); this.drawTeamIntents(c, time); this.drawRoutePoints(c); c.restore(); this.drawScreenAllyPointers(c); this.drawVignette(c, w, h); }
         drawTeamSides(c){
             const layout=this.teamLayout,scale=this.camera.scale;
-            const top=this.teamWorldPoint(layout.mid,layout.headY),bottom=this.teamWorldPoint(layout.mid,this.world.height-16);
-            line(c,top.x,top.y,bottom.x,bottom.y,'rgba(197,218,220,.49)',1.5/scale);
+            line(c,layout.mid,layout.headY,layout.mid,this.world.height-16,'rgba(197,218,220,.49)',1.5/scale);
             layout.centers.forEach((x,i)=>{
-                const head=this.teamWorldPoint(x,layout.headY),p=this.toView(head.x,head.y);
+                const p=this.toView(x,layout.headY);
                 c.save();c.setTransform(this.dpr,0,0,this.dpr,this.dpr*p.x,this.dpr*p.y);
                 c.font='600 14px Interface,sans-serif';c.textAlign='center';c.textBaseline='top';
                 c.fillStyle=i?'#ffb29f':'#9ddfff';c.fillText(layout.labels[i],0,0);c.restore();
@@ -941,7 +944,7 @@
             }else c.drawImage(this.boardSprite(own || b.allied),x-32,y-32,384,384);
             c.strokeStyle = focused ? '#c5ac72' : own ? '#698c91' : '#416170';
             c.lineWidth = focused ? 1.6 : 1;
-            c.strokeRect(x - .5, y - .5, SIZE + 1, SIZE + 1);
+            if(!this.teamLayout)c.strokeRect(x - .5, y - .5, SIZE + 1, SIZE + 1);
             if (turn && !this.teamLayout) {
                 c.save();
                 c.strokeStyle = '#7ed6dc';
@@ -1108,7 +1111,7 @@
             c.restore();
         }
         drawBoardLabels(c, b, turn) {
-            if(this.viewMode==='3d'){this.drawProjectedLabels(c,b,turn);return;}
+            if(this.teamLayout || this.viewMode==='3d'){this.drawProjectedLabels(c,b,turn);return;}
             const p = b.player, scale = this.camera.scale, unit = 1 / scale, size = SIZE * scale, zoom = Math.max(1, scale), alive = p.alive;
             const nameFont = 18 * zoom, detailFont = 13 * zoom, axisFont = 13 * zoom, index = this.state.players.findIndex(v => v.id === b.id) + 1;
             const fullRole = turn ? (this.state.format === 'teams' ? (this.state.pending_action ? 'АТАКУЕТ' : p.planned ? 'ГОТОВ' : 'ВЫБИРАЕТ') : 'ХОДИТ') : b.own ? 'ВАШ ФЛОТ' : b.allied ? 'СОЮЗНИК' : !alive ? 'ПОТОПЛЕН' : 'ФЛОТ ' + String(index).padStart(2, '0');
