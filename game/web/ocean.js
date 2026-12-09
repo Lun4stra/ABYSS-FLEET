@@ -27,10 +27,21 @@ vec3 sea(vec2 p,float detail){
     float swell=sin(dot(q,vec2(.65,1.43))-.52*t);
     float crossed=sin(dot(q,vec2(-.83,1.12))-.37*t);
     float face=.5+.3*swell+.2*crossed;
-    float rim=smoothstep(.72,.99,face)*drift*detail;
-    return mix(vec3(.026,.058,.084),vec3(.043,.091,.119),face)
-           +vec3(.009,.014,.017)*rim;
-
+    // A passing wave train carries a few short crest segments. The width is
+    // measured in rendered pixels, so zooming does not turn them into bands.
+    float phase=dot(q,vec2(1.38,4.12))+.84*swell+.4*crossed-.78*t;
+    float ridge=sin(phase);
+    float px=.04;
+#ifdef WAVE_DERIVATIVES
+    px=max(.012,fwidth(ridge));
+#endif
+    float line=1.-smoothstep(.38*px,1.8*px+.035,abs(ridge-.24));
+    float packet=smoothstep(.35,.76,grain(q*vec2(.73,1.63)-vec2(.031,.085)*t));
+    float exposed=smoothstep(-.32,.82,swell+.43*crossed);
+    float crest=line*packet*exposed*detail*(1.-smoothstep(.48,1.2,px));
+    float lee=smoothstep(-.8,-.25,ridge)*(1.-smoothstep(-.24,.0,ridge))*packet*detail;
+    vec3 body=mix(vec3(.026,.058,.084),vec3(.049,.10,.135),face);
+    return body+vec3(.072,.095,.105)*crest-vec3(.009,.014,.017)*lee;
 }
 void main() {
     vec2 uv=gl_FragCoord.xy/size;
@@ -60,10 +71,12 @@ void main() {
     gl_FragColor=vec4(color,1.);
 }`;
     function init() {
-        gl=surface.getContext('webgl',{alpha:false,antialias:false,depth:false});
+        gl=surface.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
         if(!gl)return;
+        const derivatives=gl.getExtension('OES_standard_derivatives');
+        const waterShader=(derivatives?'#extension GL_OES_standard_derivatives : enable\n#define WAVE_DERIVATIVES\n':'')+fragment;
         program=gl.createProgram();
-        for(const [type,src] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fragment]]){
+        for(const [type,src] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,waterShader]]){
             const shader=gl.createShader(type);
             gl.shaderSource(shader,src);gl.compileShader(shader);
             gl.attachShader(program,shader);
@@ -78,22 +91,24 @@ void main() {
         gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
         locations=['size','time','harbor','origin','span','inverseView'].map(key=>gl.getUniformLocation(program,key));
     }
-    // A retained 2D copy also survives browsers discarding the GL drawing buffer.
+    // Retain the ocean between animation ticks; the 2D surface is the fallback.
     const frame=document.createElement('canvas'), ctx=frame.getContext('2d');
     return { draw(c,w,h,t,harbor=false,camera=null,m=null) {
         if(gl===undefined)init();
-        const width=Math.max(1,Math.min(880,Math.round(w*.65))),height=Math.max(1,Math.round(width*h/w));
-        if(frame.width!==width||frame.height!==height||Math.abs(t-last)>.055||harbor!==lastHarbor||camera && (camera.x!==this.x||camera.y!==this.y||camera.scale!==this.scale||m.a!==this.axis||m.d!==this.vertical)){
+        const ratio=Math.min(window.devicePixelRatio||1,2560/w,1600/h);
+        const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));
+        const gpu=gl && !gl.isContextLost(),output=gpu?surface:frame;
+        if(output.width!==width||output.height!==height||Math.abs(t-last)>1/30||harbor!==lastHarbor||camera && (camera.x!==this.x||camera.y!==this.y||camera.scale!==this.scale||m.a!==this.axis||m.d!==this.vertical)){
             this.x=camera?.x;this.y=camera?.y;this.scale=camera?.scale;this.axis=m?.a;this.vertical=m?.d;
             last=t;lastHarbor=harbor;
-            if(frame.width!==width||frame.height!==height){frame.width=surface.width=width;frame.height=surface.height=height;}
-            if(gl&&!gl.isContextLost()){
+            if(output.width!==width||output.height!==height){output.width=width;output.height=height;}
+            if(gpu){
                 gl.viewport(0,0,width,height);
                 gl.uniform2f(locations[0],width,height);gl.uniform1f(locations[1],t);gl.uniform1f(locations[2],harbor?1:0);
                 const det=m ? (m.a*m.d-m.b*m.c)*camera.scale : 1;
                 gl.uniform2f(locations[3],camera?.x||0,camera?.y||0);gl.uniform2f(locations[4],w,h);
                 gl.uniformMatrix2fv(locations[5],false,m ? [m.d/det,-m.b/det,-m.c/det,m.a/det] : [1,0,0,1]);
-                gl.drawArrays(gl.TRIANGLES,0,3);ctx.drawImage(surface,0,0);
+                gl.drawArrays(gl.TRIANGLES,0,3);
             }else{
                 const horizon=harbor?height*.28:0, g=ctx.createLinearGradient(0,0,0,height);
                 g.addColorStop(0,'#101f33');if(harbor)g.addColorStop(.28,'#203447');g.addColorStop(1,'#0b202e');
@@ -109,6 +124,6 @@ void main() {
                 }
             }
         }
-        c.drawImage(frame,0,0,w,h);
+        c.drawImage(output,0,0,w,h);
     }};
 })();

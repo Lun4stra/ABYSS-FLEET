@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-art = root / 'artifacts' / 'v075'
+art = root / 'artifacts' / 'v076'
 art.mkdir(parents=True, exist_ok=True)
 errors=[]
 with sync_playwright() as pw:
@@ -63,8 +63,8 @@ with sync_playwright() as pw:
         const a=ctx.getImageData(0,0,320,200).data;FleetOcean.draw(ctx,320,200,3,false,s.camera,s.viewMatrix());
         const b=ctx.getImageData(0,0,320,200).data;
         const plate=s.boardSprite(true).getContext('2d').getImageData(88,88,1,1).data;
-        let delta=0,peak=0;for(let i=0;i<b.length;i+=4){delta+=Math.abs(a[i+1]-b[i+1]);peak=Math.max(peak,b[i+1]);}
-        return delta>320*200 && peak<31 && plate[3]<80;
+        let delta=0,peak=0,edges=0;for(let i=0;i<b.length;i+=4){delta+=Math.abs(a[i+1]-b[i+1]);peak=Math.max(peak,b[i+1]);if(i>=1280 && Math.abs(b[i+1]-b[i-1279])>4)edges++;}
+        return delta>320*200 && peak<52 && edges>12 && plate[3]<80;
     }""")
     pages[1].screenshot(path=str(art/'teams.png'))
     print('PASS menu, volume rendering, 2v2, 3v2, 4v4, and cursor between independent cameras')
