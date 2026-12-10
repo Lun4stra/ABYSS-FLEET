@@ -1064,6 +1064,7 @@ fn advanced_starts_at_zero_and_cannot_buy_specials_on_credit() {
     assert_eq!(before["players"][0]["combat_points"], 0);
     assert_eq!(before["economy"]["starting_points"], 0);
     assert_eq!(before["economy"]["costs"]["bomber"], 14);
+    assert_eq!(before["economy"]["costs"]["fighter"], 18);
     assert_eq!(before["economy"]["costs"]["nuke"], 30);
     for weapon in [
         Weapon::Radar,

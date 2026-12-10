@@ -11,6 +11,7 @@ uniform float harbor;
 uniform vec2 origin;
 uniform vec2 span;
 uniform mat2 inverseView;
+uniform float lens;
 // Layer long undulations with short, wind-bent crests. Only their upper
 // slopes catch the diffuse night sky; there is no point-light specular term.
 float grain(vec2 p){
@@ -47,8 +48,14 @@ void main() {
     vec2 uv=gl_FragCoord.xy/size;
     if(harbor<.5){
         vec2 screen=vec2(uv.x,1.-uv.y)*span;
+        float ray=1.+(screen.y-span.y*.5)*lens;
+        vec3 horizon=vec3(.096,.145,.20);
+        if(ray<=0.){
+            gl_FragColor=vec4(mix(horizon,vec3(.027,.051,.089),smoothstep(0.,1.4,-ray)),1.);return;
+        }
+        screen=span*.5+(screen-span*.5)/max(ray,.016);
         vec2 p=inverseView*(screen-origin)*.021;
-        gl_FragColor=vec4(sea(p,1.),1.);
+        gl_FragColor=vec4(mix(horizon,sea(p,smoothstep(.04,.44,ray)),smoothstep(.015,.42,ray)),1.);
         return;
     }
     float gap=.72-uv.y;
@@ -89,21 +96,21 @@ void main() {
         gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
         const attr=gl.getAttribLocation(program,'p');
         gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
-        locations=['size','time','harbor','origin','span','inverseView'].map(key=>gl.getUniformLocation(program,key));
+        locations=['size','time','harbor','origin','span','inverseView','lens'].map(key=>gl.getUniformLocation(program,key));
     }
     // Retain the ocean between animation ticks; the 2D surface is the fallback.
     const frame=document.createElement('canvas'), ctx=frame.getContext('2d');
-    return { draw(c,w,h,t,harbor=false,camera=null,m=null) {
+    return { draw(c,w,h,t,harbor=false,camera=null,m=null,lens=0) {
         if(gl===undefined)init();
         const ratio=Math.min(window.devicePixelRatio||1,2560/w,1600/h);
         const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));
         const gpu=gl && !gl.isContextLost(),output=gpu?surface:frame;
-        if(output.width!==width||output.height!==height||Math.abs(t-last)>1/30||harbor!==lastHarbor||camera && (camera.x!==this.x||camera.y!==this.y||camera.scale!==this.scale||m.a!==this.axis||m.d!==this.vertical)){
+        if(output.width!==width||output.height!==height||Math.abs(t-last)>1/30||harbor!==lastHarbor||lens!==this.lens||camera && (camera.x!==this.x||camera.y!==this.y||camera.scale!==this.scale||m.a!==this.axis||m.d!==this.vertical)){
             this.x=camera?.x;this.y=camera?.y;this.scale=camera?.scale;this.axis=m?.a;this.vertical=m?.d;
-            last=t;lastHarbor=harbor;
+            last=t;lastHarbor=harbor;this.lens=lens;
             if(output.width!==width||output.height!==height){output.width=width;output.height=height;}
             if(gpu){
-                gl.viewport(0,0,width,height);
+                gl.viewport(0,0,width,height);gl.uniform1f(locations[6],lens);
                 gl.uniform2f(locations[0],width,height);gl.uniform1f(locations[1],t);gl.uniform1f(locations[2],harbor?1:0);
                 const det=m ? (m.a*m.d-m.b*m.c)*camera.scale : 1;
                 gl.uniform2f(locations[3],camera?.x||0,camera?.y||0);gl.uniform2f(locations[4],w,h);

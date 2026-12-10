@@ -91,7 +91,7 @@
       this.suppressClickUntil = 0; this.status = null; this.lastStatusKey = '';
       this.reduced=false;
       this.frame=this.board.closest('.deployment-frame') || this.board;
-      this.yaw=0;this.pitch=1.15;this.orbitEnabled=false;this.updateProjection();
+      this.yaw=0;this.pitch=1.15;this.updateProjection();
       this.abort = new AbortController(); this.board.classList.add('fleet-placement-board');
       this.board.dataset.placementEnabled = String(this.enabled);
       this.canvas.classList.add('fleet-placement-canvas');
@@ -167,10 +167,6 @@
       const center=this.screenCenter(),scale=this.cssWidth/SIZE;
       const p=this.inverse.transformPoint({x:event.clientX-center.x,y:event.clientY-center.y});
       return {x:SIZE/2+p.x/scale,y:SIZE/2+p.y/scale};
-    }
-    changeView(yaw,pitch){
-      this.yaw=yaw%(2*Math.PI);this.pitch=clamp(pitch,.15,Math.PI/2);
-      this.updateProjection();this.requestDraw();
     }
     shipAt(point) {
       if (point.x < 0 || point.y < 0 || point.x >= SIZE || point.y >= SIZE) return -1;
@@ -260,28 +256,12 @@
     }
     bind() {
       const signal = this.abort.signal, options = {signal};
-      const toggle=document.querySelector('#placement-camera');
-      toggle?.addEventListener('click',()=>{
-        this.orbitEnabled=!this.orbitEnabled;toggle.setAttribute('aria-pressed',String(this.orbitEnabled));
-        toggle.textContent=this.orbitEnabled?'3D · ОБЗОР':'2D';
-        this.changeView(this.orbitEnabled?-.18:0,this.orbitEnabled?.49:1.15);
-      },options);
-      this.board.addEventListener('contextmenu',event=>event.preventDefault(),options);
       this.board.addEventListener('pointerdown', event => {
-        if(this.orbitEnabled && !this.drag && (event.button===2 || event.button===1 || (event.pointerType==='touch' && this.shipAt(this.position(event))<0))){
-          event.preventDefault();this.orbitDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
-          this.board.setPointerCapture(event.pointerId);return;
-        }
         const point = this.position(event), index = this.shipAt(point);
         if (index < 0) return;
         this.startDrag(event, index);
       }, options);
       this.board.addEventListener('pointermove', event => {
-        const drag=this.orbitDrag;
-        if(drag?.id===event.pointerId){
-          this.changeView(this.yaw+(event.clientX-drag.x)*.008,this.pitch+(event.clientY-drag.y)*.007);
-          drag.x=event.clientX;drag.y=event.clientY;return;
-        }
         if (!this.enabled || this.drag) return;
         const point = this.position(event);
         const hover = this.shipAt(point);
@@ -295,7 +275,6 @@
         d.moved ||= Math.hypot(point.x - d.startPoint.x, point.y - d.startPoint.y) > 2;
         this.updatePreview(); this.requestDraw();
       }, {...options, passive: false});
-      this.board.addEventListener('lostpointercapture',()=>{this.orbitDrag=null;},options);
       document.addEventListener('pointerup', event => {
         if (this.drag?.pointerId !== event.pointerId) return;
         event.preventDefault(); event.stopPropagation();

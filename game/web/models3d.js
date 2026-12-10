@@ -256,6 +256,7 @@ class Renderer {
 let instance=null;
 const engine=()=>instance||(instance=new Renderer());
 window.NavalModels3D={
+ getShipMesh(len,sunk,damage){const r=engine(),key='ship:'+len+':'+Number(sunk)+':'+damage;return r.model(key,()=>buildShip(len,sunk,damage)).mesh;},
  getShip(len,sunk=false,damage=0,pixelRatio=2){const r=engine(),key='ship:'+len+':'+Number(sunk)+':'+damage,m=r.model(key,()=>buildShip(clamp(len,1,4),sunk,damage));return r.render(key,m,{pixelRatio});},
  // The board and model share their horizontal axes. Elevation is applied to
  // mesh vertices before the depth test, so masts stay upright in both headings.

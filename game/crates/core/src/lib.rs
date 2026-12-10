@@ -81,7 +81,7 @@ impl Weapon {
             Self::Multishot => MULTISHOT_BASE_COST,
             Self::Radar => 5,
             Self::Bomber => 14,
-            Self::Fighter => 10,
+            Self::Fighter => 18,
             Self::Torpedo => 12,
             Self::Nuke => 30,
             Self::Mine | Self::Aa | Self::Decoy => 4,

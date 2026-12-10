@@ -63,7 +63,7 @@
             this.lastActionKey = '';
             this.serverClock = null;
             this.seenAnimations = new Set();
-            this.viewMode='2d'; this.orbitYaw=-.16; this.orbitPitch=.52; this.routePoints = []; this.routeIndex = 0; this.multiTargets = [];
+            this.viewMode='2d'; this.orbitYaw=-.34; this.orbitPitch=.56; this.routePoints = []; this.routeIndex = 0; this.multiTargets = [];
             this.teamIntents = [];
             this.remotePointers = new Map();
             this.makeSprites();
@@ -103,15 +103,10 @@
                     f.travelEndX += target.x;
                 }
                 if (f.flight) {
-                    const scale = this.camera.scale, margin = 190 / scale;
                     f.planeY += target.y;
                     f.planeAnchorX += target.x;
                     if (f.releaseX !== undefined)
                         f.releaseX += target.x;
-                    f.left = Math.min(-this.camera.x / scale - margin, f.target.x - 150, f.planeAnchorX - 180 / scale);
-                    f.right = Math.max((this.viewport.width - this.camera.x) / scale + margin, f.target.x + SIZE + 150, f.planeAnchorX + 180 / scale);
-                    f.startX = f.direction === 1 ? f.left : f.right;
-                    f.endX = f.direction === 1 ? f.right : f.left;
                     if (f.key === 'fighter' && f.event.kind !== 'intercepted')
                         this.configureFighterRoute(f);
                     for (const p of f.impacts) {
@@ -138,7 +133,7 @@
                     move(item, delta(nearest.id));
             }
         }
-        destroy() { this.dead = true; cancelAnimationFrame(this.raf); this.abort.abort(); this.resizeObserver.disconnect(); }
+        destroy() { this.dead = true; cancelAnimationFrame(this.raf); this.abort.abort(); this.resizeObserver.disconnect();this.renderer3d?.dispose(); }
         setState(next, previous = null, events = []) {
             const roomChanged = this.state?.id !== next.id;
             if (!roomChanged && (next.revision < this.state.revision || next.revision === this.state.revision && Number.isFinite(next.server_time_ms) && next.server_time_ms < (this.state.server_time_ms ?? 0)))
@@ -259,19 +254,49 @@
             const {yaw,pitch}=this.angles();
             return {a:Math.cos(yaw),b:Math.sin(yaw)*Math.sin(pitch),c:-Math.sin(yaw),d:Math.cos(yaw)*Math.sin(pitch)};
         }
-        orbit(dx,dy,anchor) {
+        focal(){return Math.max(240,this.viewport.height*1.14);}
+        flatPoint(x,y){
+            if(!this.perspectiveActive)return {x,y};
+            const {width:w,height:h}=this.viewport;
+            const ratio=1+(y-h/2)/(this.focal()*Math.tan(this.orbitPitch));
+            if(ratio<=.005)return {x:NaN,y:NaN};
+            return {x:w/2+(x-w/2)/ratio,y:h/2+(y-h/2)/ratio};
+        }
+        orbit(dx,dy,anchor){
             const before=this.toView(anchor.x,anchor.y);
             this.orbitYaw=(this.orbitYaw+dx*.008)%(2*Math.PI);
             this.orbitPitch=clamp(this.orbitPitch+dy*.007,.115,Math.PI/2);
-            const after=this.toView(anchor.x,anchor.y);
-            this.pan(before.x-after.x,before.y-after.y);
+            const flat=this.flatPoint(before.x,before.y),m=this.viewMatrix();
+            if(Number.isFinite(flat.x)){
+                this.camera.x=flat.x-(m.a*anchor.x+m.c*anchor.y)*this.camera.scale;
+                this.camera.y=flat.y-(m.b*anchor.x+m.d*anchor.y)*this.camera.scale;
+            }
+            this.hover=null;this.cb.onAim?.(null);this.cb.onCamera?.();
         }
-        toView(x,y) { const m=this.viewMatrix();return {x:this.camera.x+(m.a*x+m.c*y)*this.camera.scale,y:this.camera.y+(m.b*x+m.d*y)*this.camera.scale}; }
+        toView(x,y,z=0){
+            const m=this.viewMatrix(),k=this.camera.scale;
+            let sx=this.camera.x+(m.a*x+m.c*y)*k,sy=this.camera.y+(m.b*x+m.d*y)*k;
+            if(!this.perspectiveActive)return {x:sx,y:sy-z*k*Math.cos(this.angles().pitch)};
+            const {width:w,height:h}=this.viewport,f=this.focal(),pitch=this.orbitPitch;
+            const depth=f-(sy-h/2)/Math.tan(pitch)-z*k*Math.sin(pitch);
+            const scale=f/Math.max(1,depth);
+            return {x:w/2+(sx-w/2)*scale,y:h/2+(sy-h/2-z*k*Math.cos(pitch))*scale,depth};
+        }
         toWorld(clientX,clientY){
-            const r=this.canvas.getBoundingClientRect(),sx=(clientX-r.left-this.camera.x)/this.camera.scale,sy=(clientY-r.top-this.camera.y)/this.camera.scale,m=this.viewMatrix(),det=m.a*m.d-m.b*m.c;
+            const r=this.canvas.getBoundingClientRect(),p=this.flatPoint(clientX-r.left,clientY-r.top);
+            const sx=(p.x-this.camera.x)/this.camera.scale,sy=(p.y-this.camera.y)/this.camera.scale,m=this.viewMatrix(),det=m.a*m.d-m.b*m.c;
             return {x:(m.d*sx-m.c*sy)/det,y:(-m.b*sx+m.a*sy)/det};
         }
-        setViewMode(mode){ if(mode!=='2d'&&mode!=='3d')return;if(this.viewMode===mode)return;this.viewMode=mode;if(this.state)this.reflow();else this.fit(); }
+        setViewMode(mode){
+            if(!['2d','3d'].includes(mode)||mode===this.viewMode)return;
+            if(mode==='3d' && !this.renderer3d && !this.gpuUnavailable){
+                try{this.renderer3d=new BattlePerspective();}
+                catch(e){this.gpuUnavailable=true;console.warn('Battle renderer:',e.message);}
+            }
+            this.viewMode=mode;this.perspectiveActive=mode==='3d' && !!this.renderer3d;
+            this.fit();
+            if(mode==='3d' && this.boards.length)this.focusBoard(this.focusId || this.boards.find(b=>b.own)?.id || this.boards[0].id);
+        }
         fit(){
             if(!this.world)return;
             const w=this.viewport.width,h=this.viewport.height,m=this.viewMatrix();
@@ -282,10 +307,26 @@
             const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
             const scale=Math.min((w-(overview?104:0))/Math.max(1,right-left),(h-(overview?112:0))/Math.max(1,bottom-top),2.4)*.97;
             this.camera={x:w/2-(left+right)*scale/2,y:h/2+(overview?14:0)-(top+bottom)*scale/2,scale};
+            if(this.perspectiveActive){
+                for(let i=0;i<20;i++){
+                    if(points.every(([x,y])=>{const p=this.toView(x,y);return p.depth>1 && p.x>=20 && p.x<w-20 && p.y>=44 && p.y<h-20;}))break;
+                    this.camera.scale*=.9;
+                    this.camera.x=w/2-(left+right)*this.camera.scale/2;
+                    this.camera.y=h/2-(top+bottom)*this.camera.scale/2;
+                }
+            }
             this.cb.onCamera?.();
         }
-        zoom(factor, clientX = null, clientY = null) { if (!this.world)
-            return; const rect = this.canvas.getBoundingClientRect(), px = clientX === null ? rect.width / 2 : clientX - rect.x, py = clientY === null ? rect.height / 2 : clientY - rect.y; const old = this.camera.scale, minimum = Math.min(rect.width / this.world.width, rect.height / this.world.height) * .85, next = clamp(old * factor, minimum, 2.4); this.camera.x = px - (px - this.camera.x) * next / old; this.camera.y = py - (py - this.camera.y) * next / old; this.camera.scale = next; this.cb.onCamera?.(); }
+        zoom(factor,clientX=null,clientY=null){
+            if(!this.world)return;
+            const rect=this.canvas.getBoundingClientRect();
+            let p=this.flatPoint(clientX===null?rect.width/2:clientX-rect.x,clientY===null?rect.height/2:clientY-rect.y);
+            if(!Number.isFinite(p.x))p={x:rect.width/2,y:rect.height/2};
+            const old=this.camera.scale,min=Math.min(rect.width/this.world.width,rect.height/this.world.height)*.24;
+            const next=clamp(old*factor,min,this.viewMode==='3d'?9:2.4);
+            this.camera.x=p.x-(p.x-this.camera.x)*next/old;this.camera.y=p.y-(p.y-this.camera.y)*next/old;
+            this.camera.scale=next;this.cb.onCamera?.();
+        }
         pan(dx, dy) { this.camera.x += dx; this.camera.y += dy; this.hover = null; this.cb.onAim?.(null); this.cb.onCursor?.(null); this.cb.onCamera?.(); }
         setWeapon(weapon) { this.weapon = weapon; if (this.hover)
             this.hover = { ...this.hover, ...this.cellValidity(this.hover.playerId, this.hover.index ?? this.hover.y * 10 + this.hover.x), weapon }; if (weapon !== 'multishot')
@@ -373,7 +414,7 @@
                 if (this.drag)
                     this.drag.moved = true;
                 return;
-            } this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, orbit: this.viewMode==='3d' && !e.shiftKey && !this.space && (e.button===1 || e.button===2 || e.pointerType==='touch'), anchor:this.toWorld(e.clientX,e.clientY), pan: e.button === 1 || e.button === 2 || this.space || !this.hitTest(e.clientX, e.clientY), touch: e.pointerType !== 'mouse' }; }, opts);
+            } this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, orbit: this.viewMode==='3d' && !e.shiftKey && !this.space && (e.button===0 || e.button===1 || e.button===2), anchor:this.toWorld(e.clientX,e.clientY), pan: e.button === 1 || e.button === 2 || this.space || !this.hitTest(e.clientX, e.clientY), touch: e.pointerType !== 'mouse' }; }, opts);
             c.addEventListener('pointermove', e => { const d = this.drag; this.pointerMap.has(e.pointerId) && this.pointerMap.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (this.pointerMap.size === 2 && this.pinch) {
                 const [a, b] = [...this.pointerMap.values()], distance = Math.hypot(a.x - b.x, a.y - b.y), px = (a.x + b.x) / 2, py = (a.y + b.y) / 2;
                 this.zoom(distance / Math.max(1, this.pinch.distance), this.pinch.x, this.pinch.y);
@@ -383,8 +424,11 @@
             } if (d && d.id === e.pointerId) {
                 if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 7)
                     d.moved = true;
-                if (d.moved && (d.pan || d.touch)) {
-                    if(d.orbit)this.orbit(e.clientX-d.lastX,e.clientY-d.lastY,d.anchor);
+                if (d.moved && (d.orbit || d.pan || d.touch)) {
+                    if(d.orbit){
+                        if(!Number.isFinite(d.anchor.x))d.anchor=this.toWorld(this.viewport.x+this.viewport.width/2,this.viewport.y+this.viewport.height/2);
+                        this.orbit(e.clientX-d.lastX,e.clientY-d.lastY,d.anchor);
+                    }
                     else this.pan(e.clientX - d.lastX, e.clientY - d.lastY);
                     d.lastX = e.clientX;
                     d.lastY = e.clientY;
@@ -489,15 +533,11 @@
                 }
             }
             else if (['bomber', 'fighter', 'nuke'].includes(key)) {
-                const scale = this.camera.scale, margin = 190 / scale, left = -this.camera.x / scale, right = (this.viewport.width - this.camera.x) / scale;
                 fx.direction = event.actor_id === this.state?.you ? 1 : -1;
-                fx.left = Math.min(left - margin, b.x - 150);
-                fx.right = Math.max(right + margin, b.x + SIZE + 150);
                 fx.flight = key === 'nuke' ? 3200 : 2200;
-                fx.planeScale = Math.min(1, 1.1 / scale);
+                fx.planeScale = 1;
                 const targetTopY = cells.length ? Math.min(...cells.map(i => b.y + (Math.floor(i / 10) + .5) * CELL)) : center.y;
-                const halfWing = (key === 'nuke' ? 52 : key === 'fighter' ? 23 : 43) * fx.planeScale, available = targetTopY - (14 - this.camera.y) / scale - halfWing;
-                fx.planeY = targetTopY - Math.min(key === 'nuke' ? 190 : key === 'fighter' ? 75 : 125, Math.max(12, available));
+                fx.planeY = targetTopY - (key === 'nuke' ? 190 : key === 'fighter' ? 75 : 125);
                 if (event.kind === 'intercepted') {
                     fx.interceptAt = 850;
                     fx.planeAnchorX = center.x;
@@ -506,7 +546,7 @@
                 else {
                     fx.releaseAt = key === 'fighter' ? 710 : 650;
                     fx.dropDuration = key === 'nuke' ? 1500 : key === 'fighter' ? 140 : 500;
-                    const drift = (key === 'nuke' ? 190 : key === 'fighter' ? 106 : 90) / scale;
+                    const drift = key === 'nuke' ? 190 : key === 'fighter' ? 106 : 90;
                     const impactXs = key === 'nuke' || !cells.length ? [center.x] : cells.map(i => b.x + (i % 10 + .5) * CELL);
                     fx.releaseX = (fx.direction === 1 ? Math.min(...impactXs) : Math.max(...impactXs)) - fx.direction * drift;
                     fx.planeAnchorX = fx.releaseX;
@@ -519,19 +559,12 @@
                     else if (key === 'fighter') {
                         const left = clamp(event.x - 2, 0, 4), top = clamp(event.y, 0, 8);
                         fx.burstEndAt = 828;
-                        fx.diveStartAt = 430;
-                        fx.diveEndAt = 1010;
                         fx.impacts = cells.map(i => ({ i, at: 850 + (i % 10 - left) * 22 + (Math.floor(i / 10) - top) * 8 }));
                     }
                     else
                         fx.impacts = cells.map(i => ({ i, releaseX: fx.releaseX, release: fx.releaseAt, at: fx.releaseAt + fx.dropDuration }));
                 }
-                // Geometry may adapt to the viewport, but the shared action clock does not.
-                // Both smooth route segments meet at the release point at a fixed time.
-                fx.left = Math.min(fx.left, fx.planeAnchorX - 180 / scale);
-                fx.right = Math.max(fx.right, fx.planeAnchorX + 180 / scale);
-                fx.startX = fx.direction === 1 ? fx.left : fx.right;
-                fx.endX = fx.direction === 1 ? fx.right : fx.left;
+
             }
             else if (key === 'torpedo') {
                 const route = event.trajectory, valid = Array.isArray(route?.cells) && route.cells.length > 0 && route.cells.length <= 10 && route.cells.every((i, n) => i === event.y * 10 + n) && route.stop_cell === route.cells.at(-1) && ['hull', 'mine', 'aa', 'edge'].includes(route.stop_reason);
@@ -567,7 +600,7 @@
             if (animation && Number.isFinite(animation.started_at_ms) && Number.isFinite(animation.ends_at_ms) && animation.ends_at_ms >= animation.started_at_ms) {
                 fx.animation = animation;
                 fx.blockingAt = animation.ends_at_ms - animation.started_at_ms;
-                const cues = { launch_ms: 'cannonLaunchAt', flight_ms: 'flight', release_ms: 'releaseAt', drop_ms: 'dropDuration', burst_end_ms: 'burstEndAt', dive_start_ms: 'diveStartAt', dive_end_ms: 'diveEndAt', water_ms: 'nukeAt', detonate_ms: 'detonateAt', travel_ms: 'travelDuration', intercept_ms: 'interceptAt', mine_trigger_ms: 'mineTriggerAt', mine_emerge_ms: 'mineEmergeAt', mine_detonate_ms: 'mineDetonateAt', mine_counter_ms: 'mineCounterAt', clear_ms: 'clearAt' };
+                const cues = { launch_ms: 'cannonLaunchAt', flight_ms: 'flight', release_ms: 'releaseAt', drop_ms: 'dropDuration', burst_end_ms: 'burstEndAt', water_ms: 'nukeAt', detonate_ms: 'detonateAt', travel_ms: 'travelDuration', intercept_ms: 'interceptAt', mine_trigger_ms: 'mineTriggerAt', mine_emerge_ms: 'mineEmergeAt', mine_detonate_ms: 'mineDetonateAt', mine_counter_ms: 'mineCounterAt', clear_ms: 'clearAt' };
                 for (const [field, property] of Object.entries(cues))
                     if (Number.isFinite(animation[field]))
                         fx[property] = animation[field];
@@ -659,46 +692,22 @@
         serverNow(now = performance.now()) { return this.serverClock ? this.serverClock.time + now - this.serverClock.at : now; }
         effectElapsed(f, now = performance.now()) { return Math.max(f.elapsed, f.animation ? this.serverNow(now) - f.animation.started_at_ms : now - f.start); }
         configureFighterRoute(f) {
-            // Keep the entire short burst in front of the aircraft, even when resolved
-            // cells were omitted or this effect is reconstructed after a viewport reflow.
-            const scale = this.camera.scale, b = f.target, left = clamp(f.event.x - 2, 0, 4), top = clamp(f.event.y, 0, 8), edge = b.x + (f.direction === 1 ? left : left + 6) * CELL;
-            f.planeScale = Math.min(1, 1.1 / scale);
-            f.planeAnchorX = edge - f.direction * 106 / scale;
-            f.releaseX = f.planeAnchorX;
-            f.burstEndX = f.planeAnchorX + f.direction * 40 / scale;
-            const targetTopY = b.y + (top + .5) * CELL, available = targetTopY - (14 - this.camera.y) / scale - 23 * f.planeScale;
-            f.planeY = targetTopY - Math.min(75, Math.max(12, available));
-            f.diveDepth = Math.min(18 / scale, (targetTopY - f.planeY) * .3);
-            f.left = Math.min(-this.camera.x / scale - 190 / scale, b.x - 150, f.planeAnchorX - 180 / scale);
-            f.right = Math.max((this.viewport.width - this.camera.x) / scale + 190 / scale, b.x + SIZE + 150, f.planeAnchorX + 180 / scale);
-            f.startX = f.direction === 1 ? f.left : f.right;
-            f.endX = f.direction === 1 ? f.right : f.left;
+            const left=clamp(f.event.x-2,0,4),top=clamp(f.event.y,0,8);
+            const edge=f.target.x+(f.direction===1?left:left+6)*CELL;
+            f.planeAnchorX=edge-f.direction*106;
+            f.releaseX=f.planeAnchorX;
+            f.planeY=f.target.y+(top+.5)*CELL-75;
         }
-        planeXAt(f, time) {
-            if (f.burstEndX !== undefined) {
-                const times = [0, f.releaseAt, f.burstEndAt, f.flight], points = [f.startX, f.planeAnchorX, f.burstEndX, f.endX], d = points.slice(1).map((x, i) => (x - points[i]) / (times[i + 1] - times[i])), smooth = (a, b) => a * b > 0 ? 2 * a * b / (a + b) : 0, slopes = [d[0], smooth(d[0], d[1]), smooth(d[1], d[2]), d[2]];
-                const t = clamp(time, 0, f.flight), i = t <= times[1] ? 0 : t <= times[2] ? 1 : 2, duration = times[i + 1] - times[i], u = (t - times[i]) / duration, u2 = u * u, u3 = u2 * u;
-                return (2 * u3 - 3 * u2 + 1) * points[i] + (u3 - 2 * u2 + u) * duration * slopes[i] + (-2 * u3 + 3 * u2) * points[i + 1] + (u3 - u2) * duration * slopes[i + 1];
-            }
-            const t = clamp(time, 0, f.flight), anchor = clamp(f.planeAnchorAt, 1, f.flight - 1), d0 = (f.planeAnchorX - f.startX) / anchor, d1 = (f.endX - f.planeAnchorX) / (f.flight - anchor), slope = d0 * d1 > 0 ? 2 * d0 * d1 / (d0 + d1) : 0;
-            const first = t <= anchor, from = first ? f.startX : f.planeAnchorX, to = first ? f.planeAnchorX : f.endX, duration = first ? anchor : f.flight - anchor, u = clamp((first ? t : t - anchor) / duration, 0, 1), u2 = u * u, u3 = u2 * u;
-            return (2 * u3 - 3 * u2 + 1) * from + (u3 - 2 * u2 + u) * duration * (first ? d0 : slope) + (-2 * u3 + 3 * u2) * to + (u3 - u2) * duration * (first ? slope : d1);
+        planeXAt(f,time) {
+            // World units per millisecond, shared by every aircraft and both teams.
+            return f.planeAnchorX+f.direction*.36*(clamp(time,0,f.flight)-f.planeAnchorAt);
         }
-        planeYAt(f, time) {
-            if (f.burstEndX === undefined)
-                return f.planeY;
-            const u = time <= f.releaseAt ? clamp((time - f.diveStartAt) / (f.releaseAt - f.diveStartAt), 0, 1) : 1 - clamp((time - f.burstEndAt) / (f.diveEndAt - f.burstEndAt), 0, 1), smooth = u * u * u * (u * (u * 6 - 15) + 10);
-            return f.planeY + f.diveDepth * smooth;
-        }
-        planePoseAt(f, time) {
-            const x = this.planeXAt(f, time), y = this.planeYAt(f, time), dx = this.planeXAt(f, time + 1) - this.planeXAt(f, time - 1), dy = this.planeYAt(f, time + 1) - this.planeYAt(f, time - 1);
-            return { x, y, angle: f.burstEndX === undefined ? 0 : f.direction * clamp(Math.atan2(dy, Math.abs(dx)), -.16, .16) };
-        }
+        planePoseAt(f,time) { return {x:this.planeXAt(f,time),y:f.planeY,angle:0}; }
         fighterMuzzleAt(f, time, cell) {
             const pose = this.planePoseAt(f, time), scale = FIGHTER_GUN.scale * f.planeScale, x = FIGHTER_GUN.x * f.direction * scale, y = (Math.floor(cell / 10) % 2 ? 1 : -1) * FIGHTER_GUN.y * scale, cos = Math.cos(pose.angle), sin = Math.sin(pose.angle);
             return { x: pose.x + x * cos - y * sin, y: pose.y + x * sin + y * cos };
         }
-        audioPan(point) { return clamp(((this.camera.x + point.x * this.camera.scale) / Math.max(1, this.viewport.width) - .5) * 1.5, -.85, .85); }
+        audioPan(point) { return clamp((this.toView(point.x,point.y).x / Math.max(1, this.viewport.width) - .5) * 1.5, -.85, .85); }
         cannonPoint(f, u) { if (!f.launch)
             return null; const p = clamp(u, 0, 1), a = f.launch, b = f.center; return { x: mix(a.x, b.x, p), y: mix(a.y, b.y, p) - Math.sin(p * Math.PI) * Math.min(90, Math.hypot(b.x - a.x, b.y - a.y) * .13) }; }
         torpedoPoint(f, u) { return { x: mix(f.travelStartX, f.travelEndX, clamp(u, 0, 1)), y: f.center.y }; }
@@ -884,7 +893,7 @@
         tick(now) { if (this.dead)
             return; const elapsed = now - this.lastTime, dt = Math.min(elapsed, 50); this.lastTime = now; this.fps = mix(this.fps, 1000 / Math.max(1, elapsed), .03); this.frames++; this.update(dt, now); this.draw(now / 1000); this.raf = requestAnimationFrame(this.tick); }
         draw(time) { const c = this.ctx, w = this.viewport.width, h = this.viewport.height; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); this.drawBackdrop(c, w, h, time); if (!this.state)
-            return; this.frameFires = []; c.save(); c.translate(this.camera.x, this.camera.y); c.scale(this.camera.scale, this.camera.scale); const m=this.viewMatrix();c.transform(m.a,m.b,m.c,m.d,0,0);
+            return; if(this.perspectiveActive){this.drawPerspective(c,time);return;} this.frameFires = []; c.save(); c.translate(this.camera.x, this.camera.y); c.scale(this.camera.scale, this.camera.scale); const m=this.viewMatrix();c.transform(m.a,m.b,m.c,m.d,0,0);
             if(this.teamLayout)this.drawTeamSides(c);
             for (const b of this.boards) {
             this.drawBoard(c, b, time);
@@ -894,10 +903,78 @@
                 c.lineWidth=1.5/this.camera.scale;c.strokeRect(b.x,b.y,SIZE,SIZE);
             }
         } for (const f of this.frameFires)
-            this.drawFire(c, f.x, f.y, time, f.seed, f.intensity); this.drawEffects(c, time); this.drawBlasts(c); this.drawParticles(c); this.drawTeamIntents(c, time); this.drawRoutePoints(c); c.restore(); this.drawScreenAllyPointers(c); this.drawVignette(c, w, h); }
+            this.drawFire(c, f.x, f.y, time, f.seed, f.intensity); this.drawEffects(c, time); this.drawBlasts(c); this.drawParticles(c); this.drawTeamIntents(c, time); this.drawRoutePoints(c); c.restore(); this.drawSpray(c);this.drawScreenAllyPointers(c); this.drawVignette(c, w, h); }
+        drawPerspective(c,time){
+            const r=this.renderer3d;
+            if(r.gl.isContextLost()){
+                this.perspectiveActive=false;this.gpuUnavailable=true;this.renderer3d=null;this.fit();return;
+            }
+            const {width:w,height:h}=this.viewport;
+            r.begin(this);this.shipPass=[];this.exhausts=[];this.frameFires=[];
+            const tile=r.tile,pad=16,span=SIZE+2*pad,res=(this.camera.scale*this.dpr>1.5?1024:512);
+            if(tile.canvas.width!==res)tile.canvas.width=tile.canvas.height=res;
+            const visible=[];
+            for(const b of this.boards){
+                const corners=[[0,0],[SIZE,0],[0,SIZE],[SIZE,SIZE]].map(([x,y])=>this.toView(b.x+x,b.y+y));
+                if(corners.every(p=>p.depth<1))continue;
+                if(corners.every(p=>p.depth>1) && (corners.every(p=>p.x< -80)||corners.every(p=>p.x>w+80)||corners.every(p=>p.y< -80)||corners.every(p=>p.y>h+80)))continue;
+                visible.push(b);
+                tile.setTransform(1,0,0,1,0,0);tile.clearRect(0,0,res,res);
+                const k=res/span,x=b.x-pad,y=b.y-pad;
+                tile.setTransform(k,0,0,k,-x*k,-y*k);
+                this.drawBoard(tile,b,time);
+                if(this.teamLayout){
+                    tile.strokeStyle=b.allied?'#60afce':'#c78379';tile.lineWidth=1.2;
+                    tile.strokeRect(b.x,b.y,SIZE,SIZE);
+                }
+                const aim=this.selected || this.hover;
+                const aimKey=aim?.playerId===b.id?[aim.x,aim.y,aim.valid,this.weapon].join(): '';
+                // Buoy lights and hull shadows update at 8 Hz. Aim changes upload immediately.
+                const stamp=[res,Math.floor(time*8),this.state.revision,this.focusId,aimKey,JSON.stringify(this.multiTargets),this.camera.scale].join('|');
+                r.boardSurface(tile.canvas,b,pad,span,stamp);
+            }
+            const onScreen=new Set(visible.map(b=>b.id));
+            for(const [id,item] of r.boards)if(!onScreen.has(id)){r.gl.deleteTexture(item.texture);r.boards.delete(id);}
+            for(const args of this.shipPass)r.ship(...args);
+            if(this.frameFires.length || this.effects.length || this.blasts.length || this.particles.length || this.ripples.length || this.teamIntents.some(i=>i.targets?.length || i.target_id) || this.routePoints.length){
+                const fx=r.overlay;
+                const margin=440,flights=this.effects.filter(f=>f.flight);
+                const x=Math.min(-margin,...flights.map(f=>Math.min(this.planeXAt(f,0),this.planeXAt(f,f.flight))-150));
+                const right=Math.max(this.world.width+margin,...flights.map(f=>Math.max(this.planeXAt(f,0),this.planeXAt(f,f.flight))+150));
+                const y=-margin,width=right-x,height=this.world.height+margin*2;
+                const k=Math.min(1.35,2048/width,2048/height);
+                const pw=Math.ceil(width*k),ph=Math.ceil(height*k);
+                if(fx.canvas.width!==pw || fx.canvas.height!==ph){fx.canvas.width=pw;fx.canvas.height=ph;}
+                fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,pw,ph);
+                fx.setTransform(pw/width,0,0,ph/height,-x*pw/width,-y*ph/height);
+                for(const f of this.frameFires)this.drawFire(fx,f.x,f.y,time,f.seed,f.intensity);
+                this.drawEffects(fx,time);this.drawBlasts(fx);this.drawParticles(fx);
+                this.drawTeamIntents(fx,time);this.drawRoutePoints(fx);
+                r.surface(fx.canvas,x,y,width,height);
+            }
+            c.drawImage(r.canvas,0,0,w,h);
+            c.save();
+            for(const stack of this.exhausts){
+                for(let i=0;i<4;i++){
+                    const u=(time*.32+i*.25+hash(stack.y))%1;
+                    const p=this.toView(stack.x+u*u*15,stack.y+u*3,stack.z+u*21);
+                    if(p.depth<1 || p.x< -40 || p.y< -40 || p.x>w+40 || p.y>h+40)continue;
+                    const radius=Math.min(35,(1.6+u*5)*this.camera.scale*this.focal()/p.depth);
+                    c.globalAlpha=.22*(1-u)*Math.min(u*8,1);
+                    c.drawImage(this.sprites.smoke,p.x-radius,p.y-radius,radius*2,radius*2);
+                }
+            }
+            c.restore();this.drawSpray(c);
+            for(const b of visible){
+                if(this.toView(b.x+SIZE/2,b.y+SIZE/2).depth>1)this.drawProjectedLabels(c,b,this.isCurrentTurn(b));
+            }
+            if(this.teamLayout)this.drawTeamSides(c);
+            this.drawBoardPointers(c);
+            this.drawScreenAllyPointers(c);this.drawVignette(c,w,h);
+        }
         drawTeamSides(c){
             const layout=this.teamLayout,scale=this.camera.scale;
-            line(c,layout.mid,layout.headY,layout.mid,this.world.height-16,'rgba(197,218,220,.49)',1.5/scale);
+            if(!this.perspectiveActive)line(c,layout.mid,layout.headY,layout.mid,this.world.height-16,'rgba(197,218,220,.49)',1.5/scale);
             layout.centers.forEach((x,i)=>{
                 let p=this.toView(x,layout.headY);
                 if(this.viewMode==='3d'){
@@ -913,7 +990,7 @@
         }
         drawBackdrop(c, w, h, time) {
             if(!window.FleetOcean){c.fillStyle="#0d202d";c.fillRect(0,0,w,h);return;}
-            window.FleetOcean.draw(c,w,h,this.reduced ? 0 : time,Boolean(this.harbor),this.camera,this.camera?this.viewMatrix():null);
+            window.FleetOcean.draw(c,w,h,this.reduced ? 0 : time,Boolean(this.harbor),this.camera,this.camera?this.viewMatrix():null,this.perspectiveActive?1/(this.focal()*Math.tan(this.orbitPitch)):0);
         }
         boardSprite(own) {
             if (!this.boardCache)
@@ -1049,7 +1126,7 @@
                     c.stroke();
                 }
             }
-            this.drawBoardLabels(c, b, turn);
+            if(!this.perspectiveActive)this.drawBoardLabels(c, b, turn);
             c.restore();
         }
         connectionBadge(p) { if (p.connection_status === 'server')
@@ -1241,6 +1318,9 @@
                 } });
                 c.restore();
             }
+            if(!this.perspectiveActive)this.drawBoardPointers(c);
+        }
+        drawBoardPointers(c){
             const now = performance.now();
             for (const [id, data] of this.remotePointers) {
                 const intent = data.intent;
@@ -1594,11 +1674,21 @@
                 c.fillStyle='rgba(2,12,22,.33)';c.beginPath();
                 c.ellipse(1.4,CELL*len/2-13,Math.min(13,5+len*2.1),CELL*len*.49,0,0,TAU);c.fill();
                 c.restore();
+                if(this.perspectiveActive){
+                    const mesh=NavalModels3D.getShipMesh(len,sunk,damage);
+                    const x=cx-(horizontal?12:0),y=cy-(horizontal?0:12);
+                    this.shipPass.push([mesh,x,y,horizontal,motion,c.globalAlpha]);
+                    if(len>1 && !sunk && this.camera.scale>.9){
+                        const stack=len===4?79:len===3?57:36;
+                        this.exhausts.push({x:x+motion.sway+(horizontal?stack:0),y:y+(horizontal?0:stack),z:(len===4?12:10)+motion.heave*.6});
+                    }
+                }else{
                 c.translate(horizontal ? -12 : 0, horizontal ? 0 : -12);
                 c.transform(m.d/det,-m.b/det,-m.c/det,m.a/det,0,0);
                 c.rotate(motion.roll);
                 const view=window.NavalModels3D.getShipView(len,sunk,damage,yaw+(horizontal?-Math.PI/2:0),pitch,Math.min(4,this.camera ? this.dpr*this.camera.scale : Math.hypot(matrix.a,matrix.b)));
                 c.drawImage(view.image,-view.anchorX,-view.anchorY,view.width,view.height);
+                }
             }
             c.restore();
             if (sunk) {
@@ -1906,7 +1996,7 @@
                 else if (['bomber', 'fighter', 'nuke'].includes(f.key)) {
                     if (t < f.flight && !f.intercepted) {
                         const pose = this.planePoseAt(f, t);
-                        this.drawPlane(c, pose.x, pose.y, f.key, time, 1, f.direction, f.planeScale, pose.angle);
+                        this.drawPlane(c, pose.x, pose.y, f.key, time, clamp(Math.min(t,f.flight-t)/110,0,1), f.direction, f.planeScale, pose.angle);
                     }
                     if (f.event.kind === 'intercepted') {
                         const it = f.interceptAt;
@@ -2206,6 +2296,34 @@
             }
             c.restore();
         }
+        drawSpray(c){
+            // Short ballistic arcs rise above the surface, then break into small foam rings.
+            c.save();c.lineCap='round';
+            for(const b of this.blasts){
+                if(b.kind==='placement' || b.kind==='perimeter' || !this.visiblePoint(b.x,b.y,100))continue;
+                const t=b.age/1000,count=b.hit?8:12;
+                for(let i=0;i<count;i++){
+                    const seed=b.seed+i*19,angle=hash(seed)*TAU,v=12+26*hash(seed+2);
+                    const lift=(b.hit?65:86)+35*hash(seed+7),land=2*lift/260;
+                    const x=v*Math.cos(angle),y=v*Math.sin(angle);
+                    if(t<land){
+                        const at=u=>this.toView(b.x+x*u,b.y+y*u,u*(lift-130*u));
+                        const a=at(Math.max(0,t-.038)),p=at(t);
+                        if(p.depth<1)continue;
+                        const spark=b.hit && i%3===0;
+                        c.strokeStyle=spark?'#ffd494':'#bad7e0';c.globalAlpha=.72*(1-t/land);
+                        c.lineWidth=clamp(this.camera.scale*(spark?1.1:.85),.8,2.7);
+                        line(c,a.x,a.y,p.x,p.y,c.strokeStyle,c.lineWidth);
+                    }else if(t<land+.35 && !b.hit){
+                        const u=(t-land)/.35,p=this.toView(b.x+x*land,b.y+y*land);
+                        if(p.depth<1)continue;
+                        c.globalAlpha=.36*(1-u);c.lineWidth=1;c.strokeStyle='#a5c9d2';
+                        c.beginPath();c.ellipse(p.x,p.y,(1+u*4)*this.camera.scale,(.55+u*2)*this.camera.scale,0,0,TAU);c.stroke();
+                    }
+                }
+            }
+            c.restore();
+        }
         drawBlasts(c) {
             for (const b of this.blasts) {
                 if (!this.visiblePoint(b.x, b.y, 180))
@@ -2424,10 +2542,10 @@
         }
         get snapshot() {
             const rect = this.canvas.getBoundingClientRect(), aim = this.hover?.valid === false ? this.hover : this.selected || this.hover, selection = aim ? { ...aim, ...this.cellValidity(aim.playerId, aim.index ?? aim.y * 10 + aim.x) } : null;
-            const screen = point => ({ x: rect.x + this.camera.x + point.x * this.camera.scale, y: rect.y + this.camera.y + point.y * this.camera.scale });
+            const screen = point => {const q=this.toView(point.x,point.y);return {x:rect.x+q.x,y:rect.y+q.y};};
             const payloadView = (f, p = null) => { const releaseAt = p?.release ?? f.releaseAt, impactAt = p?.at ?? f.nukeAt, point = this.payloadPoint(f, p, (f.elapsed - releaseAt) / f.dropDuration); return { cell: p?.i ?? f.event.y * 10 + f.event.x, releaseAt: Math.round(releaseAt), impactAt: Math.round(impactAt), ...(p ? {} : { detonateAt: Math.round(f.detonateAt) }), fallDuration: f.dropDuration, vertical: false, direction: f.direction, angle: point.angle, visible: !this.reduced && f.elapsed >= releaseAt && f.elapsed < impactAt, releasePosition: screen(point.release), impactPosition: screen(point.impact), position: screen(point) }; };
             return {
-                camera: { ...this.camera }, viewport: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+                camera: { ...this.camera, perspective: !!this.perspectiveActive, yaw:this.angles().yaw, pitch:this.angles().pitch }, viewport: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
                 boards: this.boards.map(b => { const cells = this.visualCells(b), turn = this.isCurrentTurn(b); return { id: b.id, world: { x: b.x, y: b.y, size: SIZE }, screen: { x: rect.x + this.camera.x + b.x * this.camera.scale, y: rect.y + this.camera.y + b.y * this.camera.scale, size: SIZE * this.camera.scale }, alive: !!b.player?.alive, own: b.own, allied: b.allied, teamId: b.player?.team_id ?? null, currentTurn: turn, turnBorder: turn ? '#7ed6dc' : null, targetBorder: this.focusId === b.id ? '#d5bc7b' : null, visibleHulls: (b.player?.board.ships || []).filter(s => b.allied || this.revealEnabled || s.sunk && s.cells.every(i => cells[i] === 'sunk')).map(s => ({ cells: [...s.cells], sunk: s.sunk && s.cells.every(i => cells[i] === 'sunk') })), clearedWater: cells.flatMap((v, i) => v === 'cleared_water' ? [i] : []), pingMs: b.player?.ping_ms ?? null, connectionStatus: b.player?.connection_status || 'unknown', connected: b.player?.connected ?? false }; }),
                 focusId: this.focusId, hover: selection ? { ...selection } : null, previewCells: selection?.valid ? footprint(this.weapon, selection.x, selection.y).filter(i => this.cellValidity(selection.playerId, i).valid) : [], blockedPreviewCells: selection ? footprint(this.weapon, selection.x, selection.y).filter(i => !this.cellValidity(selection.playerId, i).valid) : [], aimColor: selection?.valid ? '#e5cf92' : selection ? '#f18b7e' : null, multiTargets: this.multiTargets.map(t => ({ ...t, ...this.cellValidity(t.playerId, t.index, 'multishot') })), teamIntents: this.teamIntents.map(p => ({ ...p, renderedCursor: this.remotePointers.has(p.player_id) ? this.remotePointerAt(this.remotePointers.get(p.player_id)) : null })), pendingDuration: Math.ceil(this.pendingDuration), blockingDuration: Math.ceil(this.blockingDuration), hasBlockingAnimation: this.hasBlockingAnimation, serverTime: Math.round(this.serverNow()), pendingAction: this.state?.pending_action || null, activeAction: this.activeAction, reveal: { enabled: this.revealEnabled, available: this.state?.phase === 'finished' && this.state?.reveal_all === true, startedAt: this.revealStartedAt },
                 effects: this.effects.map(f => ({
@@ -2435,7 +2553,7 @@
                     cannonOrigin: GUNS.includes(f.key) ? { kind: f.launchKind, boardId: f.launchBoardId, shipCells: f.launchShipCells ? [...f.launchShipCells] : null, world: f.launch ? { ...f.launch } : null, screen: f.launch ? screen(f.launch) : null } : null,
                     launchOrigin: GUNS.includes(f.key) && f.launch ? { boardId: f.launchBoardId, kind: f.launchKind === 'own_ship' ? 'own-living-ship' : 'public-board', world: { ...f.launch }, screen: screen(f.launch) } : null,
                     cannon: GUNS.includes(f.key) && f.launch ? { origin: screen(f.launch), position: screen(this.cannonPoint(f, (f.elapsed - (f.cannonLaunchAt || 0)) / (f.cannonAt - (f.cannonLaunchAt || 0)))), positionWorld: this.cannonPoint(f, (f.elapsed - (f.cannonLaunchAt || 0)) / (f.cannonAt - (f.cannonLaunchAt || 0))), target: screen(f.center), targetWorld: { ...f.center }, duration: f.cannonAt - (f.cannonLaunchAt || 0), launchAt: f.cannonLaunchAt || 0, impactAt: f.cannonAt, visible: !this.reduced && f.elapsed >= (f.cannonLaunchAt || 0) && f.elapsed < f.cannonAt } : null,
-                    aircraft: f.flight ? { direction: f.direction, renderScale: f.planeScale, wingHalfHeight: (f.key === 'nuke' ? 52 : f.key === 'fighter' ? 23 : 43) * f.planeScale * this.camera.scale, duration: Math.round(f.flight), start: screen(this.planePoseAt(f, 0)), end: screen(this.planePoseAt(f, f.flight)), position: screen(this.planePoseAt(f, f.elapsed)), angle: this.planePoseAt(f, f.elapsed).angle, releaseAt: f.releaseAt ?? null, anchorAt: f.planeAnchorAt, anchor: screen(this.planePoseAt(f, f.planeAnchorAt)), dive: f.burstEndX !== undefined ? { startAt: f.diveStartAt, endAt: f.diveEndAt, depth: f.diveDepth * this.camera.scale } : null, visible: !this.reduced && f.elapsed < f.flight && !f.intercepted, intercepted: !!f.intercepted } : null,
+                    aircraft: f.flight ? { direction: f.direction, renderScale: f.planeScale, wingHalfHeight: (f.key === 'nuke' ? 52 : f.key === 'fighter' ? 23 : 43) * f.planeScale * this.camera.scale, duration: Math.round(f.flight), start: screen(this.planePoseAt(f, 0)), end: screen(this.planePoseAt(f, f.flight)), position: screen(this.planePoseAt(f, f.elapsed)), angle: this.planePoseAt(f, f.elapsed).angle, releaseAt: f.releaseAt ?? null, anchorAt: f.planeAnchorAt, anchor: screen(this.planePoseAt(f, f.planeAnchorAt)), dive: null, visible: !this.reduced && f.elapsed < f.flight && !f.intercepted, intercepted: !!f.intercepted } : null,
                     payloads: f.key === 'nuke' && f.releaseAt !== undefined ? [payloadView(f)] : f.key === 'bomber' ? f.impacts.filter(p => p.release !== undefined).map(p => payloadView(f, p)) : [],
                     machinegun: f.key === 'fighter' && f.event.kind !== 'intercepted' ? { burstDuration: f.burstEndAt - f.releaseAt, bulletDuration: f.dropDuration, projectiles: f.impacts.map(p => ({ ...payloadView(f, p), kind: 'bullet' })), released: f.bursts?.size || 0 } : null, interference: f.event.kind === 'jammed' ? { scope: 'whole_board', visualClip: 'radar_disc', clip: { x: f.target.x + SIZE / 2, y: f.target.y + SIZE / 2, radius: SIZE * .43 }, contactCells: [], installedDeviceVisible: !!f.target.allied && f.elapsed < 650 } : null,
                     torpedo: f.travelDuration ? { direction: f.direction, duration: f.travelDuration, speed: f.travelSpeed, worldStart: { x: f.travelStartX, y: f.center.y }, worldEnd: { x: f.travelEndX, y: f.center.y }, start: screen({ x: f.travelStartX, y: f.center.y }), end: screen({ x: f.travelEndX, y: f.center.y }), position: screen(this.torpedoPoint(f, f.elapsed / f.travelDuration)), positionWorld: this.torpedoPoint(f, f.elapsed / f.travelDuration), trajectory: { ...f.trajectory, cells: [...f.trajectory.cells] }, visible: !this.reduced && f.elapsed < f.travelDuration } : null,

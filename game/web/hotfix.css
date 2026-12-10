@@ -227,3 +227,5 @@
 .crew-member>.player-ping .signal-bars i{flex:none}
 
 .deployment-frame .axis-top span,.deployment-frame .axis-left span{transform:var(--axis-transform,none)}
+
+.camera-controls #camera-field{position:absolute;right:52px;top:0;max-width:min(170px,30vw);font:13px Interface,sans-serif;color:#c9dcdf;background:#102732;border:1px solid #3c606b;padding:7px;pointer-events:auto}

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-art = root / 'artifacts' / 'v077'
+art = root / 'artifacts' / 'v078'
 art.mkdir(parents=True, exist_ok=True)
 errors=[]
 with sync_playwright() as pw:
@@ -45,8 +45,9 @@ with sync_playwright() as pw:
             for mode in ('2d','3d'):
                 assert page.evaluate("""mode=>{s.setViewMode(mode);s.draw(0);const mid=s.toView(s.teamLayout.mid,0).x;
                     if(mode==='3d'){
-                        const board=s.boards[0],x=board.x+160,y=board.y+160;
-                        s.orbit(67,-150,{x,y});
+                        if(!s.perspectiveActive)throw Error('Missing perspective renderer');
+                        s.fit();const board=s.boards[0],x=board.x+160,y=board.y+160;
+                        s.focusBoard(board.id);s.orbit(67,-150,{x,y});
                         const p=s.projectCell(board.id,56),hit=s.hitTest(p.x,p.y);
                         return s.orbitPitch<.16 && hit?.index===56 && hit.playerId===board.id;
                     }
@@ -56,7 +57,7 @@ with sync_playwright() as pw:
     pages[0].evaluate("()=>{s.setViewMode('2d');s.zoom(1.7);s.pan(-42,73)}")
     position=pages[0].evaluate("""()=>{const p=s.projectCell('p1',37);return s.cursorAt(p.x,p.y)}""")
     assert position['board_id']=='p1' and abs(position['x']-7.5)<.0001
-    assert pages[1].evaluate("""cursor=>{s.setViewMode('3d');s.zoom(.9);s.pan(14,-17);
+    assert pages[1].evaluate("""cursor=>{s.setViewMode('3d');s.focusBoard('p1');s.zoom(.9);s.pan(14,-17);
         s.setTeamIntents([{player_id:'p2',nickname:'Союзник',cursor:{...cursor,screen_x:.03,screen_y:.95}}]);
         const original=AbyssCursor;let anchor=null;
         window.AbyssCursor={...original,draw(ctx,...args){anchor=ctx.getTransform();original.draw(ctx,...args)}};
@@ -72,6 +73,18 @@ with sync_playwright() as pw:
         const plate=s.boardSprite(true).getContext('2d').getImageData(88,88,1,1).data;
         let delta=0,peak=0,edges=0;for(let i=0;i<b.length;i+=4){delta+=Math.abs(a[i+1]-b[i+1]);peak=Math.max(peak,b[i+1]);if(i>=1280 && Math.abs(b[i+1]-b[i-1279])>4)edges++;}
         return delta>320*200 && peak<52 && edges>12 && plate[3]<80;
+    }""")
+    assert pages[0].evaluate("""()=>{
+        let id=80;
+        for(const weapon of ['fighter','bomber','nuke'])for(const kind of ['attack','intercepted'])for(const actor of ['p0','p1']){
+            s.addEffect({id:++id,actor_id:actor,target_id:'p1',kind,weapon,x:4,y:4,cells:[44,45],hits:[]},s.state);
+            const fx=s.effects.at(-1),anchor=fx.planeAnchorAt;
+            if(Math.abs(s.planeXAt(fx,anchor)-fx.planeAnchorX)>.001)return false;
+            const times=[0,anchor-100,anchor,anchor+100,fx.flight-100];
+            if(times.some(t=>{const a=s.planePoseAt(fx,t),b=s.planePoseAt(fx,t+100);
+                return Math.abs(Math.hypot(b.x-a.x,b.y-a.y)-36)>.001;}))return false;
+        }
+        return true;
     }""")
     pages[1].screenshot(path=str(art/'teams.png'))
     print('PASS menu, volume rendering, 2v2, 3v2, 4v4, and cursor between independent cameras')

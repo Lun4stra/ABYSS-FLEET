@@ -11,8 +11,8 @@
   const CHANNELS = ['master', 'effects', 'ambience', 'music'];
   const DEFAULTS = Object.freeze({master: 0.82, effects: 0.75, ambience: 0.05, music: 0.38, muted: false});
   const OCEAN_LEVEL = 1;
-  const MUSIC = Object.freeze({menu: 'music', results: 'music_results', preparation: 'music_preparation', free_for_all: 'music_ffa', teams: 'music_teams'});
-  const MUSIC_NAMES = new Set(Object.values(MUSIC));
+  const MENU_MUSIC = 'music';
+  const MUSIC_NAMES = new Set([MENU_MUSIC]);
   const MUSIC_FADE_SECONDS = 2.5;
   const ASSETS = ['click', 'turn', 'cannon', 'hit', 'miss', 'air', 'torpedo', 'radar', 'nuke', 'aa', 'deploy', 'win', 'ocean', ...MUSIC_NAMES];
   const ALIASES = {bomber: 'air', fighter: 'air', mine: 'hit', placement: 'deploy', bomb_release: 'deploy', ui_hover: 'click', ui_leave: 'click'};
@@ -26,7 +26,7 @@
       this.context = null;
       this.scene = 'menu';
       this.format = 'free_for_all';
-      this.musicTheme = MUSIC.menu;
+      this.musicTheme = MENU_MUSIC;
       this.musicTarget = null;
       this.musicTransitions = 0;
       this.loopSerial = 0;
@@ -187,7 +187,7 @@
       if (!this.context) return null;
       const task = (async () => {
         try {
-          const response = await fetch(new URL(name + '.ogg' + (MUSIC_NAMES.has(name) && name !== MUSIC.menu ? '?score=077' : ''), this.assetRoot));
+          const response = await fetch(new URL(name + '.ogg', this.assetRoot));
           if (!response.ok) throw new Error('HTTP ' + response.status);
           const bytes = await response.arrayBuffer();
           if (this.destroyed) return null;
@@ -316,8 +316,7 @@
       const nextScene = ['deployment', 'lobby', 'preparation'].includes(scene) ? 'preparation'
         : ['battle', 'results'].includes(scene) ? scene : 'menu';
       const nextFormat = format === 'teams' ? 'teams' : 'free_for_all';
-      const nextTheme = nextScene === 'battle' ? MUSIC[nextFormat]
-        : MUSIC[nextScene];
+      const nextTheme = MENU_MUSIC;
       if (nextScene === this.scene && nextFormat === this.format && nextTheme === this.musicTheme) return this.scene;
       this.scene = nextScene; this.format = nextFormat; this.musicTheme = nextTheme;
       this._applyLevels();
